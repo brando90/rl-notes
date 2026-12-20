@@ -3,4 +3,4 @@ description: Use the shared RL book instructions for all project work
 alwaysApply: true
 ---
 
-Read the root [AGENTS.md](../../AGENTS.md) before answering RL questions or changing this project. Apply its “Default notation” section and its exercise, solution and verification requirements. Keep that file as the single source of project rules.
+Read the root [AGENTS.md](../../AGENTS.md) before answering RL questions or changing this project. Apply its “Default notation” section and its exercise, solution and verification requirements. Keep that file as the single source of project rules. Land verified work on `main`, put new research experiments in numbered folders under `experiments/`, and never force-push.

@@ -25,4 +25,8 @@ Brando will lead **PPO and GRPO** through his handwritten notes, questions and p
 2. Incorporate new reader questions as original explanations. Track sources in [coverage](sources/coverage.md) and distinguish source versions, pedagogical omissions and mathematical errors. Keep raw references and personal material outside this public repo.
 3. Pair each exercise with a complete answer using the same semantic key. Keep the statement by its chapter and the answer in the last part. Verify rendered links in both directions. Treat a numerical check as evidence alongside a proof.
 4. Run `make check` and inspect changed PDF pages. Commit the updated reading PDF with the sources. Use [shared agent guidance](https://github.com/brando90/agents-config/blob/main/INDEX_RULES.md) for Brando’s workflow when available.
-5. For authorized research work use main and preserve concurrent work. Put new research experiments in numbered experiment folders on main. Routine book examples belong under examples. Keep independent writing and verification parallel when requested, with distinct file ownership. Never force-push.
+5. Keep independent writing and verification parallel when requested, with distinct file ownership.
+
+## Git and experiments
+
+Land verified work on `main`. Fetch `origin/main` first and preserve concurrent work. Prefer experiments over branches: put each new research experiment in a numbered folder under `experiments/` on `main`. Routine book examples belong under `examples`. Never force-push. Create no leftover branch or pull request unless Brando asks or the harness can only push a session branch; then land the work on `main`.

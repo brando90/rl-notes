@@ -6,4 +6,4 @@
 
 @AGENTS.md
 
-Keep the canonical rule in [AGENTS.md](AGENTS.md). Use main for authorized research work and numbered folders for new research experiments.
+Keep the canonical rule in [AGENTS.md](AGENTS.md). Land verified work on `main`. Put new research experiments in numbered folders under `experiments/` on `main`. Never force-push.
