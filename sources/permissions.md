@@ -12,7 +12,7 @@ The [MIT Press record](https://mitpress.mit.edu/9780262039246/reinforcement-lear
 
 ## Jubayer Ibn Hamid
 
-The [author’s page](https://jubayer-ibn-hamid.github.io/) links two works. The [38-page notes](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/reinforcement_learning_notes.pdf) are a different work from the [72-page handout](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/RL_Notes__final_.pdf). An earlier 66-page *Deep Reinforcement Learning* handout accounts for the lemma numbers in the [reading notes](errata.md).
+The [author’s page](https://jubayer-ibn-hamid.github.io/) links two works. The [38-page notes](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/81fc17de24bd63b91dd8d98d4a830144143cf21f/data/reinforcement_learning_notes.pdf) are a different work from the [72-page handout](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/97436149d661e457041a7da3fb0f99ef0157a70e/data/RL_Notes__final_.pdf). An [earlier 66-page *Deep Reinforcement Learning* handout](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/99f0a2050dad7658118bd27314572768415ac6d9/data/RL_Notes__final_.pdf) accounts for the lemma numbers in the [reading notes](errata.md).
 
 Both titles show LaTeX production metadata. The three PDFs checked contain no embedded source archive. We found no explicit public redistribution grant in those PDFs or in the author’s website repository. Ask the author for the corresponding source bundles, permission to maintain a faithful copy and the terms for any public release. Clarify which figures or other contributions need separate approval.
 

@@ -20,7 +20,7 @@ In step 5, replace only $\nabla v_\pi(s')$ by this entire sum. The outer weights
 
 ## Which Hamid numbering is this?
 
-The labels **L5, L6 and T7** come directly from the 66-page *Deep Reinforcement Learning* handout. The [72-page revision](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/RL_Notes__final_.pdf) adds one to each number. Dates in the [manifest](manifest.yaml) identify PDF builds. The covers give the title and author without a publication date.
+The labels **L5, L6 and T7** come directly from the [66-page *Deep Reinforcement Learning* handout](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/99f0a2050dad7658118bd27314572768415ac6d9/data/RL_Notes__final_.pdf). The [72-page revision](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/97436149d661e457041a7da3fb0f99ef0157a70e/data/RL_Notes__final_.pdf) adds one to each number. Dates in the [manifest](manifest.yaml) identify PDF builds. The covers give the title and author without a publication date.
 
 | Concept | 66 pages, May 1, 2026 | 72 pages, October 25, 2026 |
 | --- | --- | --- |

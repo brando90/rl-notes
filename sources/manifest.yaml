@@ -19,7 +19,7 @@ references:
     retrieved: "2026-12-20"
     pages: 548
     sha256: null
-    conversion: "private reader built, editable prose in progress, full math source pending"
+    conversion: "private reader and fixed-layout prose edition built, full math source pending"
   - key: sutton-barto-2020
     title: "Reinforcement Learning: An Introduction"
     authors: ["Richard S. Sutton", "Andrew G. Barto"]
@@ -39,7 +39,7 @@ references:
     authors: ["Jubayer Ibn Hamid"]
     edition: "Stanford CS224R notes, Spring 2025 course"
     url: "https://jubayer-ibn-hamid.github.io/data/reinforcement_learning_notes.pdf"
-    snapshot: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/reinforcement_learning_notes.pdf"
+    snapshot: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/81fc17de24bd63b91dd8d98d4a830144143cf21f/data/reinforcement_learning_notes.pdf"
     locator: "Section 1.4, pp. 12–13. Theorem 2.1 and normalized form, pp. 15–16."
     review: "Author-hosted repository snapshot checked."
     license_observation: "No grant for a public transcription found."
@@ -53,21 +53,22 @@ references:
     title: "Deep Reinforcement Learning"
     authors: ["Jubayer Ibn Hamid"]
     edition: "Earlier 66-page handout"
+    url: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/99f0a2050dad7658118bd27314572768415ac6d9/data/RL_Notes__final_.pdf"
     revision: "PDF metadata 2026-05-01 UTC"
     locator: "Lemma 5, p. 12. Lemma 6 and Theorem 7, p. 13. Proof and section 2.3, p. 14."
-    review: "Reading copy checked. This is the source of the L5, L6 and T7 numbering."
+    review: "Author repository snapshot matched the reading copy byte for byte. This is the source of the L5, L6 and T7 numbering."
     license_observation: "No grant for a public transcription found."
     retrieved: "2026-12-20"
     pages: 66
-    sha256: null
-    conversion: "private reader built, editable prose in progress, full math source pending"
+    sha256: "44c6b3552e96fab07e27a6a6770e49cc9135884c44d1a484b75a7cc529ef1f92"
+    conversion: "private reader and fixed-layout prose edition built, full math source pending"
   - key: hamid-deep
     bibtex: deep
     title: "Deep Reinforcement Learning"
     authors: ["Jubayer Ibn Hamid"]
     edition: "Later 72-page handout"
     url: "https://jubayer-ibn-hamid.github.io/data/RL_Notes__final_.pdf"
-    snapshot: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/RL_Notes__final_.pdf"
+    snapshot: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/97436149d661e457041a7da3fb0f99ef0157a70e/data/RL_Notes__final_.pdf"
     locator: "Lemma 6, p. 13. Lemma 7 and Theorem 8, p. 14. Proof and section 2.3, p. 15."
     review: "Author-hosted repository snapshot checked."
     license_observation: "No grant for a public transcription found."
