@@ -1,0 +1,27 @@
+# From reader questions to worked solutions
+
+**[Doc link](https://github.com/brando90/rl-notes/blob/main/paper_latex_and_notes/sources/coverage.md)**
+
+**TLDR** The [reading edition](../../rl-notes.pdf) has eight chapters and 37 original problems. Chapter 7 reconstructs the missing line on printed page 325 and identifies the law behind the state probabilities.
+
+## Reading map
+
+Each row links the chapter and its complete solutions. The numbers belong to this book. The problem and answer share a key, for example `ex:step-45` and `sol:step-45`.
+
+| Chapter | Question and source connection | Exercises | Solutions |
+| --- | --- | --- | --- |
+| [1. One step](../rl_notes/chapters/01-laws.tex) | How do we sample a joint outcome and marginalize it exactly once? Sutton and Barto, Ch. 3 | 1.1–1.3 | [Joint probabilities and averaging](../rl_notes/solutions/foundations.tex) |
+| [2. Returns](../rl_notes/chapters/02-values.tex) | Why does conditioning on the successor give a value? When are reward and successor dependent? Sutton and Barto, Ch. 3 | 2.1–2.4 | [Bellman and specified actions](../rl_notes/solutions/foundations.tex) |
+| [3. Planning](../rl_notes/chapters/03-planning.tex) | How can a linear system check a rollout estimate? Which errors survive more sampling? Sutton and Barto, Chs. 4–5 | 3.1–3.5 | [Evaluation, horizons and indexing](../rl_notes/solutions/foundations.tex) |
+| [4. Learning](../rl_notes/chapters/04-learning.tex) | How do control targets differ, and how do shared features spread an update? Sutton and Barto, Chs. 4, 6 and 9 | 4.1–4.3 | [Control and approximation](../rl_notes/solutions/foundations.tex) |
+| [5. Trajectory scores](../rl_notes/chapters/05-trajectories.tex) | Can we prove the theorem from a path law? Hamid, *Deep Reinforcement Learning*, pp. 12–14 (66 pages) or 13–15 (72 pages) | 5.1–5.5 | [Boundary terms through mean rewards](../rl_notes/solutions/gradients.tex) |
+| [5. Occupancy](../rl_notes/chapters/05-trajectories.tex) | Where did the start go? Why does sampling a visit require reweighting? Hamid, *Reinforcement Learning*, pp. 12–16 | 5.6–5.12 | [Normalization, time, variance and sampling](../rl_notes/solutions/gradients.tex) |
+| [6. Critics](../rl_notes/chapters/06-critics.tex) | How can successor error or missing visits bias an update? Sutton and Barto, Ch. 13, and [Schulman et al.](https://proceedings.mlr.press/v37/schulman15.html) | 6.1–6.2 | [Baselines and visitation](../rl_notes/solutions/gradients.tex) |
+| [7. Recurrence](../rl_notes/chapters/07-recurrence.tex) | Why does one payment produce two terms? Sutton and Barto, §13.2, printed p. 325 | 7.1 | [Step 4.5 and the single payment](../rl_notes/solutions/recurrence.tex) |
+| [7. State probabilities](../rl_notes/chapters/07-recurrence.tex) | How do the policy and the fixed environment jointly determine the chance of reaching a live state at time $k$? Sutton and Barto, §13.2, printed p. 325 | 7.2 | [State marginal and its logit derivative](../rl_notes/solutions/recurrence.tex) |
+| [8. Language models, draft](../rl_notes/chapters/08-language.tex) | What is the joint environment law for tokens, whole answers and checker replies? [Readings and walkthrough](../notes/language-environment.md) | 8.1–8.5 | [Conditional probabilities, discount clocks, tools, hidden tests and task mixtures](../rl_notes/solutions/language.tex) |
+| [8. Anarres](../../book/anarres.pdf) | Can changing the training tasks change the gradient if the same verifier grades every answer? [Audit](../../experiments/02_anarres_reset_start_20Dec2026/results.md) | 8.6 | [Reset mass and a grading intervention](../rl_notes/solutions/language.tex) |
+
+## Review status
+
+All listed exercises have worked answers. Run `make check` to test the PDF links and the [numerical identities](../../tests/test_math.py) and [language-model examples](../../tests/test_language_environment.py). The [source review](errata.md) separates teaching clarifications from version-specific findings. The open work on [source editions](../source-editions/README.md) concerns exact files and reuse permissions. The chapter map tracks selected topics, with no claim of full coverage of either reference.

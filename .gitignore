@@ -10,6 +10,11 @@
 *.toc
 *.pdf
 !/rl-notes.pdf
+!/book/rl-notes.pdf
+!/book/anarres.pdf
+!/paper_latex_and_notes/rl_notes/00_main.pdf
+!/paper_latex_and_notes/rl_notes/solutions/solutions.pdf
+!/paper_latex_and_notes/rl_notes/chapters/*.pdf
 *.py[cod]
 __pycache__/
 .venv/
@@ -18,12 +23,12 @@ __pycache__/
 /local/
 /private/
 /downloads/
-/sources/raw/
-/sources/local/
-/sources/user-notes/*
-!/sources/user-notes/README.md
-/source-editions/*
-!/source-editions/README.md
+/paper_latex_and_notes/sources/raw/
+/paper_latex_and_notes/sources/local/
+/paper_latex_and_notes/sources/user-notes/*
+!/paper_latex_and_notes/sources/user-notes/README.md
+/paper_latex_and_notes/source-editions/*
+!/paper_latex_and_notes/source-editions/README.md
 *.zip
 *.bundle
 *.webp
@@ -32,3 +37,10 @@ __pycache__/
 *.jpg
 *.eml
 *.mbox
+# Attachments selected for public experiment records
+!/experiments/*/assets/*.webp
+!/experiments/*/assets/*.jpg
+!/experiments/*/assets/*.jpeg
+!/experiments/archive/*/assets/*.webp
+!/experiments/archive/*/assets/*.jpg
+!/experiments/archive/*/assets/*.jpeg

@@ -1,8 +1,8 @@
 import unittest
 from math import fsum
 
-from examples.evaluation import MODEL, backup, estimate, marginalization, solve
-from examples.policy_gradient import gradients, one_payment, paths, variance_example
+from src.examples.evaluation import MODEL, backup, estimate, marginalization, solve
+from src.examples.policy_gradient import gradients, one_payment, paths, variance_example
 
 
 class TestIdentities(unittest.TestCase):

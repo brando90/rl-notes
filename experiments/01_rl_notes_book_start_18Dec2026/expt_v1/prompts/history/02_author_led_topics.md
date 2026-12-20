@@ -1,0 +1,35 @@
+# Writing the next edition of the RL notes
+
+**[Doc link](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/prompts/book.md)**
+
+**TLDR** Continue Brando Miranda’s original LaTeX book. Turn the exact point where a reader got stuck into an explanation, a testable exercise and a complete end solution.
+
+## Start here
+
+Read [the shared instructions](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/AGENTS.md) first. Use their BMG–SB–H convention and the [notation guide](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/book/notation.tex). Start from the existing public repository and preserve the work on main. Open the relevant source chapter and answer the reader’s question in plain language before expanding the algebra. For parallel work assign independent files to contributors, integrate their changes and check the finished PDF.
+
+Write for readers who know probability and calculus and are learning RL. Show the expression before and after each difficult transformation. Track free and bound variables, the distribution behind every expectation, stopping, parameter dependence, regularity assumptions and terminal conditions. Keep samples, conditional means and estimators distinct.
+
+## Two routes to the policy gradient theorem
+
+1. Retain [the direct proof](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/book/chapters/05-trajectories.tex) without an intermediate Bellman recursion. Derive the product law with the two dummy boundaries and use the gradient of its natural log. Define the pre-action and post-action histories. Show that already observed rewards cancel in expectation, give the reward-by-score table, and derive the outer time discount. Condition on the live state and action to obtain the action value. Regroup time into expected visits, including time zero, before normalizing with the exact total mass.
+2. Keep the [recursive proof](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/book/chapters/07-recurrence.tex) independently readable. On the boxed proof in Sutton and Barto §13.2, printed page 325, the reader already understands the product rule. Explain the jump from our line 4 to line 5. Label it **unrolling the recurrence for $\nabla v_\pi$**. The line numbers are local reading aids. The suggested wording is a teaching clarification.
+3. Preserve the explicit step 4.5. Rename the bound variables first, set the free state to the successor, and show the entire new right side. Color only the replaced derivative and its replacement. The outer action and transition weights stay fixed. Repeated unrolling is successive substitution. Prove the finite expansion and retain its remainder until a convergence argument removes it.
+4. Translate the step-6 probability to the marginal of the joint path law. Explain why a fixed environment still affects that probability. Show the one-step action mixture and derive the matrix power for longer paths. Contrast presence at time $k$ with a first hit. Note the unit contribution at the fixed start at time zero.
+5. Reconcile the two proofs term by term. An immediate reward appears when the value recurrence is expanded. Its gradient recurrence introduces the contribution from changing an action probability weighted by the full action value. Show why a single reward can respond to several decisions, using [the one-payment exercise](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/book/solutions/recurrence.tex). Explain which effect disappears with an immediate-reward-only weight.
+
+## Develop the foundation and extend it
+
+- Leave PPO and GRPO on the [author-led roadmap](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/AGENTS.md#author-led-topics). Brando will set the direction through his handwritten notes and prompts.
+- Start with finite laws. Use dependent reward and successor examples, an expectation that weights mass twice, a forced first action, a linear system, and independent rollouts. Derive Bellman from the return and say which assumptions justify time homogeneity and conditioning.
+- Explain horizon effects, sampling versus truncation, finite-horizon time augmentation, and the conditions for interchanging limits and differentiation. For continuing tasks start with finite prefixes and a discounted tail bound.
+- Preserve the mean-reward proof with the original joint law. Check the exact counterexample where dropping past terms increases variance. Give both empirical and expected visit counts and explain why uniformly choosing an episode then a time can misrepresent occupancy.
+- Extend the planning, control, function approximation, actor-critic and offline material through concrete questions. Check primary sources before adding source attributions or stronger claims. A small example supports a proof and cannot establish a general theorem by itself.
+
+## Exercises and review
+
+Keep each exercise beside the relevant argument and supply a stable semantic key, objective and difficulty. The matching answer belongs in the final **Solutions to All Exercises** part, after references. Derive each answer and name the intended misconception. Keep links working in both directions. Exercise 7.1 reconstructs the missing line and tests the two-choice payment. Exercise 7.2 differentiates a state marginal with unequal and identical transition laws.
+
+Update the [coverage map](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/sources/coverage.md), [version-specific observations](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/sources/errata.md) and [bibliography](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/book/references.bib). Keep the two Hamid handouts distinct. Treat L5, L6 and T7 as local aliases. Use original examples, figures and writing. Follow [source permissions](https://github.com/brando90/rl-notes/blob/b5eef0da3df28ac93f83836d1f7342a64203c614/sources/permissions.md) for any separate reference edition.
+
+Run **make check** and **make examples**. Inspect rendered pages with dense math and all new exercises. Verify first derivatives against exact enumeration on the acyclic model, with a finite difference as a separate check. Rebuild and commit the reading PDF. Review the staged file list for personal data and downloaded sources. On publication, confirm the main commit and the PDF before reporting the result.

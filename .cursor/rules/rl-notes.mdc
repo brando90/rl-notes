@@ -1,6 +1,8 @@
 ---
-description: Use the shared RL book instructions for all project work
+description: Project instructions for RL notes, prompts, source photos and PDF publication
 alwaysApply: true
 ---
 
-Read the root [AGENTS.md](../../AGENTS.md) before answering RL questions or changing this project. Apply its “Default notation” section and its exercise, solution and verification requirements. Keep that file as the single source of project rules. Land verified work on `main`, put new research experiments in numbered folders under `experiments/`, and never force-push.
+Read [AGENTS.md](../../AGENTS.md) and [the project workflow](../../CLAUDE.md#project-workflow) first. Apply Brando’s unified BMG–SB–H notation and keep PPO and GRPO author-led. Use the [experiment index](../../experiments/README.md) for every prompt, its original images and transcriptions, protocol and results. Retain all versions and follow the [archive procedure](../../experiments/archive/README.md).
+
+Keep the main PDF beside the LaTeX and publish the [reading copies](../../book/README.md) with each change. Run `make check`, inspect the PDF and give the reader the PDF link first.

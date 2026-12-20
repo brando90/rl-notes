@@ -4,11 +4,19 @@
 
 **TLDR** Answer the reader’s mathematical question first. Preserve the intermediate step in the book, give it an exercise when useful, and put the complete solution at the end.
 
+## Start here
+
+Refresh Brando’s shared rules at the start of a task. If the checkout is missing, run `git clone https://github.com/brando90/agents-config.git ~/agents-config`. Otherwise run `git -C ~/agents-config pull --ff-only`. Offline, use the local copy. Read `~/agents-config/INDEX_RULES.md` and the matching rules. With connector-only access use the [shared index](https://github.com/brando90/agents-config/blob/main/INDEX_RULES.md) and the referenced files directly.
+
+Follow the [instruction authoring guide](https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions) when writing agent instructions.
+
+Read the [project workflow](CLAUDE.md#project-workflow) before making changes.
+
 ## Default notation
 
 Use Brando’s unified **BMG–SB–H** notation by default for every RL explanation, derivation, exercise, and solution. Start from the joint trajectory law $P_{E,\theta}(\tau)$. Keep the environment $E$ and policy parameter $\theta$ visible in derived probabilities and values. Pair $A_t$ in $S_t$ with $(R_{t+1},S_{t+1})$. When a source suppresses a dependency, translate its symbols into this notation before explaining the step. Define any shorthand before using it. Apply this without waiting for a reminder.
 
-BMG-RL is an earlier local name. Use the [notation guide](book/notation.tex) as the dictionary. The names describe the project’s convention.
+BMG-RL is an earlier local name. Use the [notation guide](paper_latex_and_notes/rl_notes/notation.tex) as the dictionary. The names describe the project’s convention.
 
 - In discrete models $p_{E,\theta}(\tau)$ is the path mass. Use the joint outcome kernel $p_E(r_{t+1},s_{t+1}\mid a_t,s_t)$ and policy $\pi_\theta(a_t\mid s_t)$. Keep the sampled reward distinct from its conditional mean $R_E(s_t,a_t)$.
 - Write $V_{E,\theta},Q_{E,\theta}$. When reading Sutton and Barto, state the correspondence $v_\pi=V_{E,\theta}$ and $q_\pi=Q_{E,\theta}$. Use uppercase random variables, lowercase realizations, calligraphic spaces, and natural logarithms.
@@ -21,12 +29,14 @@ Brando will lead **PPO and GRPO** through his handwritten notes, questions and p
 
 ## Writing and verification
 
-1. Read the relevant chapter and the [public writing prompt](prompts/book.md). When discussing a particular line, identify the expression being replaced, state why the replacement holds, and show which factors remain fixed. Keep the direct trajectory proof independent of the recursive proof.
-2. Incorporate new reader questions as original explanations. Track sources in [coverage](sources/coverage.md) and distinguish source versions, pedagogical omissions and mathematical errors. Keep raw references and personal material outside this public repo.
+1. Read the relevant chapter and the [public writing prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md). When discussing a particular line, identify the expression being replaced, state why the replacement holds, and show which factors remain fixed. Keep the direct trajectory proof independent of the recursive proof.
+2. Incorporate new reader questions as original explanations. Track sources in [coverage](paper_latex_and_notes/sources/coverage.md) and distinguish source versions, pedagogical omissions and mathematical errors. Check the source and label any handwritten reading aids separately from printed numbering.
 3. Pair each exercise with a complete answer using the same semantic key. Keep the statement by its chapter and the answer in the last part. Verify rendered links in both directions. Treat a numerical check as evidence alongside a proof.
-4. Run `make check` and inspect changed PDF pages. Commit the updated reading PDF with the sources. Use [shared agent guidance](https://github.com/brando90/agents-config/blob/main/INDEX_RULES.md) for Brando’s workflow when available.
+4. Run `make check` and inspect changed PDF pages. Commit the full book, chapter PDFs, solutions, case study and `readers.json` with their sources. Lead with a [PDF link](book/README.md) when sharing a result.
 5. Keep independent writing and verification parallel when requested, with distinct file ownership.
 
 ## Git and experiments
 
-Land verified work on `main`. Fetch `origin/main` first and preserve concurrent work. Prefer experiments over branches: put each new research experiment in a numbered folder under `experiments/` on `main`. Routine book examples belong under `examples`. Never force-push. Create no leftover branch or pull request unless Brando asks or the harness can only push a session branch; then land the work on `main`.
+Commit and push directly to `main`, following the owner's standing instruction. Inspect changes and preserve concurrent work. Run `git pull --rebase` before pushing, never force-push, and never clobber in-flight edits. Each piece of work lives in `experiments/<name>/` on `main`. Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record. Do not create branches or pull requests for that work. Shared files such as `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript stay where they belong. With GitHub tools, read the current tip, integrate any changes and use a nonforced update with the expected parent.
+
+All prompts in this project belong to their [experiment](experiments/README.md), including book prompts. Store the runnable version in `expt_vN/cc.md`, the original requests in `expt_vN/prompts/`, and supplied prompt images in `assets/`. Save the original image bytes under a descriptive name with a same-name Markdown transcription, attribution, original filename and a link to the requesting prompt. Link both from the request. Preserve old versions. Exclude private links, credentials, correspondence and full reference downloads. Record the question in `PROTOCOL.md`, the findings in `results.md` and the status in the [index](experiments/README.md). Follow the [archive protocol](experiments/archive/README.md) when work closes.

@@ -1,0 +1,31 @@
+# Read the book
+
+**[Doc link](https://github.com/brando90/rl-notes/blob/main/book/README.md)**
+
+**[Full book · 44 pages](rl-notes.pdf)** · **[All 37 worked solutions](../paper_latex_and_notes/rl_notes/solutions/solutions.pdf)** · **[Anarres · 4 pages](anarres.pdf)**
+
+Brando Miranda · Reinforcement Learning · Reading edition 03
+
+**TLDR** Choose a chapter to read it with its own exercises, references and answers. The green links take you from a question to its answer and back in a PDF viewer.
+
+| Chapter PDF | Exercises | Full book |
+| --- | --- | --- |
+| [1. What is random in one step?](../paper_latex_and_notes/rl_notes/chapters/01-laws.pdf) | 1.1–1.3 | 5–6 |
+| [2. From a return to a value](../paper_latex_and_notes/rl_notes/chapters/02-values.pdf) | 2.1–2.4 | 7–8 |
+| [3. Evaluation and improvement](../paper_latex_and_notes/rl_notes/chapters/03-planning.pdf) | 3.1–3.5 | 9–10 |
+| [4. Learning from transitions](../paper_latex_and_notes/rl_notes/chapters/04-learning.pdf) | 4.1–4.3 | 11–12 |
+| [5. Policy gradients from trajectories](../paper_latex_and_notes/rl_notes/chapters/05-trajectories.pdf) | 5.1–5.12 | 13–18 |
+| [6. Critics and policy changes](../paper_latex_and_notes/rl_notes/chapters/06-critics.pdf) | 6.1–6.2 | 19–20 |
+| [7. What exactly is being unrolled?](../paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf) | 7.1–7.2 | 21–24 |
+| [8. Where is the LLM environment?](../paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 8.1–8.6 | 25–32 |
+
+## Two places to start
+
+- **Unrolling.** [Step 4.5](../paper_latex_and_notes/notes/unrolling.md) shows the substitution on the first page of Chapter 7. [The numbered photos](../experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/02_unrolling.md) show where the question arose.
+- **Anarres.** [The case study](anarres.pdf) starts with task mixtures, traces the verifier in the released implementation and ends with solutions 8.5 and 8.6. [The audit](../experiments/02_anarres_reset_start_20Dec2026/README.md) gives the exact comparison.
+
+## Read alongside the sources
+
+[Sutton and Barto, second edition](http://incompleteideas.net/book/the-book-2nd.html) · [Hamid, 66-page handout](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/99f0a2050dad7658118bd27314572768415ac6d9/data/RL_Notes__final_.pdf) · [Other versions](../paper_latex_and_notes/sources/permissions.md)
+
+[Manuscript folder](../paper_latex_and_notes/README.md) · [Project home](../README.md)

@@ -1,0 +1,55 @@
+\hypersetup{pageanchor=false}\begin{titlepage}
+\pagecolor{ink}\color{white}\sffamily
+\vspace*{.42in}
+{\large\color{pale}BRANDO MIRANDA\hfill READING EDITION\quad 03}\par
+\vspace{.55in}
+{\fontsize{37}{41}\selectfont\bfseries Reinforcement\\[3pt]Learning\par}
+\vspace{14pt}
+{\LARGE Notes, Derivations, and Exercises\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1in,y=.56in,>=Stealth]
+\foreach \x/\y/\s in {0/0/s,2/1/s',2/-1/\bot,4/2/1,4/0/0}{
+  \node[circle,draw=pale,line width=1pt,minimum size=27pt] at (\x,\y) {$\s$};}
+\foreach \x/\y/\u/\v/\l in {0/0/2/1/p,0/0/2/-1/1-p,2/1/4/2/u,2/1/4/0/1-u}{
+  \draw[->,line width=1pt,draw=pale,shorten >=16pt,shorten <=16pt] (\x,\y) -- node[above,sloped,text=white] {$\l$} (\u,\v);}
+\end{tikzpicture}
+\end{center}
+\vfill
+{\large One reward can depend on two decisions.\par}
+\vspace{5pt}
+{\color{pale}\rule{\linewidth}{.5pt}\par}
+{\normalsize From policy gradients to language models\hfill December 2026}
+\end{titlepage}
+\hypersetup{pageanchor=true}\nopagecolor\color{ink}
+\chapter{Preface}
+Suppose I choose a useful lemma and then apply it correctly. The proof checker
+pays once. If I improve either decision, I can increase my expected reward.
+Why, then, should a derivation that already includes all future rewards need
+a second term?
+
+That question motivates these notes. It took me longer to parse the word
+\emph{unrolling} in a proof than to check the product rule above it. A missing
+intermediate line can hide the object being expanded. The goal here is to make
+those lines visible.
+
+\section{How to read this book}
+Start with the distinction between a probability law and a sample in
+Chapter~\ref{ch:laws}. Chapters~\ref{ch:values}--\ref{ch:learning} turn that
+distinction into evaluation, planning and learning algorithms. Then try the
+same derivative two ways.
+
+\begin{itemize}[itemsep=5pt]
+\item \hyperref[ch:traj]{Chapter~\ref*{ch:traj}} differentiates the probability of a complete episode. It reaches the policy gradient theorem directly using conditioning.
+\item \hyperref[ch:rec]{Chapter~\ref*{ch:rec}} starts from the state value. Read \hyperref[eq:half]{step 4.5} if you came here from the proof on printed page 325 of Sutton and Barto \cite{sutton}. Check your understanding with \hyperref[ex:step-45]{Exercise~\ref*{ex:step-45}}.
+\end{itemize}
+
+Chapter~\ref{ch:critics} connects these proofs to learning from imperfect
+value estimates. The working draft in Chapter~\ref{ch:language} follows a
+model writing a proof, one token, one response or one tool call at a time.
+Try each problem before following its link to
+\hyperref[solutions]{Solutions to All Exercises}. Each answer links back.
+
+\idea{Scope}{These original notes use Sutton and Barto \cite{sutton} and
+Hamid \cite{hamid,deep66,deep} as reading companions. BMG--SB--H is
+our unified notation. Earlier drafts called it BMG-RL.}

@@ -1,7 +1,7 @@
 import unittest
 from math import exp, fsum, log, prod
 
-from examples.language_environment import (
+from src.examples.language_environment import (
     append_or_grade, expected_return, mixture, token_law, tool_law,
 )
 

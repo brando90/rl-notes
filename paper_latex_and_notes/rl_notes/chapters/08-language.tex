@@ -1,0 +1,429 @@
+\chapter[Where is the LLM environment?]{Where is the environment when a language model writes?}\label{ch:language}
+\begingroup
+\newcommand{\stopword}{\mathtt{EOS}}
+\newcommand{\tok}[1]{\mathtt{#1}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\ppath}{P_{E,\theta}}
+\newcommand{\checkact}{\act{Check}}
+\newcommand{\submitact}{\act{Submit}}
+\newcommand{\promptx}{\texttt{example (P : Prop) (h : P) : P := by}}
+\newcommand{\smallrow}{\renewcommand{\arraystretch}{1.27}\small}
+\key{Working draft.} The model just wrote \texttt{exact}. Who chose that
+token? Who made it part of the next state?
+
+The language model and its sampler implement $\pg$. The generation loop
+appends the chosen token and returns the new prefix with reward zero.
+That update is already an environment step. Sutton and Barto's
+$p(s',r\mid s,a)$ is our $p_E(r,s'\mid a,s)$, with the arguments
+reordered. Both rules can live in the same program.
+
+\idea{A test for finding $p_E$}{Freeze the current state $s$ and supply the
+action $a$ yourself. What reward and successor does the system return?
+The distribution of that pair is $p_E(r,s'\mid a,s)$. If only one pair
+is possible, the distribution puts mass one on it.}
+
+\section{One problem, three choices of action}
+Our prompt $x$ asks for a proof of $P$ given a proof $h$ of $P$.
+\begin{center}\promptx\end{center}
+A solution is \texttt{exact h}. Use a tiny teaching vocabulary and a
+checker that accepts precisely this answer. In a real task a tokenizer
+may split either word and a verifier may accept many proofs.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,
+  box/.style={rounded corners=3pt,fill=mist,draw=pine,inner sep=6pt}]
+\node[box] (a) at (0,0) {$s_0=(x,\varnothing)$};
+\node[box] (b) at (3.9,0) {$a_0=\tok{exact}$};
+\node[box] (c) at (9.3,0) {$(0,s_1)$};
+\draw[->] (a) -- node[above,text=pine] {$\pg$} (b);
+\draw[->] (b) -- node[above,text=pine] {$p_E(\cdot,\cdot\mid a_0,s_0)$} (c);
+\node[below=3pt of b,font=\footnotesize] {choose a token};
+\node[below=3pt of c,font=\footnotesize] {$s_1=(x,\tok{exact})$};
+\end{tikzpicture}
+\end{center}
+
+\begingroup\smallrow
+\begin{tabular}{@{}p{.18\linewidth}p{.30\linewidth}p{.46\linewidth}@{}}
+\toprule
+\key{One step} & \key{Policy supplies} & \key{Environment returns}\\\midrule
+Token & One token, e.g.\ \texttt{exact} & Extended prefix, zero now. At the stop token, grade and terminate.\\
+Response & The entire completion & Score and terminal state.\\
+Tool turn & A check or a submission & A diagnostic and new context, or a grade and termination.\\
+\bottomrule
+\end{tabular}\endgroup
+
+The first two descriptions can represent the same experiment. The third
+lets a reply change what the model writes next. The choice of step tells
+us which factors belong in the joint law.
+
+\clearpage
+\section{What is the kernel if no tool runs?}
+Write $u$ for the tokens already generated, $s=(x,u)$ and $u\cat a$ for
+concatenation. Here the model sees the entire state. The reset law
+$p_E(0,(x,\varnothing))$ gives the probability of drawing prompt $x$.
+For now hold $x$ fixed. The initial mass is one.
+
+\key{Specify each draw.} Sample $A_t\sim\pg(\cdot\mid S_t)$ from the
+actual decoding distribution. Given $s,a$, the fixed generation loop
+uses the following rule, with $b_E(x,u)$ the terminal grade.
+\[
+ f_E(s,a)=
+ \begin{cases}
+  \big(0,(x,u\cat a)\big),&a\ne\stopword,\\
+  \big(b_E(x,u),\perp\big),&a=\stopword .
+ \end{cases}
+ \qquad
+ p_E(r,s'\mid a,s)=\one\{(r,s')=f_E(s,a)\}.
+\]
+Here $\stopword$ is a real stop action. The dummy action $a_\perp$ in
+\eqref{eq:path} comes \emph{after} termination and produces no transition.
+Our finite grammar guarantees stopping. If a token budget can end an
+episode, also specify the remaining budget and its grading rule.
+
+\subsection{Read one successful path from left to right}
+Take $\pg(\tok{exact}\mid s_0)=p=0.60$ and
+$\pg(\tok{h}\mid s_1)=q=0.75$. The alternatives are an immediate stop
+and the wrong identifier \texttt{z}, respectively. After either identifier
+the policy emits $\stopword$ with probability one.
+
+\begingroup\smallrow
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cllclc@{}}
+\toprule
+$t$ & Prefix $u_t$ & $a_t$ & $\pg(a_t\mid s_t)$ & $(r_{t+1},s_{t+1})$ & $p_E$\\\midrule
+0 & empty & \texttt{exact} & $.60$ & $(0,(x,\tok{exact}))$ & $1$\\
+1 & \texttt{exact} & \texttt{h} & $.75$ & $(0,(x,\tok{exact\ h}))$ & $1$\\
+2 & \texttt{exact h} & $\stopword$ & $1$ & $(1,\perp)$ & $1$\\
+\bottomrule
+\end{tabular*}\endgroup
+
+Multiply the alternating factors of \eqref{eq:path}. The reset and dummy
+factors are one, so $\ppath(\tau_{\rm pass})=.60(1)\,.75(1)\,1(1)=.45$.
+For a path that appends \texttt{z} after selecting \texttt{h}, the middle
+environment factor is zero. Determinism constrains which paths exist.
+
+\idea{Where did the randomness go?}{Given $s_0$ and the action
+\texttt{exact}, the indicated successor has probability one. Given only
+$s_0$, its probability is $K_{E,\theta}(s_0,s_1)=.60$. The second
+calculation averages over the action, exactly as in Chapter~\ref{ch:rec}.}
+
+\exercise{token-kernel}{What was conditioned on?}{Compute three different probabilities}{Core}
+Find the probability of reaching the prefix \texttt{exact h} from reset,
+the probability of reaching it from $s_1$, and the probability from $s_1$
+given that \texttt{h} has already been chosen. Account for all three
+terminal paths.
+
+\clearpage
+\section{Why can an entire response be one action?}
+Hold the prompt fixed and allow no intermediate feedback beyond
+appending the chosen tokens. With $\gamma=1$ and only a terminal grade,
+we can run the same experiment as a contextual bandit. A prompt is its
+context, and one sampled response ends the episode \cite{ouyang,lambert}.
+
+\key{Keep the stopping event.} Let $y=(y_0,\ldots,y_{m-1})$ denote an
+exact token sequence including its first $\stopword$. Its probability is
+\begin{equation}\label{eq:sequence-action}
+ \Pi_\theta(y\mid x)=\prod_{t=0}^{m-1}
+ \pg(y_t\mid x,y_{<t}).
+\end{equation}
+For this fixed token path each valid prefix update has mass one. This is
+the chain rule for dependent choices. If several token sequences decode
+to the same string, sum their masses to obtain the string probability.
+
+Write $y^-$ for the tokens before the stop. The response-level environment
+uses a different step size. In this description $T=1$ and
+\[
+ p_E^{\rm resp}(r,\perp\mid y,x)=\one\{r=b_E(x,y^-)\}.
+\]
+There is one payment in either description. The expected grade is
+\[
+ J_x(\theta)=\sum_y \Pi_\theta(y\mid x)b_E(x,y^-)=p q=.45 .
+\]
+Here $J_x$ denotes the fixed-prompt objective with $E$ held fixed.
+The grade averages over no additional randomness in this example.
+
+\subsection{One payment still has two ways to change}
+Let $p=\sigma(\alpha)$ and $q=\sigma(\beta)$ with
+$\sigma(z)=1/(1+e^{-z})$ and $\theta=(\alpha,\beta)$. Applying
+\eqref{eq:q} gives the same derivatives as differentiating $pq$.
+\[
+ \Q(s_0,\tok{exact})=q,\qquad
+ \partial_\alpha J_x=p(1-p)q=.18,\qquad
+ \partial_\beta J_x=pq(1-q)=.1125 .
+\]
+The first token earns zero immediately. Its action value is $.75$ because
+it opens the chance to finish. The partial derivative in $\beta$ includes $p$ because
+the model can choose the identifier only after reaching that prefix.
+Equivalently, $\grad\log\Pi_\theta(y\mid x)$ is the sum of token scores.
+This is the one-payment argument of Exercise~\ref{ex:step-45} in text.
+
+\exercise{response-clock}{Which clock discounts the reward?}{Compare the two objectives}{Core}
+Set $\gamma=.9$ per token. Compute the expected return in both
+descriptions if the same grade is paid on their last step. How must the
+one-step grade change for a general length $m$ to preserve that return?
+
+\clearpage
+\section{What changes when the checker talks back?}
+Keep the same proof. This time the interface offers a trial check before
+the final submission. On a check the environment runs a tool, appends
+the reply and leaves one submission. A submission always terminates.
+This adds a decision that can depend on feedback \cite{react}.
+
+Let $c=\checkact(\tok{exact\ z})$ and let $s_d,s_w$ contain the
+original prompt, the check request, a diagnostic $d$ or timeout $w$, and
+the remaining budget. Assume the whole state is visible for this example.
+\[
+ p_E(0,s_d\mid c,s_0)=.8,\qquad p_E(0,s_w\mid c,s_0)=.2 .
+\]
+The chance of receiving a diagnostic belongs to the environment. The
+chance of asking for a check belongs to the policy. All the numbers
+below are illustrative.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={font=\small},lbl/.style={font=\footnotesize,align=center},
+ state/.style={draw=pine,fill=mist,inner sep=4pt,rounded corners=2pt}]
+\node[state] (s) at (0,0) {$s_0$};
+\node[state] (a) at (2.8,0) {$c$};
+\node[state] (d) at (6.1,.82) {$s_d$};
+\node[state] (w) at (6.1,-.82) {$s_w$};
+\node[state] (y) at (10.6,.82) {submit \texttt{exact h}};
+\node[state] (z) at (10.6,-.82) {submit \texttt{exact h}};
+\draw[->] (s)--node[above,lbl,text=pine] {$\pg=.4$} (a);
+\draw[->] (a)--node[above,sloped,lbl,text=ochre] {$p_E=.8$} (d);
+\draw[->] (a)--node[below,sloped,lbl,text=ochre] {$p_E=.2$} (w);
+\draw[->] (d)--node[above,lbl,text=pine] {$\pg=.75$} (y);
+\draw[->] (w)--node[above,lbl,text=pine] {$\pg=.25$} (z);
+\end{tikzpicture}
+
+{\small Only successful branches are drawn. Each final grade is one.}
+\end{center}
+All other policy choices submit a wrong answer immediately. Using
+$\gamma=1$, sum the two successful paths.
+\[
+ J_x(\theta)=
+ \underbrace{.4\cdot .8\cdot .75}_{.24\text{ via diagnostic}}+
+ \underbrace{.4\cdot .2\cdot .25}_{.02\text{ via timeout}}=.26 .
+\]
+Both paths have the same two model actions. Their masses $.24$ and
+$.02$ add to $.26$ when we sum over the tool reply. Multiplying the two
+policy factors on the top branch gives $.30$ and misses the chance
+that the diagnostic actually arrives. The policy can react after reading
+it. A single response chosen at reset cannot adapt to that reply.
+
+\idea{Who wrote each token?}{The request and submission were sampled by
+the policy. The diagnostic was generated by the tool. It appears in the
+next context and has no action score of its own. A language model can
+read many more tokens than it is responsible for generating.}
+
+\exercise{tool-reply}{A broken checker}{Separate a path probability from a score}{Core}
+If the tool always times out, leave the policy fixed and recompute
+$J_x$. Which conditional probabilities changed? Which factors in the
+successful timeout path contribute directly to its policy score?
+
+\clearpage
+\section{State, observation and hidden tests}
+What if the full environment state includes tests the model cannot see?
+A state sufficient for the simulator can contain the prompt, transcript,
+remaining budget and hidden test set. The model might receive only the
+prompt and transcript.
+
+Write $O_t$ for the observation and $H_t$ for the history available
+to the model at decision $t$, including the available observations,
+previous actions and any revealed rewards. In general use
+$\pg(a_t\mid h_t)$. Conditioning the model on the hidden tests would
+give it information the actual solver lacks.
+
+\subsection{Where do the observations enter the path law?}
+For a deterministic observation $o_t=\omega_E(s_t)$, keep
+$p_E(r_{t+1},s_{t+1}\mid a_t,s_t)$ unchanged and read $h_t$ from the
+path. For a random observation, one convenient extension is the joint
+kernel $p_E(r_{t+1},s_{t+1},o_{t+1}\mid a_t,s_t)$. The complete path,
+including hidden states, has mass
+\[
+\begin{aligned}
+ P_{E,\theta}(\tau_{\rm full})&=p_E(0,s_0,o_0)\\[-2pt]
+ &\quad{}\cdot\prod_{t=0}^{T-1}
+ \pg(a_t\mid h_t)\,
+ p_E(r_{t+1},s_{t+1},o_{t+1}\mid a_t,s_t).
+\end{aligned}
+\]
+Sum over hidden variables for a visible transcript probability. With a
+fixed environment and positive path mass, the same argument as L6 gives
+\[
+ \grad\log P_{E,\theta}(\tau_{\rm full})=
+ \sum_{t=0}^{T-1}\grad\log\pg(a_t\mid h_t).
+\]
+If an action is itself generated as several tokens, apply
+\eqref{eq:sequence-action} within that action. Sum scores only for model
+choices. Externally supplied tokens remain in the conditioning context.
+Search-R1 applies this distinction to retrieved passages \cite{searchr}.
+A separate training objective can of course use observations differently.
+
+\idea{Where does another model belong?}{A frozen judge can be part of
+$E$. Its sampled grade can make $p_E$ stochastic. If the judge shares
+the parameters being differentiated, revisit the fixed-environment
+assumption before discarding any score terms.}
+
+\exercise{hidden-test}{One hidden test, two checks}{Check the Markov assumption}{Challenge}
+At reset draw a fair hidden bit $B$ once. A check of a proposed bit
+returns pass exactly when it equals $B$. After seeing that 0 failed,
+the model checks 1. Find its pass probability. What if $B$ is redrawn
+independently for each check? Can the original prompt alone describe
+the updated prediction in the first experiment?
+
+\clearpage
+\section{What is an environment in an LLM project?}
+The word \emph{environment} can name the whole task setup $E$ or one
+part of it. When comparing training environments in a project such as
+\href{https://github.com/brando90/anarres}{Anarres}, ask which factor
+of the joint law changed. The examples below use invented numbers.
+
+\begingroup\smallrow
+\begin{tabular}{@{}p{.32\linewidth}p{.62\linewidth}@{}}
+\toprule
+\key{Change one feature} & \key{Locate the change}\\\midrule
+Sample other problems & Change $p_E(0,s_0)$. The rule after a given prompt may remain identical.\\
+Change a proof checker & Change the grade or diagnostics in $p_E(r,s'\mid a,s)$. The same text can receive a different outcome.\\
+Allow retries or tools & Change admissible actions, state, transitions or stopping. Include any remaining budget.\\
+Hide a diagnostic & Change the observation rule. The underlying checker can stay the same.\\
+Change model or temperature & Change the action law if the model and decoder form the policy. Keep the action interface fixed for comparison.\\
+Change step size & Specify the new clock and reward timing. Recheck the objective before comparing returns.\\
+\bottomrule
+\end{tabular}\endgroup
+
+\subsection{A change at reset can move the whole objective}
+Suppose a fixed model passes problem $x$ with probability $.45$ and
+problem $z$ with probability $.05$. Let $w=p_E(0,(x,\varnothing))$,
+with all remaining mass on $z$. With the same checker and decoder,
+\[
+ J_E(\theta)=wJ_x(\theta)+(1-w)J_z(\theta)=.05+.40w .
+\]
+Changing $w$ from $.25$ to $.75$ raises the average grade from $.15$ to
+$.35$. The model parameters stayed fixed. This calculation describes
+the sampled tasks. To measure learning, compare the policies on a common
+evaluation law. A binary grade bounds the possible gain by
+$1-J_E(\theta)$, but the starting score alone cannot determine the gain.
+
+\idea{A question to answer before an experiment}{Write down a concrete
+reset, one action, the reward and successor returned by the system, and
+exactly what the model can observe. Mark who generated every part of
+the transcript. Then write the two factors $\pg$ and $p_E$ for that
+step. This also works when every environment output is deterministic.}
+
+\exercise{environment-mixture}{Did the model learn?}{Disentangle task selection and improvement}{Core}
+A second model has pass probabilities $(.40,.25)$ on $(x,z)$.
+Compare it at $w=.25$ with the first model at $w=.75$. Then compare
+both models at $w=.5$. Explain any reversal.
+
+\clearpage
+\section{Anarres\quad Which probability changes?}\label{sec:anarres}
+\key{The controlled OpenR1-Math study.} Fix a model size, seed and
+starting policy. Switch from the high-mixed, high-admission quadrant
+(HH) to low-mixed, high-admission (LH). What does that switch do to
+the Sutton--Barto environment?
+
+\idea{It changes the reset law.}{The training file supplies a different
+set of problem and answer pairs. For a fixed pair and a fixed response,
+the program applies the same grading rule in both quadrants.}
+
+\subsection{Read the configuration as a probability model}
+A row is $z=(x,y^\star)$, where $x$ is the problem and $y^\star$ is
+the reference answer. In the token view, write
+$S_t=(X,Y^\star,U_t)$ with generated prefix $U_t$. The observation
+$O_t=(X,U_t)$ includes the fixed prompt formatting implicitly.
+The model sees the question. The verifier also gets the answer key.
+Let $c$ index a quadrant and let $D_c$ be its set of 256 rows.
+
+\begingroup\smallrow
+\begin{tabular}{@{}p{.34\linewidth}p{.60\linewidth}@{}}
+\toprule
+\key{Code or field} & \key{BMG--SB--H interpretation}\\\midrule
+\href{https://github.com/brando90/anarres/blob/0cbb3fd405e26478855eacad821caebd05780381/experiments/mathematics/environment-utility/scripts/select_v4_abc_cells.py\#L87-L99}{\texttt{select\_v4\_abc\_cells.py}} &
+Uses starting-policy trials to select rows for each quadrant.\\
+\href{https://github.com/brando90/anarres/blob/0cbb3fd405e26478855eacad821caebd05780381/experiments/mathematics/environment-utility/configs/1p7b_4b/4b_high_mixed_high_adm_seed9001_v4_256x2pass.yaml\#L89-L113}{\texttt{data.train.data\_path}} &
+Chooses $D_c$. The loader shuffles the rows.\\
+\href{https://github.com/NVIDIA-NeMo/RL/blob/5fb588932bf835506a8a5bac01de4f8c7ab0a065/nemo_rl/data/processors.py\#L446-L470}{\texttt{math\_hf\_data\_processor}} &
+Presents the problem to the model and puts $y^\star$ in
+\texttt{ground\_truth} metadata.\\
+\href{https://github.com/NVIDIA-NeMo/RL/blob/5fb588932bf835506a8a5bac01de4f8c7ab0a065/nemo_rl/environments/math_environment.py\#L438-L506}{\texttt{MathEnvironment.step}} &
+Compares the generated response with $y^\star$ using the same
+\texttt{hf\_math\_verify} rule and ends the episode.\\
+\bottomrule
+\end{tabular}\endgroup
+
+For a uniformly chosen row position in a pass, the boundary factor is
+\[
+ p_{E_c}\big(0,(x,y^\star,\varnothing)\big)
+ =\frac{\one\{(x,y^\star)\in D_c\}}{256}.
+\]
+This is a marginal over positions. A shuffled pass does not require
+independent draws with replacement.
+
+\subsection{Hold the task fixed, then supply a response}
+At the response level, $a$ is the entire answer. Let $b(a,y^\star)$
+be the common binary grade. For an ordinary completed response,
+\[
+ p_{E_c}(r,\perp\mid a,(x,y^\star))
+   =\one\{r=b(a,y^\star)\}.
+\]
+At token resolution, each earlier step still appends the sampled
+token with zero reward. Both descriptions place $c$ in the reset law.
+The common kernel is defined on the union of tasks, even when a
+particular task has zero reset mass in a given quadrant.
+
+\clearpage
+\section{One verifier, different training signals}
+Take two real rows from the 4B study. The
+\href{https://github.com/brando90/anarres/blob/0cbb3fd405e26478855eacad821caebd05780381/experiments/mathematics/environment-utility/data/training_cells/4b_high_mixed_high_adm_v4_256.jsonl\#L36}{HH row}
+asks how many $x\in[1,3]$ share their fractional part with $x^2$.
+Its key is 7. The
+\href{https://github.com/brando90/anarres/blob/0cbb3fd405e26478855eacad821caebd05780381/experiments/mathematics/environment-utility/data/training_cells/4b_low_mixed_high_adm_v4_256.jsonl\#L146}{LH row}
+asks for the number of trailing zeros in $\binom{125}{64}$.
+Its key is 0.
+
+\key{A counterfactual.} Supply the same unambiguous answer
+$\boxed{7}$ to both. The first task earns one and the second earns
+zero. The answer key changed with the state. Holding the first row
+fixed and grading it again with the LH configuration still yields one.
+The LH sampler simply never selects that row.
+
+\subsection{Where the difference enters the gradient}
+With unit discount, let $\Pi_\theta$ be the whole-response policy of
+\eqref{eq:sequence-action} and write $d_c(z)$ for the reset mass above.
+Then for a complete response and grade,
+\[
+\begin{aligned}
+ P_{E_c,\theta}(z,a,r)
+ &=\underbrace{d_c(z)}_{\text{changes with }c}
+   \underbrace{\Pi_\theta(a\mid x)}_{\text{fixed given }x,\theta}
+   \underbrace{\one\{r=b(a,y^\star)\}}_{\text{same grader}},\\
+ \grad J_{E_c}(\theta)
+ &=\sum_z d_c(z)\sum_a b(a,y^\star)\grad\Pi_\theta(a\mid x).
+\end{aligned}
+\]
+Here $J$ is expected correctness. This identity describes the population
+objective. A training implementation can additionally mask truncated
+outputs. As the policies learn, their parameters can diverge too.
+
+\subsection{The released 4B probe}
+Each quadrant contributes 256 groups of eight responses. A mixed group
+has at least one correct and one incorrect answer. These figures come
+from the \href{https://github.com/brando90/anarres/blob/0cbb3fd405e26478855eacad821caebd05780381/experiments/mathematics/environment-utility/results/mechanism/prerl_rho_h.csv\#L10-L13}{released pre-training measurements}.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\key{Quadrant} & \key{Accuracy} & \key{Mixed groups} & \key{Admitted}\\\midrule
+HH & $31.01\%$ & $219/256$ & $60.99\%$\\
+LH & $30.71\%$ & $37/256$ & $61.82\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same overall success rate can come from uncertainty on many
+problems or reliable success on some and reliable failure on others.
+The grader needs no change for this difference to appear.
+
+\exercise{anarres-reset}{Swap the file or swap the grader?}{Locate the intervention}{Core}
+Give the HH row above its reset mass under HH and LH. Then keep the
+row fixed and award half credit for an incorrect response. Which factor
+in the joint law changes in each experiment?
+\endgroup

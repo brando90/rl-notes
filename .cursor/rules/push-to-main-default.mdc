@@ -1,13 +1,6 @@
 ---
-description: RL notes git default — land verified work straight on main and leave no leftover branch.
+description: Preserve concurrent work and publish verified changes directly on main
 alwaysApply: true
 ---
 
-# Git: push to `main` by default, experiments over branches
-
-Follow the “Git and experiments” section in `AGENTS.md` (mirrored in `CLAUDE.md`).
-
-- Land verified work straight on `main`: `git fetch origin`, rebase onto `origin/main`, run `make check` for book changes, then `git push origin HEAD:main`. If the push is rejected, fetch and rebase again. Never force-push `main`.
-- Prefer experiments over branches. Put each new research experiment in a numbered folder under `experiments/` on `main`. Routine book examples belong under `examples`.
-- Create no branch and no pull request on `origin` unless Brando asks for one, or the harness can only push a session branch. In that case land the work on `main` in the same session.
-- Preserve concurrent work. Do not park backup, snapshot or work-in-progress branches on `origin`.
+Follow [Git and experiments](../../AGENTS.md#git-and-experiments). Keep research work in numbered experiment folders on `main`. Keep shared book examples in `src/examples/`. Fetch the latest tip, integrate concurrent changes, verify, and push directly to `main`. Never force-push. Do not create a branch or pull request for ordinary work.
