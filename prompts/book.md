@@ -18,6 +18,12 @@ Write for readers who know probability and calculus and are learning RL. Show th
 4. Translate the step-6 probability to the marginal of the joint path law. Explain why a fixed environment still affects that probability. Show the one-step action mixture and derive the matrix power for longer paths. Contrast presence at time $k$ with a first hit. Note the unit contribution at the fixed start at time zero.
 5. Reconcile the two proofs term by term. An immediate reward appears when the value recurrence is expanded. Its gradient recurrence introduces the contribution from changing an action probability weighted by the full action value. Show why a single reward can respond to several decisions, using [the one-payment exercise](../book/solutions/recurrence.tex). Explain which effect disappears with an immediate-reward-only weight.
 
+## From Sutton and Barto to language models
+
+Start with the reader's question, “When the model writes text, what exactly is the environment kernel $p_E$?” Keep one problem fixed. Compare one token, one complete response and one interaction with a tool as three choices of action. For each, specify the initial law, state, observation, policy, joint reward and successor kernel, and stopping rule. Write the probability of a concrete path under $P_{E,\theta}$ and identify who sampled each random variable.
+
+Show where a verifier, a tool response and a hidden test enter. Derive when token probabilities equal the probability of a complete response. Explain why an environment with deterministic text updates still matters. Carry the example into a gradient calculation, with a matching exercise and end solution. Keep the separate author-led topics on the roadmap.
+
 ## Develop the foundation and extend it
 
 - Leave PPO and GRPO on the [author-led roadmap](../AGENTS.md#author-led-topics). Brando will set the direction through his handwritten notes and prompts.
