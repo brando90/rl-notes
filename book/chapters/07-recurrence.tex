@@ -1,0 +1,175 @@
+\chapter{What exactly is being unrolled?}\label{ch:rec}
+\idea{Step 4 to step 5}{Yes, it is one step. Read the annotation as
+\emph{unrolling the recurrence for $\nabla v_\pi$}. Apply the preceding
+identity at $s'$ and substitute the result for the one derivative in orange.}
+
+We are reading the boxed proof in Sutton and Barto \cite[Sec.~13.2, p.~325]{sutton}.
+The numbers here are our reading labels. The printed proof uses an undiscounted
+episodic model. Use $\nabla=\nabla_\theta$, $\pi=\pi_\theta$, $v_\pi=\V$ and $q_\pi=\Q$.
+Assume a finite proper task with differentiable policy, fixed environment and
+zero terminal value. Start after the product rule, the Bellman substitution and marginalization over rewards.
+\begin{equation*}\tag{4}\label{eq:four}
+\nabla v_\pi(s)=\sum_a\left[
+(\nabla\pi(a\mid s))q_\pi(s,a)+
+\pi(a\mid s)\sum_{s'}P(s'\mid s,a)
+\underbrace{\focus{\nabla v_\pi(s')}}_{\text{replace this}}\right].
+\end{equation*}
+This is true at \emph{every} decision state. Copy it. In the copy, first rename
+the summation variables $a,s'$ to $a',s''$. This frees up the name $s'$.
+Now plug $s'$ in for the free argument $s$.
+\begin{equation*}\tag{4.5}\label{eq:half}
+\focus{\nabla v_\pi(s')}=
+\sum_{a'}\left[(\nabla\pi(a'\mid s'))q_\pi(s',a')+
+\pi(a'\mid s')\sum_{s''}P(s''\mid s',a')\nabla v_\pi(s'')\right].
+\end{equation*}
+For terminal $s'$, simply use zero. Equivalently, let the sum over its
+available actions be empty. Inserting the whole right side gives
+\begin{equation*}\tag{5}\label{eq:five}
+\begin{aligned}
+\nabla v_\pi(s)=\sum_a\Big[&(\nabla\pi(a\mid s))q_\pi(s,a)\\
+  &+\pi(a\mid s)\sum_{s'}P(s'\mid s,a)\\[-3pt]
+  &\ \cdot\focus{\sum_{a'}\Big[(\nabla\pi(a'\mid s'))q_\pi(s',a')}\\
+  &\qquad\quad\focus{+\pi(a'\mid s')\sum_{s''}P(s''\mid s',a')\nabla v_\pi(s'')\Big]}\Big].
+\end{aligned}
+\end{equation*}
+The two orange lines together are the continuation marked 5.1 in the
+reading notes. The original $q_\pi(s,a)$ and both weights outside the orange
+expression stay put. The unresolved derivative has moved from $s'$ to $s''$.
+All successors remain in the sums. A rollout would have sampled a particular
+successor. We have made one symbolic substitution and taken no new derivative.
+
+\clearpage
+\section{Why was I expecting a reward?}
+That expectation makes sense for the value equation. Compare the recurrences
+side by side, now with the discount restored. Let $r_\pi(s)=\sum_a\pi(a\mid
+s)\bar r(s,a)$, $P_\pi(s,x)=\sum_a\pi(a\mid s)P(x\mid s,a)$ for decision states
+$x$, and $D(s)=\nabla v_\pi(s)$. Define
+\[
+ B(s)=\sum_a(\nabla\pi(a\mid s))q_\pi(s,a).
+\]
+\begin{center}\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\key{Expand} & \key{Recurrence} & \key{One substitution}\\\midrule
+Value & $v=r_\pi+\gamma P_\pi v$ & $r_\pi+\gamma P_\pi r_\pi+\gamma^2P_\pi^2 v$\\
+Gradient & $D=B+\gamma P_\pi D$ & $B+\gamma P_\pi B+\gamma^2P_\pi^2 D$\\
+\bottomrule
+\end{tabular}\end{center}
+Each expansion introduces a copy of its own first term. To see why the
+second row starts with $B$, differentiate the first row componentwise.
+\begin{align*}
+ D&=\underbrace{\nabla r_\pi+\gamma(\nabla P_\pi)v}_{B}
+           +\gamma P_\pi D,\\
+ B(s)&=\sum_a\nabla\pi(a\mid s)
+ \underbrace{\left[\bar r(s,a)+\gamma\sum_x P(x\mid s,a)v_\pi(x)\right]}_{q_\pi(s,a)}.
+\end{align*}
+A fixed reward outcome has derivative zero. Its \emph{probability} can
+change when the policy changes. Replacing $q_\pi(s,a)$ by only $\bar r(s,a)$
+throws away the effect of the current action on which successor is reached.
+
+\section{Why the same payoff can influence two terms}
+Imagine a selector and a solver. The selector chooses which problem reaches
+the solver. Hold solver behavior fixed and improve selection. That is $B(s)$.
+Now hold selection probabilities fixed and improve the solver once it receives
+a problem. That is $\gamma(P_\pi D)(s)$. When both share parameters, a small
+parameter change can do both things.
+
+\idea{Check the units}{In the first term a probability derivative multiplies a return.
+In the second, a probability multiplies a return derivative. Both have units of
+return per unit change in the parameter. Adding $q_\pi$ to $v_\pi$ as payments
+would be a different equation.}
+
+\clearpage
+\section{From one substitution to all visits}
+Repeated unrolling means repeatedly substituting the recurrence into itself.
+Write $M=\gamma P_\pi$. Replace only the last orange $D$ each time.
+\[
+ B+M\focus{D}\;\longrightarrow\;B+M(B+M\focus{D})
+ \;\longrightarrow\; B+MB+M^2(B+M\focus{D}).
+\]
+After exposing $n$ local terms the exact finite identity is
+\begin{equation*}\tag{R}\label{eq:tail}
+ D=\sum_{k=0}^{n-1}M^kB+M^nD.
+\end{equation*}
+For $n=1$ this is the recurrence. Replacing the last $D$ by $B+MD$
+adds $M^nB$ and leaves $M^{n+1}D$, which proves induction. Since $P_\pi$
+has nonnegative rows summing to at most one,
+$\|M^nD\|_\infty\le\gamma^n\|D\|_\infty$. For $\gamma=1$ use the sharper
+bound $\sup_s\Pr_s(T>n)\|D\|_\infty$. It goes to zero for almost-sure
+absorption from each state of a finite model. In that case $P_\pi^m$ has
+maximum row sum below one for some $m$, so the series also converges absolutely.
+
+The entry $(P_\pi^k)_{sx}$ sums products of transition probabilities over
+all length-$k$ paths staying in the decision set. It equals
+$\Pr_\pi(S_k=x,k<T\mid S_0=s)$. For $k=0$, $P_\pi^0=I$ includes the start.
+Take the limit and regroup by location to get the line marked 6.
+\begin{equation*}\tag{6}\label{eq:six}
+ D(s)=\sum_{x\in\Sset}\underbrace{\sum_{k\ge0}\gamma^k
+ \Pr_\pi(S_k=x,k<T\mid S_0=s)}_{\text{discounted visits from }s}\, B(x).
+\end{equation*}
+Average over the fixed start law. Then $\nabla J=\sum_x\etaE(x)B(x)$,
+exactly the result of Chapter~\ref{ch:traj}. In that proof the term at
+time $k$ is $\E[\gamma^k g_kG_k]$. Given $S_k=x$ and survival, we have
+$\E[g_k G_k\mid S_k=x,k<T]=B(x)$ since $\pi\nabla\log\pi=\nabla\pi$.
+A payment $R_j$ appears in the row $R_j\sum_{k<j}g_k$ with weight
+$\gamma^{j-1}$. Each score describes a different decision that could affect it.
+
+\exercise{step-45}{One reward, two decisions}{Reconstruct the substitution and audit the gradient}{Synthesis}
+\begin{enumerate}
+\item Cover steps 4.5 and 5. Derive both from 4. Which factor moves? Give
+the discounted $n$-term remainder and conditions for dropping it.
+\item A useful lemma is selected with probability $p(\theta)$. Failure stops the
+episode. The first reward is zero. Given selection, the solver policy chooses a valid proof with
+probability $u(\theta)$ and earns one for success, zero otherwise. Find
+$\nabla J$ from the payment law and then from the recurrence.
+\item Set $p=u=\theta\in(0,1)$. Evaluate the return mean and slope at
+$\theta=1/2,\gamma=1$. Explain the two derivative terms. What would using
+only the first immediate reward lose?
+\end{enumerate}
+
+\clearpage
+\section{Whose probability is it?}\label{sec:whose}
+In step 6 the shorthand $\Pr(s_0\to s,k,\pi_\theta)$ displays the policy
+and hides the environment. In our joint notation, for $s_0,s\in\Sset$,
+\begin{equation*}\tag{K}\label{eq:visit}
+ d^{s_0}_{E,\theta,k}(s)
+ :=\Pr_{E,\theta}(S_k=s,\ k<T\mid S_0=s_0)
+ =\big[K_{E,\theta}^k\big]_{s_0s}.
+\end{equation*}
+Use $K_{E,\theta}$ for the live-state matrix $P_\pi$ to distinguish it
+from the full trajectory law $P_{E,\theta}(\tau)=p_{E,\theta}(\tau)$.
+At $k=1$ the two inputs are visible.
+\[
+ K_{E,\theta}(x,s)=\sum_a
+ \underbrace{\pi_\theta(a\mid x)}_{\text{policy}}
+ \underbrace{\sum_r p_E(r,s\mid a,x)}_{\text{environment}} .
+\]
+At $k=2$, sum $K_{E,\theta}(s_0,x)K_{E,\theta}(x,s)$ over every live
+intermediate $x$. Repeating this argument gives the matrix power. At zero
+steps $K^0=I$, so the answer is $\one\{s=s_0\}$.
+
+\subsection{Read it directly off the joint law}
+For finite episodes with an almost-sure end and $\rho(s_0)>0$, condition
+the original path mass and sum all matching paths.
+\[
+ d^{s_0}_{E,\theta,k}(s)=
+ \frac{\sum_{\tau:\,S_0(\tau)=s_0,\,k<T(\tau),\,S_k(\tau)=s}
+                  P_{E,\theta}(\tau)}{\rho(s_0)} .
+\]
+For a fixed start the denominator is one. If $\rho(s_0)=0$, initialize
+at $s_0$ instead. For continuing tasks use the length-$k$ prefix law.
+The event asks where the process is at time $k$. Earlier visits are
+allowed. Summing $\gamma^k d^{s_0}_{E,\theta,k}(s)$ over $k$ produces
+discounted visits. With a random start average over $s_0$ using $\rho$.
+
+\idea{Two inputs, one differentiation variable}{Changing either the policy
+or the environment can change this probability. In policy optimization
+we hold $E$ fixed. The derivative of $p_E$ is zero, while $\nabla_\theta
+K_{E,\theta}$ can be nonzero through $\pi_\theta$. Identical successor
+laws across actions can make the policy irrelevant at a particular step.}
+
+\exercise{whose-law}{A fixed environment can still matter}{Differentiate a state marginal}{Core}
+At $s_0$, take action 1 with probability $p=\sigma(\theta)$. The two
+actions reach $s$ with probabilities $c_1=0.9$ and $c_0=0.2$. Find the
+one-step probability and its logit derivative at $\theta=0$. Repeat for
+$c_1=c_0=0.2$. Which quantities did you hold fixed?

@@ -1,0 +1,31 @@
+name: Check the book
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install LaTeX and the PDF reader
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-pictures lmodern
+          python -m pip install -r requirements-check.txt
+      - name: Build the book and run the checks
+        run: make check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rl-notes
+          path: rl-notes.pdf
+          if-no-files-found: error

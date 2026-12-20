@@ -1,0 +1,50 @@
+# A null digest or byte retrieval date means we have no pinned copy.
+reviewed: "2026-12-20"
+numbering: "Printed pages for Sutton and Barto. One-based PDF pages for Hamid."
+references:
+  - key: sutton-barto
+    bibtex: sutton
+    title: "Reinforcement Learning: An Introduction"
+    authors: ["Richard S. Sutton", "Andrew G. Barto"]
+    edition: "Second, MIT Press, 2018"
+    isbn: "9780262039246"
+    url: "https://mitpress.mit.edu/9780262039246/reinforcement-learning/"
+    author_page: "http://incompleteideas.net/book/the-book-2nd.html"
+    pdf_candidate: "http://incompleteideas.net/book/RLbook2020.pdf"
+    print_pages: 552
+    locator: "Section 13.2, printed p. 325, boxed episodic proof"
+    review: "Publisher record and printed proof checked. The author-hosted PDF revision remains unverified."
+    license_observation: "CC BY-NC-ND 2.0 reported for a 2020 copy. Check the exact file before reuse."
+    revision: null
+    retrieved: null
+    pages: null
+    sha256: null
+    conversion: pending
+  - key: hamid-rl
+    bibtex: hamid
+    title: "Reinforcement Learning"
+    authors: ["Jubayer Ibn Hamid"]
+    edition: "Stanford CS224R notes, Spring 2025 course"
+    url: "https://jubayer-ibn-hamid.github.io/data/reinforcement_learning_notes.pdf"
+    locator: "Section 1.4, pp. 12–13. Theorem 2.1 and normalized form, pp. 15–16."
+    review: "Web PDF inspected via the author's page. No local byte copy."
+    license_observation: "Permission for full reproduction unconfirmed."
+    revision: null
+    retrieved: null
+    pages: 38
+    sha256: null
+    conversion: pending
+  - key: hamid-deep
+    bibtex: deep
+    title: "Deep Reinforcement Learning"
+    authors: ["Jubayer Ibn Hamid"]
+    edition: "Companion course notes"
+    url: "https://jubayer-ibn-hamid.github.io/data/RL_Notes__final_.pdf"
+    locator: "Lemma 6, p. 13. Lemma 7 and Theorem 8, p. 14. Proof, p. 15."
+    review: "Web PDF inspected via the author's page. No local byte copy."
+    license_observation: "Permission for full reproduction unconfirmed."
+    revision: null
+    retrieved: null
+    pages: 72
+    sha256: null
+    conversion: pending

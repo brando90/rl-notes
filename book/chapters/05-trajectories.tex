@@ -1,0 +1,253 @@
+\chapter{Policy gradients from trajectories}\label{ch:traj}
+How can an agent improve its expected return without differentiating the
+simulator? Differentiate the probabilities of the paths the agent can take.
+The only probabilities it controls in our model are its action probabilities.
+This chapter obtains the theorem directly from that observation.
+
+\section{One law for an entire episode}
+First work with finitely many states, actions, rewards and a bounded horizon.
+Include time in the state for a fixed deadline. Let $T=|\tau|$ count actual
+transitions. In block $t$ the pair $(R_t,S_t)$ has already arrived when we
+choose $A_t$. At the boundaries define
+\[
+ p_E(r_0,s_0\mid a_{-1},s_{-1}):=\one\{r_0=0\}\rho(s_0),
+ \qquad \pg(a_\perp\mid s_T)=1 .
+\]
+Here $\rho$ is the fixed start law. The dummy action adds no transition.
+The probability of a valid path ending at its first terminal hit is
+\begin{equation}\label{eq:path}
+ P_{E,\theta}(\tau)=p_{E,\theta}(\tau)=\prod_{t=0}^{T}
+    p_E(r_t,s_t\mid a_{t-1},s_{t-1})\,\pg(a_t\mid s_t).
+\end{equation}
+Invalid paths have mass zero. The special start factor is supplied separately
+by the model. The ordinary transition rule need not specify it.
+
+For $0<\gamma\le1$ define $R(\tau)=\sum_{k=1}^T\gamma^{k-1}r_k$,
+$J(\theta)=\E_{E,\theta} R(\tau)$ and $g_t=\grad\log\pg(A_t\mid S_t)$.
+Assume differentiable positive probabilities on fixed allowed actions. The
+start, environment and payoff function have no explicit $\theta$ dependence.
+Use zero scores after the last decision and zero rewards after $T$.
+
+\section{L5 and L6\quad Differentiate once}
+The labels L5, L6 and T7 name our three steps. For positive path masses use
+$\nabla p=p\nabla\log p$. In our finite sum this gives
+\begin{align*}
+ \grad J &=\sum_\tau R(\tau)\grad p_{E,\theta}(\tau)
+    =\E_{E,\theta}[R(\tau)\grad\log p_{E,\theta}(\tau)] \tag{L5}\\
+ &=\E_{E,\theta}\!\left[R(\tau)\sum_{t=0}^{T-1}g_t\right]. \tag{L6}
+\end{align*}
+At fixed path the log of \eqref{eq:path} is a sum. Every environment term is
+constant in $\theta$, and the terminal policy contributes $\log 1=0$.
+Unknown or discontinuous dynamics can still influence which paths we see.
+
+\clearpage
+\section{Which rewards can an action affect?}
+Let $\hist_t$ contain the history through $R_t,S_t$, just before the action.
+Write $\post_t=\hist_t\vee\sigma(A_t)$ for the history immediately after it.
+Survival $t<T$ is known at the first of these times. At a live state,
+\[
+ \E[g_t\mid\hist_t]=\sum_a\pg(a\mid S_t)\grad\log\pg(a\mid S_t)
+ =\grad\sum_a\pg(a\mid S_t)=0 .
+\]
+For $k\le t$, $R_k$ is already known. Pull it outside the conditional
+expectation of $R_k g_t$ to get zero. Expand L6 for three decisions.
+\begin{center}\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\key{Payment} & \key{Decision 0} & \key{Decision 1} & \key{Decision 2}\\\midrule
+$R_1$ & $R_1 g_0$ & $\focus{R_1 g_1}$ & $\focus{R_1 g_2}$\\
+$\gamma R_2$ & $\gamma R_2g_0$ & $\gamma R_2g_1$ & $\focus{\gamma R_2g_2}$\\
+$\gamma^2 R_3$ & $\gamma^2R_3g_0$ & $\gamma^2R_3g_1$ & $\gamma^2R_3g_2$\\\bottomrule
+\end{tabular}
+\end{center}
+The orange products vanish \emph{in expectation}. A sampled orange entry
+can be large. Read one row to see which choices precede a single payment.
+Read one column to see the rewards still at stake for a single choice.
+
+\section{Reward-to-go and the conditional action value}
+Factor $\gamma^{k-1}=\gamma^t\gamma^{k-t-1}$ in column $t$. With
+$G_t=\sum_{k=t+1}^T\gamma^{k-t-1}R_k$, the remaining terms give
+\begin{align}
+ \grad J&=\E\left[\sum_{t<T}\gamma^t g_t G_t\right]\label{eq:rtg}\\
+ &=\E\left[\sum_{t<T}\gamma^t g_t\Q(S_t,A_t)\right].\label{eq:q}
+\end{align}
+Indeed, conditional on $t<T,S_t,A_t$, the score is fixed. The conditional
+mean of $G_t$ is precisely $\Q(S_t,A_t)$ by the Markov and stationarity
+assumptions. We have averaged over future outcomes after fixing a choice.
+This step needs the definition of $Q$ alone.
+
+\idea{REINFORCE}{Average the inner sum of \eqref{eq:rtg} over independent
+on-policy episodes for a sample gradient \cite{williams}. For the discounted
+start objective, the outer $\gamma^t$ remains even though $G_t$ is discounted
+relative to time $t$.}
+
+\clearpage
+\section{T7\quad Regroup by state}
+Set $d_t(s)=\Pr(S_t=s,t<T)$. The initial value is $\sum_{r_0}p_E(r_0,s)=\rho(s)$ on decision
+states. Total probability gives
+$d_{t+1}(x)=\sum_s d_t(s)\sum_a\pg(a\mid s)P(x\mid s,a)$ there.
+The sum of $d_t$ is survival probability. Define
+\[
+ \etaE(s)=\sum_{t\ge0}\gamma^t d_t(s),\quad
+ \ZE=\sum_s\etaE(s)=\E\sum_{t<T}\gamma^t,\quad
+ \muE(s)=\frac{\etaE(s)}{\ZE}
+\]
+when $0<\ZE<\infty$. Insert $\sum_s\one\{S_t=s\}=1$ at each live step
+of \eqref{eq:q}, expand the conditional action average and use
+$\pi\nabla\log\pi=\nabla\pi$.
+\begin{align}
+ \grad J
+ &=\sum_s\etaE(s)\sum_a(\grad\pg(a\mid s))\Q(s,a)\notag\\
+ &=\ZE\,\E_{\substack{S\sim\muE\\ A\sim\pg(\cdot\mid S)}}
+    [(\grad\log\pg(A\mid S))\Q(S,A)].\tag{T7}\label{eq:t7}
+\end{align}
+The first visit at $t=0$ is present. Only the time index has disappeared.
+For $\gamma=1$, $Z=\E T$. For a continuing task with $\gamma<1$,
+$Z=1/(1-\gamma)$. With termination and discount the general expression is
+$\E[(1-\gamma^T)/(1-\gamma)]$. The normalizer can vary with the policy.
+
+For a fixed horizon $H$, $Z=\sum_{t=0}^{H-1}\gamma^t$. A terminal start
+with probability one gives $Z=0$, zero gradient and no normalized occupancy.
+For $Z>0$, dropping $Z$ preserves direction at that point but changes scale.
+In particular,
+\[
+ \nabla(J/Z)=\nabla J/Z-(J/Z^2)\nabla Z.
+\]
+The last term can be nonzero when episode duration depends on the policy.
+
+\section{Counting visits and sampling states}
+Start in $A$, move to $B$ and stay in $B$ with probability $1/2$ at each
+decision there, terminating otherwise. At $\gamma=1$, the mass of $A$ is
+one. For $B$ it is $1+1/2+1/4+\cdots=2$. Thus $Z=3$ and $\mu=(1/3,2/3)$.
+A path $A,B,B,\bot$ happens to have those counts. Others do not.
+Nor need $\mu$ be invariant. In this example $\mu P_\pi=(0,2/3)$.
+
+\idea{Where are the other derivatives?}{We differentiated the entire path law
+in L5. Every later line rewrites that gradient. Both $\etaE$ and $\Q$ can
+depend on $\theta$. Differentiating the right side now would ask for another
+derivative. To recover \eqref{eq:rtg}, expand visits in time and replace $Q$
+by its conditional return inside the expectation.}
+
+\clearpage
+\section{Can we use a mean reward instead?}
+The BMG--SB--H name for $\bar r(s,a)$ is $R_E(s,a)=\sum_{r,x}r\,p_E(r,x\mid a,s)$.
+With the same state and action law, consider $\bar R_k=R_E(S_{k-1},A_{k-1})$
+at an actual transition, zero afterwards. When $k>t$, the score $g_t$ is
+known just before the environment draws $R_k$. Hence
+\[
+ \E[g_tR_k]=\E[g_t\,\E(R_k\mid\post_{k-1})]=\E[g_t\bar R_k].
+\]
+When $k\le t$ both rewards are known before $A_t$. Each product has mean
+zero. Summation proves the substitution in L6 and \eqref{eq:rtg}.
+Correlation with the next state creates no problem for this argument.
+The proof leaves the joint sampling law in place.
+
+For two fixed transitions this also gives $\E[R_1+\gamma R_2]=
+\E[\bar R_1+\gamma\bar R_2]$. Conditioning on a random length being two
+can select particular outcomes and change the identity. Rewards equal
+their means pathwise if they are deterministic given that state and action,
+even if the next state is random. A fixed proof checker can have this
+property when the state and proposed proof completely specify the check.
+
+\section{What makes the limit legitimate?}
+For random $T$ at unit discount with bounded rewards $M$ and scores $C$,
+the full score product has norm bounded by $MC T^2$. A sufficient local
+condition for exchanging sums and derivatives is a summable envelope on
+path probabilities throughout a parameter neighborhood, with finite second
+moment of length under that envelope. Finite $\E T$ alone controls the
+return and total mass. It does not give this second-moment argument.
+
+For a continuing model use the first $H$ rewards, cancel the orange terms,
+and take a limit. If $0<\gamma<1$ and the bounds hold locally uniformly,
+the omitted derivative terms are bounded by
+\[
+ CM\sum_{k>H} k\gamma^{k-1}
+ =CM\gamma^H\left(\frac{H}{1-\gamma}+\frac{1}{(1-\gamma)^2}\right).
+\]
+There are $k$ earlier scores per reward. This proves local uniform
+convergence of the derivatives, while returns converge uniformly by the
+geometric tail. The derivative passes to the limit, with total bound
+$CM/(1-\gamma)^2$. We never differentiate an infinite product. Orthogonal
+score increments give $\E\|\sum_{t<H}g_t\|^2\le HC^2$. An upper bound
+allows zero variance too.
+
+\clearpage
+\begingroup
+\setlength{\parskip}{1.8pt}
+\section{Problems on likelihoods and visits}
+\exercise{boundary}{Two transitions}{Check the boundary convention}{Warm-up}
+Write all factors in \eqref{eq:path} for $T=2$. Identify the factors
+contributing to its log gradient and the reward paired with $A_1$.
+
+\exercise{score}{Before the draw}{Prove the zero-mean identity}{Core}
+For any bounded $\hist_t$-measurable scalar $b_t$, show $\E[b_tg_t]=0$.
+Give a one-step example where choosing $b_t$ after the draw invalidates this.
+
+\exercise{triangle}{Read a row and a column}{Recover reward-to-go}{Core}
+For three decisions, expand the row of $R_2$ and column of $g_1$. Which
+entry of each has zero mean by causality? Factor out the time discount.
+
+\exercise{direct}{The theorem without recursion}{Prove T7 directly}{Proof}
+Starting with a finite path sum, obtain both lines of \eqref{eq:t7}. Name
+the conditional expectation that produces $Q$. Why is there no extra
+$\nabla Q$?
+
+\exercise{mean-score}{A correlated response}{Check mean substitution and its limits}{Core}
+A Bernoulli action with logit $\theta$ has probability $p$ of action 1. A
+terminal success flag $X$ has conditional probability $c_a$ and reward $X$.
+Find $\E[g_0X]$ both ways. Does the substitution preserve $\E[X^2]$?
+
+\exercise{normalization}{One or three decisions}{Compute the scale of an expectation}{Core}
+Start at $A$. With probability $p$ take the path through $B,C$ and then
+terminate. Otherwise terminate immediately. Find $\eta,Z,\mu$ for general
+$\gamma$. Explain the effect of omitting $Z$.
+
+\exercise{start}{Where did the start go?}{Account for the zeroth power}{Core}
+The agent chooses a terminal action at $A$, receiving one for action 1 and
+zero otherwise. It chooses 1 with logit $\theta$. Evaluate T7 if the visit
+sum starts at one. Compare to the direct derivative.
+
+\exercise{counts}{A path versus the population}{Distinguish empirical counts from expected visits}{Core}
+In the geometric $B$ example, compute the probability that one episode
+visits $B$ exactly twice. Show why a deterministic, stationary transition
+from $B$ alone cannot enforce exactly two visits before stopping.
+
+\clearpage
+\endgroup
+\section{Problems on sampling and limits}
+\exercise{clock}{Same state, different future}{Repair an apparent failure of stationarity}{Core}
+A single action loops, pays one and has a two-transition deadline. With
+$\gamma=1$, find the two action values. Construct an augmented state.
+
+\exercise{variance}{When discarding the past hurts}{Compare two estimators exactly}{Core}
+The first action has zero score and $R_1=-1$. Then
+$A_1\sim\mathrm{Bernoulli}(\sigma(\theta))$, where $\sigma$ is the logistic
+function, and $R_2=2A_1$. At $\theta=0$ and $\gamma=1$, compute the means
+and variances of L6 and \eqref{eq:rtg}. Must removing the past help?
+
+\exercise{tail}{How many scores can a payment touch?}{Control the gradient tail}{Proof}
+Prove the displayed tail bound by differentiating a scalar geometric sum.
+Explain the additional factor compared with a return tail.
+
+\exercise{sampler}{Sampling a visit}{Correct length bias for random episodes}{Synthesis}
+Use the one-or-three-decision process with $p=1/2$. Choose an episode from
+its original law, then a time uniformly inside it. At $\gamma=1$ compare
+the probability of $A$ to $\mu(A)$. Derive a valid two-stage sampler for
+general discount and random length, assuming access to the required
+reweighted episode law.
+
+\section{A reproducible comparison}
+At $A$ draw $a\sim\mathrm{Bernoulli}(\sigma(\theta_0))$. With probabilities
+$c_0=1/4,c_1=1/2$ indexed by $a$, finish immediately for $2+a$. Otherwise
+earn $-1$ and move to $B$. There draw $b\sim\mathrm{Bernoulli}(\sigma(\theta_1))$
+and finish for $1+2b$. There are two early endings and four long paths.
+Set $u=\sigma(\theta_1)$. Direct conditioning gives
+\[
+ Q_A(a)=c_a(2+a)+(1-c_a)[-1+\gamma(1+2u)] .
+\]
+The example program enumerates all six paths. At $(0.35,-0.4)$ with
+$\gamma=0.8$, $Z$ is about $1.483$ and the gradient is about
+$(0.2157,0.2319)$. Compare the program's full score, reward-to-go, conditional
+mean, action-value, occupancy and recursive expressions. Unlike noisy
+samples, disagreements beyond rounding in these finite sums reveal a
+calculation or implementation problem.

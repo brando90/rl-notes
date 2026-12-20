@@ -1,0 +1,72 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[paperwidth=7.65in,paperheight=10.15in,left=.85in,right=.85in,
+  top=.99in,bottom=.95in,headheight=15pt,headsep=.29in,footskip=.53in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{titlesec,fancyhdr,enumitem,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{132C43}
+\definecolor{pine}{HTML}{006A65}
+\definecolor{ochre}{HTML}{944410}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{pale}{HTML}{A4DECF}
+\usepackage[unicode,hypertexnames=false,colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={Brando Miranda},
+  pdftitle={Reinforcement Learning: Notes, Derivations, and Exercises}]{hyperref}
+\usepackage{bookmark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\setlist{nosep,leftmargin=1.5em}
+\setlist[enumerate]{label=(\alph*),itemsep=2pt}
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{0}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\sffamily\color{pine}RL\quad/\quad Brando Miranda}
+\fancyhead[R]{\small\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\huge}
+  {\large\color{pine}\MakeUppercase{\chaptername}\enspace\thechapter}{4pt}{}
+\titlespacing*{\chapter}{0pt}{-14pt}{13pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{pine}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\Aset}{\mathcal A}
+\newcommand{\grad}{\nabla_{\!\theta}}
+\newcommand{\pg}{\pi_\theta}
+\newcommand{\Q}{Q_{E,\theta}}
+\newcommand{\V}{V_{E,\theta}}
+\newcommand{\etaE}{\eta_{E,\theta}}
+\newcommand{\muE}{\mu_{E,\theta}}
+\newcommand{\ZE}{Z_{E,\theta}}
+\newcommand{\hist}{\mathcal H}
+\newcommand{\post}{\mathcal K}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\act}[1]{\mathsf{#1}}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\focus}[1]{{\color{ochre}#1}}
+\newcommand{\idea}[2]{\par\smallskip\noindent\begingroup
+  \setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \textcolor{pine}{\sffamily\bfseries #1}\enspace #2}}\endgroup\par\smallskip}
+\newcounter{problem}[chapter]
+\renewcommand{\theproblem}{\thechapter.\arabic{problem}}
+\newcommand{\exercise}[4]{%
+  \par\Needspace{5.2\baselineskip}\smallskip
+  \refstepcounter{problem}\label{ex:#1}%
+  {\sffamily\bfseries\color{ink}Exercise \theproblem\enspace #2}\hfill
+  {\small\sffamily\hyperref[sol:#1]{Solution\,\(\rightarrow\)}}\par\nobreak
+  {\small\sffamily\color{pine}#4\enspace\textbullet\enspace #3}\par\nobreak}
+\newcommand{\answer}[2]{%
+  \par\Needspace{4.1\baselineskip}\smallskip\phantomsection\label{sol:#1}%
+  {\sffamily\bfseries\color{ink}\ref*{ex:#1}\enspace #2}\hfill
+  {\small\sffamily\hyperref[ex:#1]{\(\leftarrow\)\,Exercise}}\par\nobreak}
+\newcommand{\group}[1]{\Needspace{8\baselineskip}\section{#1}}

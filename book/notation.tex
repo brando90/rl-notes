@@ -1,0 +1,42 @@
+\chapter{Notation and timing}\label{notation}
+One decision is followed by one environment response. We give the reward
+the index of the state that arrives with it.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=9mm,font=\small,
+  box/.style={rounded corners=3pt,draw=pine,fill=mist,inner sep=7pt}]
+\node[box] (s) {$S_t$};
+\node[box,right=15mm of s] (a) {$A_t$};
+\node[box,right=20mm of a] (next) {$(R_{t+1},S_{t+1})$};
+\node[box,right=15mm of next] (b) {$A_{t+1}$};
+\draw[->] (s)--node[above] {$\pi$} (a);
+\draw[->] (a)--node[above] {$p_E$} (next);
+\draw[->] (next)--node[above] {$\pi$} (b);
+\draw[->] (s.south) to[out=-45,in=-135] node[below] {also conditions the response} (next.south);
+\end{tikzpicture}
+\end{center}
+The last arrow applies only at a decision state. A terminal state has zero
+continuation. Uppercase letters denote random variables and lowercase
+letters their realizations. We write $\Sset$ for the set of decision states,
+$\Sset_\perp$ for terminal states, and $\Aset(s)$ for admissible actions.
+
+\idea{BMG--SB--H}{Start from the joint path law $P_{E,\theta}(\tau)$.
+Use $p_{E,\theta}(\tau)$ for its mass in the discrete case. The environment
+$E$ is held fixed when differentiating. Write $K_{E,\theta}=P_\pi$ for the
+matrix of transitions among decision states. When reading a source, use
+$\pi=\pi_\theta$, $v_\pi=\V$ and $q_\pi=\Q$ as local abbreviations.}
+
+\begingroup\small\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}p{.33\linewidth}p{.615\linewidth}@{}}
+\toprule
+\key{Symbol} & \key{Meaning in these notes}\\\midrule
+$T=|\tau|$ & Number of transitions. Decisions run from $0$ to $T-1$.\\
+$R_{t+1}$ & Reward following $A_t$. An action-indexed reward $\widetilde R_t$ equals our $R_{t+1}$.\\
+$p(r,x\mid s,a)$ & Joint law, also written $p(x,r\mid s,a)$ in state-first output order or $p_E(r,x\mid a,s)$ in BMG--SB--H.\\
+$P(x\mid s,a)$ & Next-state marginal. $P_\pi$ averages it over actions and restricts columns to decision states.\\
+$\bar r(s,a)=R_E(s,a)$ & Conditional mean of the next reward.\\
+$G_t,\ v_\pi(s),\ q_\pi(s,a)$ & Return from time $t$, its state value and its value given a specified first action. With $\pi=\pg$ write $\V,\Q$.\\
+$\E_\pi$ & Average over initial state, policy and environment unless conditioning fixes some of them.\\
+$\nabla,\ g_t$ & Gradient with respect to $\theta$ and score $\grad\log\pg(A_t\mid S_t)$. All logs are natural.\\
+$\etaE,\ \muE,\ \ZE$ & Expected discounted visits, normalized occupancy and total mass. $\etaE=\ZE\muE$.\\
+\bottomrule
+\end{tabular}\endgroup

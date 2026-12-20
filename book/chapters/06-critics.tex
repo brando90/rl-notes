@@ -1,0 +1,79 @@
+\chapter{Critics and policy changes}\label{ch:critics}
+The trajectory proof tells us that a score can be weighted by a full
+reward-to-go or by its conditional mean. How much information can we remove
+without changing the expected gradient?
+
+\section{A baseline and an advantage}
+For any bounded quantity $b_t$ known before $A_t$, the zero-mean score
+identity gives $\E[g_tb_t]=0$. A common choice is $b_t=\V(S_t)$. Define
+$A_\pi(s,a)=q_\pi(s,a)-v_\pi(s)$. Its action average is zero at every state
+by \eqref{eq:bell}. A positive advantage means that forcing this action
+beats the policy's own average at that state.
+
+A critic estimates $v_\pi$ or $q_\pi$. With the true value and a live
+decision, the TD residual has conditional mean
+\[
+ \E[R_{t+1}+\gamma v_\pi(S_{t+1})-v_\pi(s)\mid s,a]=A_\pi(s,a).
+\]
+Consequently the actor can use $\gamma^t g_t$ times that residual for
+the start objective. Freeze the weight when taking the score update.
+Differentiating through the weight would introduce a separate term.
+
+\section{When is an approximate critic safe?}
+Suppose $\widehat v=v_\pi+e$ is fixed for the draw, with $e=0$ at terminal
+states. The new conditional mean differs by
+\[
+ \gamma\sum_xP(x\mid s,a)e(x)-e(s).
+\]
+The state-only term $-e(s)$ cancels against the score. The successor term
+can vary with $a$, so it can bias the actor. This explains a practical
+distinction between subtracting a baseline from a sampled return and using
+that same estimate to predict the future.
+
+\idea{A check before training}{Imagine a zero-reward environment with two
+actions leading to different states. If the critic assigns an undeserved
+positive value to one successor, a one-step actor can prefer that action
+even though both true action values are zero.}
+
+\clearpage
+\section{Using data from an earlier policy}
+Suppose a behavior policy $b$ selected actions in a data set. At fixed $s$,
+if $b(a\mid s)>0$ whenever $\pi(a\mid s)>0$, then
+\[
+ \E_{a\sim b(\cdot\mid s)}
+ \left[\frac{\pi(a\mid s)}{b(a\mid s)}f(s,a)\right]
+ =\sum_a\pi(a\mid s)f(s,a).
+\]
+Only the action distribution changes in this identity. The data may also
+have a different state distribution. For a finite trajectory with common
+environment and start law, the full likelihood ratio is a product of action
+ratios along the path. The product corrects the path law under support
+coverage, but rare trajectories can receive large weights. An offline
+dataset with no evidence for an action cannot resolve its consequences by
+this calculation.
+
+\section{A local objective for a policy change}
+Fix a reference policy $\pi_0$ and consider
+\[
+ L(\theta)=\sum_s\eta_0(s)\sum_a\pg(a\mid s)A_0(s,a).
+\]
+Here $\eta_0,A_0$ come from $\pi_0$. At $\pg=\pi_0$, $L=0$ and its
+gradient matches \eqref{eq:t7} by baseline cancellation. After a large
+change the occupancy and continuation values may differ. A trust region
+limits changes around the reference policy. A common practical constraint
+bounds the average, under old visits, of the relative entropy
+$\sum_a\pi_0(a\mid s)\log[\pi_0(a\mid s)/\pg(a\mid s)]$
+\cite{trust}. A small average can still conceal a large change in a
+rare state. Gradient agreement at one point gives a local argument only.
+
+\exercise{critic}{Successor error}{Distinguish a baseline from a bootstrap}{Core}
+Take the zero-reward example. Action 1 has logit $\theta$, goes to $x$ and
+action 0 goes to $y$. Both states terminate after one more step. Suppose
+$e(s)=e(y)=0$, $e(x)=2$. At $\theta=0$, compute the expected first actor
+update before any learning rate, using TD and then a full-return baseline.
+
+\exercise{ratio}{A missed state}{Diagnose an incomplete importance correction}{Core}
+At $s$ the old policy moves to $x$ with probability $1/4$ and the new one
+with probability $3/4$. Otherwise the episode ends. There is only one
+action at $x$ and it pays one. At $\gamma=1$, compare the expected payment
+under both policies. Can reweighting only the action at $x$ fix the gap?

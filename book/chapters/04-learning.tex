@@ -1,0 +1,80 @@
+\chapter{Learning from transitions}\label{ch:learning}
+Planning used a known transition law. With samples, a useful question is
+which quantities we can estimate after just one transition.
+
+\section{Monte Carlo and temporal differences}
+Given a visit to $s$, update $w(s)\gets w(s)+\alpha(Y-w(s))$.
+A Monte Carlo target $Y=G_t$ uses the rest of the episode. A one-step
+temporal-difference target $Y=R_{t+1}+\gamma w(S_{t+1})$ uses an estimate
+for the future. For this TD target, hold $w$ fixed, use zero terminal continuation and draw under $\pi$. Then
+\[
+ \E[Y\mid s]=(\mathcal T_\pi w)(s),\quad
+ \E[Y-v_\pi(s)\mid s]=\gamma[P_\pi(w-v_\pi)](s).
+\]
+An inaccurate successor estimate can bias the target. In the two-state
+example from Chapter~\ref{ch:planning}, let $\gamma=1/2$ and initialize $w=0$. On reaching $B$
+the TD target at $A$ is zero, while the complete return is $1/2$. Observing
+the terminal transition at $B$ can improve later backups at $A$.
+
+\section{Control changes the target}
+Let $x$ be the sampled successor, $r$ the payment and $a'$ the next action
+under the behavior policy $b$. Initialize terminal continuation to zero.
+\[
+\begin{array}{ll}
+ \text{SARSA} & Y=r+\gamma Q(x,a'),\\
+ \text{Expected SARSA} & Y=r+\gamma\sum_c b(c\mid x)Q(x,c),\\
+ \text{Q-learning} & Y=r+\gamma\max_c Q(x,c).
+\end{array}
+\]
+The first two evaluate behavior at the next decision. The third targets
+a greedy choice, even while data are collected by exploring. For
+$Q(x,\cdot)=(1,5)$ and uniform behavior, expected continuation is 3 while
+greedy continuation is 5. Neither number tells us whether the estimates
+are accurate. A policy that never tries an action supplies no direct
+observations of that action's consequence.
+
+\section{A shared representation}
+With features $\phi(s)$ and $v_w(s)=w^\top\phi(s)$, a semi-gradient step is
+$w\gets w+\alpha(Y-v_w(s))\phi(s)$. The prediction at $z$ changes by
+$\alpha(Y-v_w(s))\phi(z)^\top\phi(s)$. The dot product shows exactly
+where information spreads and where updates can interfere.
+
+\clearpage
+\section{Why call it a semi-gradient?}
+For a fixed target the update descends the squared error
+$\frac12(Y-v_w(s))^2$. With the TD target and the same weights on both
+sides, the sample residual is $\delta=r+\gamma w^\top\phi(x)-w^\top\phi(s)$.
+The negative gradient of its half square is
+\[
+ -\nabla_w\tfrac12\delta^2=\delta\big[\phi(s)-\gamma\phi(x)\big].
+\]
+The TD update freezes the target, leaving $\delta\phi(s)$. Even a full
+gradient of a squared \emph{sample} residual optimizes a different quantity
+from the squared expected residual. Conditional on $s$,
+$\E[\delta^2\mid s]=(\E[\delta\mid s])^2+\Var(\delta\mid s)$, and both
+terms may depend on $w$.
+
+\section{Why a greedy improvement can still be suboptimal}
+At a start state choose between stopping for one or moving for zero to
+a new state. There choose between stopping for zero and collecting four.
+Suppose the old policy stops at both states and $\gamma=1/2$.
+The old value of moving is zero, so the first greedy update still stops
+at the start while changing the second decision. After reevaluation,
+moving is worth two. A second improvement now changes the start action.
+Greediness with respect to the old value gave an improvement guarantee,
+and another evaluation exposed its remaining opportunity.
+
+\exercise{targets}{Same transition, three targets}{Compare on-policy and greedy updates}{Core}
+Let $r=-1$, $\gamma=1/2$, $Q(x,\cdot)=(1,5)$ and $b=(3/4,1/4)$.
+The observed next action is the second. Find the three targets.
+Compute the variance of the SARSA target over the next action alone.
+
+\exercise{features}{Who else moves?}{Track interference in a linear predictor}{Core}
+Take $\phi(s)=(1,1)^\top$, $\phi(z)=(1,-2)^\top$, $\alpha=0.1$ and
+$\delta=2$. Find the semi-gradient change in the prediction at each state.
+What changes if $x=z$ and you descend the full sample loss with $\gamma=1/2$?
+
+\exercise{improve}{One update short}{Separate policy improvement from optimality}{Core}
+Replace the payment four in the example above by $c>0$. For which $c$
+does the first greedy policy remain strictly suboptimal? What happens at
+equality?

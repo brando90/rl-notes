@@ -1,0 +1,55 @@
+\clearpage
+\group{7\quad The missing line on page 325}
+\answer{step-45}{One reward, two decisions}
+\key{(a) Copy the identity at the successor.} The state argument in step 4
+is free. The action and the next state are bound. Rename the latter two
+before replacing the free state by $s'$. Here is step 4.5, with $\gamma$
+restored so that both discounts in the next line are visible.
+\[
+ \focus{D(s')}=\sum_{a'}\left[(\nabla\pi(a'\mid s'))q_\pi(s',a')+
+ \gamma\pi(a'\mid s')\sum_{s''}P(s''\mid s',a')D(s'')\right].
+\]
+At a terminal state $D=0$. Insert this in the continuation of step 4.
+\[
+\begin{aligned}
+ D(s)=\sum_a\Big[&(\nabla\pi(a\mid s))q_\pi(s,a)
+    +\gamma\pi(a\mid s)\sum_{s'}P(s'\mid s,a)\\
+ &\cdot\focus{\sum_{a'}\Big[(\nabla\pi(a'\mid s'))q_\pi(s',a')
+   +\gamma\pi(a'\mid s')\sum_{s''}P(s''\mid s',a')D(s'')\Big]}\Big].
+\end{aligned}
+\]
+Set $\gamma=1$ for the printed case. Only the unresolved $D$ moves forward.
+Collecting terms gives $B+\gamma P_\pi B+\gamma^2P_\pi^2D$. A residual
+$(\gamma P_\pi)^nD$ splits into $(\gamma P_\pi)^nB$ and
+$(\gamma P_\pi)^{n+1}D$. This proves the $n$-term formula starting with
+$n=1$. At $s$ the residual is bounded by
+$\gamma^n\Pr_s(T>n)\|D\|_\infty$, which vanishes for bounded $D$ with
+discount below one or eventual absorption.
+
+\key{(b) Differentiate the payment law.} The only nonzero discounted
+payment is $\gamma$ and its probability is $pu$, by conditional probability.
+Thus $J=\gamma pu$ and $\nabla J=\gamma(u\nabla p+p\nabla u)$.
+
+\key{Check with the recurrence.} At the solver state $s'$, $v_\pi(s')=u$
+and $D(s')=\nabla u$. At the start, the two action values are $\gamma u$
+and zero. The chance of reaching $s'$ is $p$. Consequently
+\[
+ D(s)=\underbrace{(\nabla p)\gamma u+(\nabla(1-p))0}_{B(s)}
+       +\underbrace{\gamma p\nabla u}_{\text{solver contribution}}
+       =\nabla J.
+\]
+
+\key{(c) Share the parameter.} We get $J=\gamma\theta^2$ and
+$J'=2\gamma\theta$. At the specified point, the expected payment is $1/4$
+and its slope is $1/2+1/2=1$. Raising selection by $h$ alone increases
+success probability by $hu$. Raising solver success alone adds $ph$.
+Raising both also adds $h^2$, which disappears after division by $h$ in
+the limit. There is one payment and two first-order effects. Using just
+the first immediate reward erases $\gamma u\nabla p$, half the slope here.
+
+\answer{whose-law}{A fixed environment can still matter}
+Total probability gives $d=c_0+(c_1-c_0)p$. Hold $c_0,c_1$ and the start
+fixed. Then $d'=(c_1-c_0)p(1-p)$. At zero logit the two answers are
+$0.55$ and $0.175$. If both transition probabilities equal $0.2$, the
+marginal is $0.2$ at every logit and the derivative is zero. The environment
+determines whether changing the action mixture can affect this event.

@@ -1,0 +1,83 @@
+\chapter{What is random in one step?}\label{ch:laws}
+A robot takes a shortcut. It might reach a goal and earn a point, or stay put
+and earn nothing. To predict the next state and the reward, we need to know
+which outcomes occur together.
+
+\section{The law, an expectation and a sample}
+For finite spaces write $p_{X\mid Y}(x\mid y)=\Pr(X=x\mid Y=y)$ for
+conditioning events of positive probability. Start with finite states,
+actions and rewards, a time-homogeneous environment, and a stationary
+policy. We specify the two conditional laws even at states our usual start
+never reaches.
+\[
+\begin{aligned}
+ \pi(a\mid s)&=\Pr_\pi(A_t=a\mid S_t=s),\\
+ p(r,x\mid s,a)&=p_{R_{t+1},S_{t+1}\mid S_t,A_t}(r,x\mid s,a).
+\end{aligned}
+\]
+The policy uses the current state. Given the state and action, the environment
+uses neither the earlier history nor the clock. The probability chain rule
+then gives
+\[
+ \Pr_\pi(A_t=a,R_{t+1}=r,S_{t+1}=x\mid S_t=s)
+   =\pi(a\mid s)p(r,x\mid s,a).
+\]
+For any real function $f$, an exact conditional average is the weighted sum
+\begin{equation}\label{eq:law}
+ \E_\pi[f(A_t,R_{t+1},S_{t+1})\mid S_t=s]
+ =\sum_a\pi(a\mid s)\sum_{r,x}p(r,x\mid s,a)f(a,r,x).
+\end{equation}
+To estimate this number, initialize repeatedly at $s$, draw $a$ from $\pi$,
+draw $(r,x)$ from the joint law, and average $f(a,r,x)$. These instructions
+implement the weights in \eqref{eq:law}. The expectation itself requires no
+random-number generator.
+
+\section{A shortcut with dependent outcomes}
+Suppose the shortcut gives $(1,\act{goal})$ with probability $1/4$ and
+$(0,s)$ otherwise. Its expected reward is $1/4$, and so is its probability
+of reaching the goal. Sampling independently from the two marginals assigns
+probability $(1/4)(3/4)=3/16$ to earning a point while staying put. The real
+transition assigns it zero. One valid simulator draws the next state first
+and awards a point precisely on reaching the goal.
+
+\clearpage
+\section{What measure are you summing against?}
+For fixed $(s,a)$ write $P(x\mid s,a)=\sum_r p(r,x\mid s,a)$. Marginalizing
+a joint mass uses a plain sum over $x$, an integral against counting measure.
+The conditional law of the reward given the next state uses a different
+weight.
+\begin{align*}
+ \Pr(R_{t+1}=r\mid s,a)
+   &=\sum_x p(r,x\mid s,a)\\
+   &=\sum_{x:P(x\mid s,a)>0} P(x\mid s,a)\,p(r\mid x,s,a)\\
+   &=\E_{X\sim P(\cdot\mid s,a)}[p(r\mid X,s,a)].
+\end{align*}
+A zero-mass state contributes zero regardless of the version of its conditional
+law. Replacing the last conditional mass by the joint mass would multiply by
+$P(x\mid s,a)$ twice.
+
+\idea{Quick diagnostic}{Let the reward always equal 1 and the next state be a
+fair choice between $x$ and $y$. The two joint masses for reward 1 add to
+$1$. Their average under that same fair choice is $1/2$. A marginalization
+rule that loses half a certain event has changed the measure.}
+
+For real rewards, write $\int f(r,x)\,p_E(dr,dx\mid a,s)$ for the joint
+integral. If a density exists relative to Lebesgue measure in reward and
+counting measure in state, this becomes $\sum_x\int f(r,x)p_E(r,x\mid a,s)\,dr$.
+A deterministic reward can give a point mass, in which case the kernel
+form still works.
+
+\exercise{joint}{Which event did we draw?}{Read a joint mass from the generative model}{Warm-up}
+At $s$ the robot chooses the shortcut with probability $2/5$. A detour
+always stays put and pays zero. Name the random variables and one realization
+for choosing the shortcut and reaching the goal. Find the event probability.
+
+\exercise{test-function}{Value of a measurement}{Turn conditioning into a sum}{Core}
+Under the same policy, compute the mean of
+$f(a,r,x)=2r+\one\{x=s\}$ from the joint law. Verify it by conditioning
+on the action first.
+
+\exercise{extra-weight}{A second weighting}{Locate a marginalization error}{Core}
+Keep reward 1 certain and give the two successors probabilities $z$ and
+$1-z$. Evaluate the mistaken average of the joint masses. At what $z$
+is the absolute error largest?

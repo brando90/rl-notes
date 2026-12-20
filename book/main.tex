@@ -1,0 +1,27 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+\begin{document}
+\frontmatter
+\input{front}
+\tableofcontents
+\input{notation}
+\mainmatter
+\input{chapters/01-laws}
+\input{chapters/02-values}
+\input{chapters/03-planning}
+\input{chapters/04-learning}
+\input{chapters/05-trajectories}
+\input{chapters/06-critics}
+\input{chapters/07-recurrence}
+\backmatter
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\bibliographystyle{plain}
+\bibliography{references}
+\chapter{Solutions to All Exercises}\label{solutions}
+\input{solutions/foundations}
+\input{solutions/gradients}
+\input{solutions/recurrence}
+\end{document}

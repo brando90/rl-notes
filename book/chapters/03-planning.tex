@@ -1,0 +1,81 @@
+\chapter{Evaluation and improvement}\label{ch:planning}
+For a fixed policy, average the immediate rewards and transitions over
+$\pi(a\mid s)$ to obtain $r_\pi(s)$ and $P_\pi(s,x)$. Retain only decision
+states as columns. Rows can sum to less than one because a transition can
+terminate. Define the Bellman operator
+\[
+ \mathcal T_\pi v=r_\pi+\gamma P_\pi v.
+\]
+Each row averages differences with total weight at most one. Hence
+$\|\mathcal T_\pi v-\mathcal T_\pi w\|_\infty\le\gamma\|v-w\|_\infty$.
+For $\gamma<1$ repeated backups converge to a unique fixed point. Indeed the
+difference between successive iterates shrinks geometrically, making them
+Cauchy. Continuity gives a fixed point, and the same inequality rules out
+two distinct ones.
+
+\section{A linear system you can check by hand}
+At $A$ a fair coin selects $(2,\bot)$ or $(0,B)$. At $B$ the process pays
+one and ends. In row order $(A,B)$,
+\[
+ P_\pi=\begin{pmatrix}0&1/2\\0&0\end{pmatrix},\quad
+ r_\pi=\binom{1}{1},\quad
+ (I-\gamma P_\pi)v_\pi=r_\pi.
+\]
+Back substitution gives $v_B=1$, $v_A=1+\gamma/2$. In general
+$(I-\gamma P_\pi)^{-1}=\sum_{k\ge0}(\gamma P_\pi)^k$ since the partial
+sum times $I-\gamma P_\pi$ leaves $I-(\gamma P_\pi)^{n+1}$. If a numerical
+answer $w$ has backup residual $\epsilon=\|\mathcal T_\pi w-w\|_\infty$,
+the triangle inequality gives $\|w-v_\pi\|_\infty\le\epsilon/(1-\gamma)$.
+
+\section{Improve one decision, then repeat}
+Choose $\pi'$ greedy with respect to $q_\pi$. Maximizing over actions does
+at least as well as their old average, so $\mathcal T_{\pi'}v_\pi\ge v_\pi$.
+Nonnegative transition weights preserve order. Iterating and taking the
+limit proves $v_{\pi'}\ge v_\pi$ componentwise. Policy iteration repeats
+evaluation and improvement. Value iteration instead applies
+$(\mathcal T_*v)(s)=\max_a[\bar r(s,a)+\gamma\sum_x P(x\mid s,a)v(x)]$.
+The difference of two maxima is bounded by the largest absolute difference,
+so the same contraction proof applies. A greedy policy at its fixed point
+attains that value and dominates every policy by monotonicity.
+
+\clearpage
+\section{Estimating the same number from episodes}
+In the two-state example, initialize at $A$ and use $\gamma=1/2$. The
+return is 2 or $1/2$ with equal probability. Its mean is $5/4$ and its
+standard deviation is $3/4$. With $m$ independent resets the standard
+deviation of their average is $3/(4\sqrt m)$. Consecutive rewards along one
+trajectory are generally dependent.
+
+For i.i.d.\ integrable returns the strong law of large numbers gives
+$\widehat v_m=m^{-1}\sum_{i=1}^mG_0^{(i)}\to v_\pi$ almost surely. If the
+simulator stops after $H$ terms of a continuing task, denote the partial
+return by $G^{[H]}$ and its mean by $v^{[H]}$. The estimation error splits as
+\[
+ |\widehat v_m^{[H]}-v_\pi|
+ \le\underbrace{|\widehat v_m^{[H]}-v^{[H]}|}_{\text{sampling error}}
+ +\underbrace{|v^{[H]}-v_\pi|}_{\text{truncation bias}}
+ \le|\widehat v_m^{[H]}-v^{[H]}|+\frac{M\gamma^H}{1-\gamma}.
+\]
+Increasing $m$ only addresses the first term. The second bound sums the
+absolute discounted tail. A hard cutoff that defines the task itself has
+no truncation bias relative to that finite task.
+
+\exercise{linear}{A loop in the model}{Solve and check a policy evaluation system}{Core}
+Change $B$ to pay one and return to $A$. At $\gamma=1/2$, solve for both
+values and compute the residual of $(1,1)^\top$.
+
+\exercise{mc}{Four independent resets}{Compare Monte Carlo and exact evaluation}{Warm-up}
+Use the original example with $\gamma=1/2$. Returns are $2,2,1/2,2$.
+Compute the estimate, its signed error and its theoretical standard error.
+
+\exercise{truncation}{More episodes or longer ones?}{Separate two sources of error}{Core}
+Reward is always 1 and $\gamma=0.9$. Find both errors at $H=10$ for any
+positive number of rollouts. Find the least $H$ giving bias below $0.1$.
+
+\exercise{horizon}{A clock that matters}{Specify a boundary condition}{Core}
+A self-loop pays 1 each step. Set $\gamma=1$. Evaluate it with $H$ steps
+by backward induction and explain the problem with infinite continuation.
+
+\exercise{index}{A change of index}{Translate between conventions}{Warm-up}
+A handout writes $\sum_{i=0}^{T-1}\gamma^i\widetilde R_i$ for $T$ transitions.
+Translate this expression. Identify the action responsible for the last reward.
