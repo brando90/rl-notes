@@ -23,6 +23,10 @@
 
 Page numbers count from the PDF cover. In the PDF, use the green links to go from a problem to its solution and back. [The notation guide](book/notation.tex) maps the BMG–SB–H symbols to the sources.
 
+## Roadmap
+
+- [ ] **PPO and GRPO for understanding RL environments.** Brando will lead this part with his handwritten notes and prompts. [Authoring guidance](AGENTS.md#author-led-topics)
+
 ## Reproduce the book
 
 Use Python 3.10 or later and a LaTeX installation with latexmk, pdfLaTeX, BibTeX, Latin Modern, TikZ and the standard LaTeX extra packages. See the [CI environment](.github/workflows/book.yml) for a Linux setup.

@@ -20,6 +20,7 @@ Write for readers who know probability and calculus and are learning RL. Show th
 
 ## Develop the foundation and extend it
 
+- Leave PPO and GRPO on the [author-led roadmap](../AGENTS.md#author-led-topics). Brando will set the direction through his handwritten notes and prompts.
 - Start with finite laws. Use dependent reward and successor examples, an expectation that weights mass twice, a forced first action, a linear system, and independent rollouts. Derive Bellman from the return and say which assumptions justify time homogeneity and conditioning.
 - Explain horizon effects, sampling versus truncation, finite-horizon time augmentation, and the conditions for interchanging limits and differentiation. For continuing tasks start with finite prefixes and a discounted tail bound.
 - Preserve the mean-reward proof with the original joint law. Check the exact counterexample where dropping past terms increases variance. Give both empirical and expected visit counts and explain why uniformly choosing an episode then a time can misrepresent occupancy.

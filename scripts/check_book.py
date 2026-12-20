@@ -12,7 +12,11 @@ def require(ok: bool, detail: str) -> None:
 
 def keys(folder: str, macro: str) -> list[str]:
     result: list[str] = []
-    for path in sorted(Path("book", folder).glob("*.tex")):
+    order = re.findall(r"\\input\{([^}]+)\}", Path("book/main.tex").read_text())
+    included = [Path("book", name + ".tex") for name in order if name.startswith(folder + "/")]
+    require(set(included) == set(Path("book", folder).glob("*.tex")),
+            f"Missing chapter or solution file in {folder}")
+    for path in included:
         result.extend(re.findall(r"^\\" + macro + r"\{([\w-]+)\}", path.read_text(), re.M))
     return result
 

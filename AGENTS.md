@@ -15,6 +15,10 @@ BMG-RL is an earlier local name. Use the [notation guide](book/notation.tex) as 
 - Translate the step-6 probability to $\Pr_{E,\theta}(S_k=s,k<T\mid S_0=s_0)=[K_{E,\theta}^k]_{s_0s}$. Keep the start law explicit whenever it is averaged. Holding $E$ fixed in a derivative leaves its role in the probability intact.
 - Distinguish expected visits $\eta_{E,\theta}$, total mass $Z_{E,\theta}$ and the normalized distribution $\mu_{E,\theta}$. Use the exact normalization for the chosen objective.
 
+## Author-led topics
+
+Brando will lead **PPO and GRPO** through his handwritten notes, questions and prompts. Keep both on the roadmap. Let him choose the scope and sequence. Answer the specific question he brings and wait for his direction before drafting book material, exercises or code for these topics. Work on the other chapters can continue independently.
+
 ## Writing and verification
 
 1. Read the relevant chapter and the [public writing prompt](prompts/book.md). When discussing a particular line, identify the expression being replaced, state why the replacement holds, and show which factors remain fixed. Keep the direct trajectory proof independent of the recursive proof.
