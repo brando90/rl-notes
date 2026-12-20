@@ -1,0 +1,48 @@
+\clearpage
+\group{8\quad Where is the LLM environment?}
+\answer{token-kernel}{What was conditioned on?}
+From reset we need \emph{both} choices, so the prefix has mass
+$.60\cdot .75=.45$. From $s_1$ only the second choice remains, giving
+$.75$. Given $s_1$ and the choice \texttt{h}, the append rule makes the
+conditional probability one. Each answer removes one more uncertain
+choice from the event we are predicting.
+
+The terminal paths have masses $.40$ for stopping immediately,
+$.60\cdot .25=.15$ for \texttt{exact z} then stop, and $.45$ for
+\texttt{exact h} then stop. They sum to one. Multiplying by another
+$.75$ for appending \texttt{h} would sample the same choice twice.
+
+\answer{response-clock}{Which clock discounts the reward?}
+The successful path pays $R_3=1$, with $R_1=R_2=0$. Its return is
+$.9^2=.81$. The mean is $.45\cdot .81=.3645$. The single response pays
+$R_1=1$ on success, giving a mean of $.45$. To match each path, set
+the one-step payment to $\gamma^{m-1} b_E(x,y^-)$ for a length-$m$
+response including its stop. With intermediate payments, use the whole
+discounted sum within that response. A discount is tied to its clock.
+
+\answer{tool-reply}{A broken checker}
+The chance of a diagnostic goes from $.8$ to zero, and that of a timeout
+from $.2$ to one. The policy still checks with probability $.4$ and reacts
+to a timeout correctly with probability $.25$. Thus $J_x=.4(1)(.25)=.10$.
+The log of the successful path mass differentiates to
+\[
+ \grad\log\pg(c\mid s_0)+
+ \grad\log\pg(\act{Submit}(\mathtt{exact\ h})\mid s_w).
+\]
+The tool factors have zero direct derivative. Changing the tool still
+changes how often each term appears and how often it is rewarded.
+
+\answer{hidden-test}{One hidden test, two checks}
+Failure of 0 implies $B=1$ for a fixed bit, so the second check passes
+with probability one. An independent redraw gives probability $1/2$.
+With a fixed bit the same prompt supports predictions $1/2$ before the
+first check and $1$ after its failure. The simulator can carry $B$.
+The policy can carry the observed history or its posterior over $B$.
+
+\answer{environment-mixture}{Did the model learn?}
+On different mixtures the second model earns
+$.25(.40)+.75(.25)=.2875$ versus $.35$ for the first. On the common
+mixture the second earns $.325$ versus $.25$ for the first. The first
+comparison gave the first model more of the task it solves well. A
+shared evaluation law removes that difference. A causal claim about
+training still requires a suitable comparison.

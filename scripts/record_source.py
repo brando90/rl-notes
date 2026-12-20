@@ -8,7 +8,8 @@ from pypdf import PdfReader
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=["sutton-barto", "hamid-rl", "hamid-deep"])
+    parser.add_argument("key", choices=["sutton-barto", "sutton-barto-2020", "hamid-rl",
+                                        "hamid-deep-66", "hamid-deep"])
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--url", required=True, help="Verified public source URL")
     parser.add_argument("--retrieved", required=True, help="Actual retrieval date in ISO format")

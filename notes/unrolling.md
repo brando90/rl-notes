@@ -82,4 +82,4 @@ Expanding the **value** introduces an immediate expected reward. Expanding its *
 
 Imagine a single payment for a successful proof. Better lemma selection can raise the chance of success. Better use of the selected lemma can also raise it. Those are two ways to change the probability of **one payment**. The continuation term measures the second effect.
 
-Try [Exercise 7.1](../rl-notes.pdf#page=23), then see the [worked solution on the final page](../rl-notes.pdf#page=31).
+Try [Exercise 7.1](../rl-notes.pdf#page=23), then see the [worked solutions to both questions](../rl-notes.pdf#page=37).

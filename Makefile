@@ -16,6 +16,7 @@ check: book test
 examples:
 	$(PYTHON) examples/evaluation.py
 	$(PYTHON) examples/policy_gradient.py
+	$(PYTHON) examples/language_environment.py
 
 clean:
 	$(LATEXMK) -cd -C -outdir=../build book/main.tex

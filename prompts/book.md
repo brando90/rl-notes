@@ -20,7 +20,7 @@ Write for readers who know probability and calculus and are learning RL. Show th
 
 ## From Sutton and Barto to language models
 
-Start with the reader's question, “When the model writes text, what exactly is the environment kernel $p_E$?” Keep one problem fixed. Compare one token, one complete response and one interaction with a tool as three choices of action. For each, specify the initial law, state, observation, policy, joint reward and successor kernel, and stopping rule. Write the probability of a concrete path under $P_{E,\theta}$ and identify who sampled each random variable.
+Maintain the [Chapter 8 working draft](../book/chapters/08-language.tex) and [worked example](../notes/language-environment.md). Start with the reader's question, “When the model writes text, what exactly is the environment kernel $p_E$?” Keep one problem fixed. Compare one token, one complete response and one interaction with a tool as three choices of action. For each, specify the initial law, state, observation, policy, joint reward and successor kernel, and stopping rule. Write the probability of a concrete path under $P_{E,\theta}$ and identify who sampled each random variable.
 
 Show where a verifier, a tool response and a hidden test enter. Derive when token probabilities equal the probability of a complete response. Explain why an environment with deterministic text updates still matters. Carry the example into a gradient calculation, with a matching exercise and end solution. Keep the separate author-led topics on the roadmap.
 
@@ -36,6 +36,6 @@ Show where a verifier, a tool response and a hidden test enter. Derive when toke
 
 Keep each exercise beside the relevant argument and supply a stable semantic key, objective and difficulty. The matching answer belongs in the final **Solutions to All Exercises** part, after references. Derive each answer and name the intended misconception. Keep links working in both directions. Exercise 7.1 reconstructs the missing line and tests the two-choice payment. Exercise 7.2 differentiates a state marginal with unequal and identical transition laws.
 
-Update the [coverage map](../sources/coverage.md), [version-specific observations](../sources/errata.md) and [bibliography](../book/references.bib). Keep the two Hamid handouts distinct. Treat L5, L6 and T7 as local aliases. Use original examples, figures and writing. Follow [source permissions](../sources/permissions.md) for any separate reference edition.
+Update the [coverage map](../sources/coverage.md), [version-specific observations](../sources/errata.md) and [bibliography](../book/references.bib). Use the 66-page *Deep Reinforcement Learning* numbering L5, L6 and T7. The 72-page revision numbers these L6, L7 and T8. The separate 38-page *Reinforcement Learning* handout has Theorem 2.1. Use original examples, figures and writing. Follow [source permissions](../sources/permissions.md) for any separate reference edition.
 
 Run **make check** and **make examples**. Inspect rendered pages with dense math and all new exercises. Verify first derivatives against exact enumeration on the acyclic model, with a finite difference as a separate check. Rebuild and commit the reading PDF. Review the staged file list for personal data and downloaded sources. On publication, confirm the main commit and the PDF before reporting the result.

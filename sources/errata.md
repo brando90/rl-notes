@@ -2,7 +2,7 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/sources/errata.md)**
 
-**TLDR** Step 4.5 makes a valid substitution explicit. Two separate issues in the longer Hamid handout concern the action range and the scale of an expectation.
+**TLDR** Step 4.5 makes a valid substitution explicit. The earlier and later Hamid handouts share two issues concerning the action range and the scale of an expectation.
 
 ## A teaching clarification on printed page 325
 
@@ -18,18 +18,19 @@ In step 5, replace only $\nabla v_\pi(s')$ by this entire sum. The outer weights
 
 **Step 6 in BMG–SB–H unified notation.** Write $\Pr_{E,\theta}(S_k=s,k<T\mid S_0=s_0)$ for the probability of being in decision state $s$ at time $k$ from $s_0$. The shorthand $\Pr(s_0\to s,k,\pi_\theta)$ leaves the fixed environment implicit. At $k=0$ the mass is one at the decision start state. [Solution 7.2](../book/solutions/recurrence.tex) isolates the effect of the policy when the environment is held fixed.
 
-## Two Hamid handouts
+## Which Hamid numbering is this?
 
-The December 19, 2026 reading log supplied this crosswalk. On December 20 the linked PDFs were checked again through the [author's index](https://jubayer-ibn-hamid.github.io/). The page counts and locations describe those views. The underlying files have no recorded digest here.
+The labels **L5, L6 and T7** come directly from the 66-page *Deep Reinforcement Learning* handout. The [72-page revision](https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/RL_Notes__final_.pdf) adds one to each number. Dates in the [manifest](manifest.yaml) identify PDF builds. The covers give the title and author without a publication date.
 
-| Local label | [Deep Reinforcement Learning, 72 pages](https://jubayer-ibn-hamid.github.io/data/RL_Notes__final_.pdf) | Local treatment |
+| Concept | 66 pages, May 1, 2026 | 72 pages, October 25, 2026 |
 | --- | --- | --- |
-| L5 | Lemma 6, p. 13 | Differentiate the path law. |
-| L6 | Lemma 7, p. 14 | Sum scores over real decisions. |
-| T7 | Theorem 8, p. 14, with proof on p. 15 | Separate expected visits from a normalized distribution. |
+| Differentiate the path law | Lemma 5, p. 12 | Lemma 6, p. 13 |
+| Sum scores over decisions | Lemma 6, p. 13 | Lemma 7, p. 14 |
+| Policy gradient theorem | Theorem 7, p. 13 | Theorem 8, p. 14 |
+| Recursive proof and §2.3, REINFORCE | p. 14 | p. 15 |
 
-**Action range.** In the longer handout Lemma 7 ends the action sum at $T-1$. The next display runs through $T$. With $T$ transitions we sum real actions through $T-1$. A dummy terminal action can add a zero score if explicitly assigned probability one. Our rewards run from $R_1$ to $R_T$. See Exercise 5.1.
+**Action range.** In each version, the score lemma ends the action sum at $T-1$. The next display runs through $T$. With $T$ transitions we sum real actions through $T-1$. A dummy terminal action can add a zero score if explicitly assigned probability one. Our rewards run from $R_1$ to $R_T$. See Exercise 5.1.
 
-**Scale.** The proof of Theorem 8 uses a sum of discounted visits. When its expectation line means sampling a state from a probability law, write $\eta(s)$ for visit mass, $Z=\sum_s\eta(s)>0$ and $\mu(s)=\eta(s)/Z$. Then $\sum_s\eta(s)f(s)=Z\,\mathbb E_\mu[f(S)]$. Omitting $Z$ changes the scale in general. Exercises 5.6 and 5.12 examine that distinction.
+**Scale.** Both Theorem 7 in the earlier version and Theorem 8 in the later version use a sum of discounted visits. When its expectation line means sampling a state from a probability law, write $\eta(s)$ for visit mass, $Z=\sum_s\eta(s)>0$ and $\mu(s)=\eta(s)/Z$. Then $\sum_s\eta(s)f(s)=Z\,\mathbb E_\mu[f(S)]$. Omitting $Z$ changes the scale in general. Exercises 5.6 and 5.12 examine that distinction.
 
-**Short handout.** [Reinforcement Learning, 38 pages](https://jubayer-ibn-hamid.github.io/data/reinforcement_learning_notes.pdf), §1.4, pp. 12–13 distinguishes the two measures. The normalized expression following Theorem 2.1 on pp. 15–16 explicitly includes $Z$. The scale issue above applies only to the longer version reviewed here.
+**Short handout.** [Reinforcement Learning, 38 pages](https://jubayer-ibn-hamid.github.io/data/reinforcement_learning_notes.pdf), §1.4, pp. 12–13 distinguishes the two measures. The normalized expression following Theorem 2.1 on pp. 15–16 explicitly includes $Z$. The scale issue above applies only to the two *Deep Reinforcement Learning* revisions reviewed here.

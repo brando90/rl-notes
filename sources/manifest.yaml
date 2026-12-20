@@ -1,4 +1,4 @@
-# A null digest or byte retrieval date means we have no pinned copy.
+# Only public files have published digests. Metadata dates identify specific PDFs.
 reviewed: "2026-12-20"
 numbering: "Printed pages for Sutton and Barto. One-based PDF pages for Hamid."
 references:
@@ -12,39 +12,67 @@ references:
     author_page: "http://incompleteideas.net/book/the-book-2nd.html"
     pdf_candidate: "http://incompleteideas.net/book/RLbook2020.pdf"
     print_pages: 552
-    locator: "Section 13.2, printed p. 325, boxed episodic proof"
-    review: "Publisher record and printed proof checked. The author-hosted PDF revision remains unverified."
-    license_observation: "CC BY-NC-ND 2.0 reported for a 2020 copy. Check the exact file before reuse."
-    revision: null
-    retrieved: null
-    pages: null
+    locator: "Section 13.2, printed p. 325, PDF p. 347, boxed episodic proof"
+    review: "2018 reading copy checked. The separate mirror is catalogued below."
+    license_observation: "PDF p. 4 cites CC BY-NC-ND 2.0. The MIT Press product page links to 4.0."
+    revision: "2018 copyright page, 548 PDF pages"
+    retrieved: "2026-12-20"
+    pages: 548
     sha256: null
-    conversion: pending
+    conversion: "private reader built, editable prose in progress, full math source pending"
+  - key: sutton-barto-2020
+    title: "Reinforcement Learning: An Introduction"
+    authors: ["Richard S. Sutton", "Andrew G. Barto"]
+    edition: "Second, 2018 and 2020 copyright page"
+    url: "https://github.com/someUSTBcourses/RLCourse/blob/294ff47ccc5290734a2a31698a2a2ee6fd9e911f/Lectures/books/RLbook2020.pdf"
+    revision: "PDF metadata 2022-04-26 UTC"
+    locator: "Section 13.2, printed p. 325, PDF p. 347"
+    review: "Mirror checked by digest. Byte identity with the author-hosted file is unconfirmed."
+    license_observation: "PDF p. 4 includes a rights reservation and CC BY-NC-ND 2.0."
+    retrieved: "2026-12-20"
+    pages: 548
+    sha256: "2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6"
+    conversion: "mirror checked for comparison"
   - key: hamid-rl
     bibtex: hamid
     title: "Reinforcement Learning"
     authors: ["Jubayer Ibn Hamid"]
     edition: "Stanford CS224R notes, Spring 2025 course"
     url: "https://jubayer-ibn-hamid.github.io/data/reinforcement_learning_notes.pdf"
+    snapshot: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/reinforcement_learning_notes.pdf"
     locator: "Section 1.4, pp. 12–13. Theorem 2.1 and normalized form, pp. 15–16."
-    review: "Web PDF inspected via the author's page. No local byte copy."
-    license_observation: "Permission for full reproduction unconfirmed."
-    revision: null
-    retrieved: null
+    review: "Author-hosted repository snapshot checked."
+    license_observation: "No grant for a public transcription found."
+    revision: "PDF metadata 2026-11-21 UTC"
+    retrieved: "2026-12-20"
     pages: 38
+    sha256: "197bbbf2d5519eccba2c236fdf3947ff893c6b19d1c43272c7b355a1c78d740a"
+    conversion: "private reader built, editable reference pending"
+  - key: hamid-deep-66
+    bibtex: deep66
+    title: "Deep Reinforcement Learning"
+    authors: ["Jubayer Ibn Hamid"]
+    edition: "Earlier 66-page handout"
+    revision: "PDF metadata 2026-05-01 UTC"
+    locator: "Lemma 5, p. 12. Lemma 6 and Theorem 7, p. 13. Proof and section 2.3, p. 14."
+    review: "Reading copy checked. This is the source of the L5, L6 and T7 numbering."
+    license_observation: "No grant for a public transcription found."
+    retrieved: "2026-12-20"
+    pages: 66
     sha256: null
-    conversion: pending
+    conversion: "private reader built, editable prose in progress, full math source pending"
   - key: hamid-deep
     bibtex: deep
     title: "Deep Reinforcement Learning"
     authors: ["Jubayer Ibn Hamid"]
-    edition: "Companion course notes"
+    edition: "Later 72-page handout"
     url: "https://jubayer-ibn-hamid.github.io/data/RL_Notes__final_.pdf"
-    locator: "Lemma 6, p. 13. Lemma 7 and Theorem 8, p. 14. Proof, p. 15."
-    review: "Web PDF inspected via the author's page. No local byte copy."
-    license_observation: "Permission for full reproduction unconfirmed."
-    revision: null
-    retrieved: null
+    snapshot: "https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/61f88e979e64d11956cf0c3fe7a8488e193c76ee/data/RL_Notes__final_.pdf"
+    locator: "Lemma 6, p. 13. Lemma 7 and Theorem 8, p. 14. Proof and section 2.3, p. 15."
+    review: "Author-hosted repository snapshot checked."
+    license_observation: "No grant for a public transcription found."
+    revision: "PDF metadata 2026-10-25 UTC"
+    retrieved: "2026-12-20"
     pages: 72
-    sha256: null
-    conversion: pending
+    sha256: "2cb9bad10b3d08d76367218e195e27307f07bcb8ceb95c7813e02e36d3a431a0"
+    conversion: "private reader built, editable reference pending"
