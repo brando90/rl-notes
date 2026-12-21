@@ -9,8 +9,8 @@ from fractions import Fraction
 from itertools import product
 from math import fsum
 
-# Interior success probabilities. A logit policy with these masses has
-# score 1-p on success and -p on failure.
+# Interior success probabilities. One scalar theta shifts every row's logit
+# (row z has logit l_z + theta), so the score is 1-p on success and -p on failure.
 P_MIX = Fraction(1, 2)
 P_EASY = Fraction(9, 10)
 P_HARD = Fraction(1, 10)
@@ -72,7 +72,7 @@ def expected_centered_update(law: str, group: int = GROUP) -> Fraction:
 
 
 def expected_score_gradient(law: str) -> Fraction:
-    """Exact ∇J when each row has its own logit and J is the success probability."""
+    """Exact dJ/dtheta for a shared logit offset theta; J is the success probability."""
     total = Fraction(0)
     for row, mass in reset_rows(law):
         p = success_probability(law, row)

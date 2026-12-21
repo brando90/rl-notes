@@ -42,11 +42,11 @@ The released `g1` tables score each warm start and each step-128 policy on one s
 | 8B | 0.468 | 0.447 | 0.4835 | 0.4315 | 0.4795 |
 | 14B | 0.577 | 0.5855 | 0.6335 | 0.557 | 0.5785 |
 
-High-mixed minus low-mixed mean pass@1 is +2.40, +5.35, +0.98 and +4.18 percentage points. The released step-128 `mixed_main` estimates are +0.0240 [0.008, 0.03925], +0.0535 [0.037, 0.06975], +0.00975 [−0.009, 0.0285] and +0.04175 [0.02575, 0.05775]. The 8B interval includes zero. HL is the strongest mean cell at every scale. LH falls below the warm start at every scale. Seed pairs can disagree: 14B HH ends at 0.655 and 0.516. These tables measure learning on a common evaluation law. They do not identify a unique cause.
+High-mixed minus low-mixed mean pass@1 is +2.40, +5.35, +0.98 and +4.18 percentage points. The released step-128 `mixed_main` estimates are +0.0240 [0.008, 0.03925], +0.0535 [0.037, 0.06975], +0.00975 [−0.009, 0.0285] and +0.04175 [0.02575, 0.05775]. The 8B interval includes zero. HL is the strongest mean cell at every scale. LH's two-seed mean falls below the warm start at every scale (point estimates; 1.7B seed 9001 is the exception at 0.205 against 0.201). Seed pairs can disagree: 14B HH ends at 0.655 and 0.516. These tables measure learning on a common evaluation law. They do not identify a unique cause.
 
 ## Finite identity
 
-Law $d_1$ draws one row with success probability $1/2$. Law $d_2$ draws rows with success probabilities $9/10$ and $1/10$, each with mass $1/2$. Both have $J_{E,\theta}=1/2$ and the same binary grader. For groups of size 2, mixed-group probabilities are $1/2$ and $9/50$. Expected group-centered updates are $1/8$ and $9/200$. Homogeneous pairs contribute zero. Matching expected grade therefore does not match the centered signal. The uncentered score gradients, $1/4$ and $9/100$, also differ.
+Law $d_1$ draws one row with success probability $1/2$. Law $d_2$ draws rows with success probabilities $9/10$ and $1/10$, each with mass $1/2$. Call the environments $E_1$ and $E_2$. Both have $J_{E_c,\theta}=1/2$ and the same binary grader. For groups of size 2, mixed-group probabilities are $1/2$ and $9/50$. Expected group-centered updates are $1/8$ and $9/200$. Homogeneous pairs contribute zero. With one scalar $\theta$ shifting every row's logit, the gradients $\nabla_\theta J_{E_c,\theta}$ are $1/4$ and $9/100$. In expectation the centered update equals $(1-1/G)\nabla_\theta J_{E_c,\theta}$, so centering rescales the difference between the laws and does not create it. Matching expected grade does not match the gradient of that grade, or the centered signal.
 
 ## Limits
 

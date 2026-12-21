@@ -77,7 +77,8 @@ even if the code for $b$ stays identical.
 \answer{mixed-signal}{Same accuracy, different groups}
 Under $d_1$ the single row has success probability $1/2$, so
 $J_{E,\theta}=1/2$. Under $d_2$,
-$J_{E,\theta}=\tfrac12\cdot\tfrac9{10}+\tfrac12\cdot\tfrac1{10}=1/2$.
+$J_{E_2,\theta}=\tfrac12\cdot\tfrac9{10}+\tfrac12\cdot\tfrac1{10}=1/2$, and
+$J_{E_1,\theta}=1/2$ directly.
 A pair is mixed unless both responses succeed or both fail. Thus
 $\Pr_{d_1}(\mathrm{mixed})=2\cdot\tfrac12\cdot\tfrac12=1/2$ and
 \[
@@ -90,8 +91,12 @@ On a mixed pair the centered advantages are $\pm 1/2$. With scores
 $1-p$ and $-p$, the group update equals $1/4$ for every interior $p$.
 The expected updates are therefore $(1/2)\cdot(1/4)=1/8$ and
 $(9/50)\cdot(1/4)=9/200$. Homogeneous pairs contribute zero.
+With one scalar $\theta$ shifting every row's logit, the gradients
+$\grad J_{E_c,\theta}=\sum_z d_c(z)p_z(1-p_z)$ are $1/4$ and $9/100$,
+and each expected update is $(1-1/G)=1/2$ times its gradient. Centering
+rescales the difference between the two laws; it does not create it.
 
 The grader kernel $p_E(r_1,\perp\mid a,s_0)$ is unchanged. The reset
-factor $d(z)=p_E(0,s_0)$ changed, and with it the mixture of success
+factor $d_c(z)=p_{E_c}(0,s_0)$ changed, and with it the mixture of success
 probabilities. Equal expected grade left both the mixed-group
 frequency and the centered REINFORCE signal free to differ.

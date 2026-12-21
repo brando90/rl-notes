@@ -397,7 +397,7 @@ Then for a complete response and grade,
  &=\underbrace{d_c(z)}_{\text{changes with }c}
    \underbrace{\Pi_\theta(a\mid x)}_{\text{fixed given }x,\theta}
    \underbrace{\one\{r=b(a,y^\star)\}}_{\text{same grader}},\\
- \grad J_{E_c}(\theta)
+ \grad J_{E_c,\theta}
  &=\sum_z d_c(z)\sum_a b(a,y^\star)\grad\Pi_\theta(a\mid x).
 \end{aligned}
 \]
@@ -458,16 +458,26 @@ chance that a group is mixed, and it need not match $\grad J_{E,\theta}$.}
 Give each row its own success probability under the frozen policy.
 Law $d_1$ draws one medium row with success probability $1/2$.
 Law $d_2$ draws an easy row with probability $9/10$ or a hard row
-with probability $1/10$, each with reset mass $1/2$. Both laws have
-$J_{E,\theta}=1/2$. For a group of size $G=2$,
+with probability $1/10$, each with reset mass $1/2$. Call the two
+environments $E_1$ and $E_2$. Both have $J_{E_1,\theta}=J_{E_2,\theta}=1/2$.
+For a group of size $G=2$,
 \[
  \Pr_{d_1}(\text{mixed})=\frac12,\qquad
  \Pr_{d_2}(\text{mixed})=\frac9{50}.
 \]
-A mixed pair produces the centered update $1/4$ when each success
-probability is an interior logit, so the expected centered updates are
-$1/8$ and $9/200$. The uncentered score gradients are $1/4$ and
-$9/100$. The
+Let one scalar $\theta$ shift the logit of every row, so row $z$ has
+logit $\ell_z+\theta$. The score is then $1-p$ after a success and $-p$
+after a failure. A mixed pair produces the centered update $1/4$ for
+every $p\in(0,1)$, so the expected centered updates are $1/8$ and
+$9/200$. The gradients $\grad J_{E_c,\theta}=\sum_z d_c(z)p_z(1-p_z)$
+are $1/4$ and $9/100$.
+
+\key{Centering rescales, it does not add information.} In expectation
+the centered update equals $(1-1/G)\,\grad J_{E_c,\theta}$; here
+$G=2$ gives the factor $1/2$, so $1/8$ and $9/200$ are half of $1/4$
+and $9/100$. Centering changes which groups carry the update and its
+variance, not its mean. The two laws differ because their gradients of
+$J$ differ. The
 \href{https://github.com/brando90/rl-notes/blob/main/src/examples/mixed_signal.py}{enumerating script}
 checks every pair.
 

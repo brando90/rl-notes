@@ -2,7 +2,7 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/experiments/03_anarres_mixed_signal_start_20Dec2026/PROTOCOL.md)**
 
-**TLDR** After Experiment 02 located the Anarres intervention at the reset law $d_c(z)$, do mixed-group frequency, admission and accuracy separate at every released scale, and can two reset laws share $J_{E,\theta}$ while inducing different group-centered REINFORCE signal?
+**TLDR** After [Experiment 02](../02_anarres_reset_start_20Dec2026/README.md) located the Anarres intervention at the reset law $d_c(z)$, do mixed-group frequency, admission and accuracy separate at every released scale, and can two reset laws share $J_{E,\theta}$ while inducing different group-centered REINFORCE signal?
 
 This is a retrospective audit of released tables plus a finite numerical identity. The question stays fixed across revisions. No new training run is launched.
 

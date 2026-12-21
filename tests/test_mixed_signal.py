@@ -15,6 +15,14 @@ from src.examples.mixed_signal import (
 
 
 class TestMixedSignal(unittest.TestCase):
+    def test_centered_update_is_scaled_gradient(self) -> None:
+        for law in ("d1", "d2"):
+            for group in (2, 3, 4):
+                self.assertEqual(
+                    expected_centered_update(law, group),
+                    (1 - Fraction(1, group)) * expected_score_gradient(law),
+                )
+
     def test_shared_objective_and_grader_split(self) -> None:
         self.assertEqual(expected_grade("d1"), Fraction(1, 2))
         self.assertEqual(expected_grade("d2"), Fraction(1, 2))
