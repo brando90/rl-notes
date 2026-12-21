@@ -2,7 +2,7 @@
 
 **[Read the full book (PDF)](rl-notes.pdf)** · **[Chapter PDFs](book/README.md)** · **[All solutions (PDF)](paper_latex_and_notes/rl_notes/solutions/solutions.pdf)**
 
-Brando Miranda · Reading edition 03 · December 2026 · 44 pages · 8 chapters · 37 exercises
+Brando Miranda · Reading edition 03 · December 2026 · 46 pages · 8 chapters · 38 exercises
 
 **TLDR** One proof checker pays once. Both choosing the right lemma and applying it correctly can change the probability of that payment. The two derivatives explain why the policy gradient can have two terms for one reward.
 
@@ -21,16 +21,16 @@ Each chapter PDF ends with its references and worked solutions. Page numbers bel
 | Can we prove the policy gradient theorem directly from trajectory probabilities? | [5 · Trajectory scores](paper_latex_and_notes/rl_notes/chapters/05-trajectories.pdf) | 13–18 |
 | When does critic error bias the actor? | [6 · Critics and policy changes](paper_latex_and_notes/rl_notes/chapters/06-critics.pdf) | 19–20 |
 | Which expression gets replaced between lines 4 and 5? Why does step 6 depend on both $E$ and $\theta$? | [7 · Unrolling the gradient recurrence](paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf) | 21–24 |
-| What are the state, action and environment when a language model writes a proof? | [8 · Tokens, responses and tools](paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 25–32 |
-| Does switching Anarres training tasks change the grading kernel? | [Anarres case study](book/anarres.pdf) | 30–32, 44 |
-| Where are the answers? | [Solutions to all exercises](paper_latex_and_notes/rl_notes/solutions/solutions.pdf) | 34–44 |
+| What are the state, action and environment when a language model writes a proof? | [8 · Tokens, responses and tools](paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 25–34 |
+| Does switching Anarres training tasks change the grading kernel? | [Anarres case study](book/anarres.pdf) | 30–34, 46 |
+| Where are the answers? | [Solutions to all exercises](paper_latex_and_notes/rl_notes/solutions/solutions.pdf) | 36–46 |
 
 [Notation](rl-notes.pdf#page=4) · [Step 4.5 walkthrough](paper_latex_and_notes/notes/unrolling.md) · [Language model example](paper_latex_and_notes/notes/language-environment.md) · [Exercise map](paper_latex_and_notes/sources/coverage.md)
 
 ## Work on the book
 
 - [Manuscript and sources](paper_latex_and_notes/README.md) · [Main LaTeX file](paper_latex_and_notes/rl_notes/00_main.tex) · [PDF beside it](paper_latex_and_notes/rl_notes/00_main.pdf)
-- [Experiment index](experiments/README.md) · [Book prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) · [Prompt archive](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md) · [Anarres audit](experiments/02_anarres_reset_start_20Dec2026/results.md)
+- [Experiment index](experiments/README.md) · [Book prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) · [Prompt archive](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md) · [Anarres audit](experiments/02_anarres_reset_start_20Dec2026/results.md) · [Mixed-signal audit](experiments/03_anarres_mixed_signal_start_20Dec2026/results.md)
 - [Agent instructions](AGENTS.md) · [Folder map](LAYOUT.md) · [Archive procedure](experiments/archive/README.md)
 - [ ] **PPO and GRPO** remain author-led. Brando will set the scope and sequence with handwritten notes and prompts.
 

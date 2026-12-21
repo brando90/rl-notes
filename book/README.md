@@ -2,7 +2,7 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/book/README.md)**
 
-**[Full book · 44 pages](rl-notes.pdf)** · **[All 37 worked solutions](../paper_latex_and_notes/rl_notes/solutions/solutions.pdf)** · **[Anarres · 4 pages](anarres.pdf)**
+**[Full book · 46 pages](rl-notes.pdf)** · **[All 38 worked solutions](../paper_latex_and_notes/rl_notes/solutions/solutions.pdf)** · **[Anarres · 6 pages](anarres.pdf)**
 
 Brando Miranda · Reinforcement Learning · Reading edition 03
 
@@ -17,12 +17,12 @@ Brando Miranda · Reinforcement Learning · Reading edition 03
 | [5. Policy gradients from trajectories](../paper_latex_and_notes/rl_notes/chapters/05-trajectories.pdf) | 5.1–5.12 | 13–18 |
 | [6. Critics and policy changes](../paper_latex_and_notes/rl_notes/chapters/06-critics.pdf) | 6.1–6.2 | 19–20 |
 | [7. What exactly is being unrolled?](../paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf) | 7.1–7.2 | 21–24 |
-| [8. Where is the LLM environment?](../paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 8.1–8.6 | 25–32 |
+| [8. Where is the LLM environment?](../paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 8.1–8.7 | 25–34 |
 
 ## Two places to start
 
 - **Unrolling.** [Step 4.5](../paper_latex_and_notes/notes/unrolling.md) shows the substitution on the first page of Chapter 7. [The numbered photos](../experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/02_unrolling.md) show where the question arose.
-- **Anarres.** [The case study](anarres.pdf) starts with task mixtures, traces the verifier in the released implementation and ends with solutions 8.5 and 8.6. [The audit](../experiments/02_anarres_reset_start_20Dec2026/README.md) gives the exact comparison.
+- **Anarres.** [The case study](anarres.pdf) starts with task mixtures, traces the verifier in the released implementation and ends with solutions 8.5–8.7. [The reset-law audit](../experiments/02_anarres_reset_start_20Dec2026/README.md) and [the mixed-signal audit](../experiments/03_anarres_mixed_signal_start_20Dec2026/README.md) give the exact comparisons.
 
 ## Read alongside the sources
 

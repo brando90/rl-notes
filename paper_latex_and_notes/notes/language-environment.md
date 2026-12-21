@@ -70,6 +70,8 @@ $$
 
 Changing the training file changes $d_c(z)=p_{E_c}(0,(x,y^\star,\varnothing))$. Replaying a fixed row and response calls the same checker $b$ in every quadrant. Replacing the checker so that it awards partial credit would change the conditional reward law. Changing the prompt distribution can still change the expected gradient and therefore the learned policy.
 
+A later comparison asks whether two reset laws can share $J_{E,\theta}$ and still induce different mixed-group signal. After group-mean centering, an all-correct or all-incorrect group has zero advantage on every response. The [finite example](../../src/examples/mixed_signal.py) keeps $J_{E,\theta}=1/2$ while the mixed-group probability moves from $1/2$ to $9/50$. The [all-scale audit](../../experiments/03_anarres_mixed_signal_start_20Dec2026/results.md) records the released probe at 1.7B, 4B, 8B and 14B.
+
 ## Where to read more
 
 | Reading | What to look for |

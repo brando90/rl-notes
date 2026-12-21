@@ -426,4 +426,76 @@ The grader needs no change for this difference to appear.
 Give the HH row above its reset mass under HH and LH. Then keep the
 row fixed and award half credit for an incorrect response. Which factor
 in the joint law changes in each experiment?
+
+\section{Same grade, different mixed-group signal}\label{sec:mixed-signal}
+The 4B probe already showed that two quadrants can share nearly the same
+accuracy and still differ in mixed-group frequency. The same split appears
+at every released scale. Write $d_c(z)$ for the reset mass of row
+$z=(x,y^\star)$. The grader kernel stays
+$p_E(r_1,\perp\mid a,s_0)=\one\{r_1=b(a,y^\star)\}$.
+
+\subsection{A finite identity}
+Draw one row $Z\sim d$ and $G$ independent responses. Let
+$R_i=b(A_i,Y^\star)$ and $\bar R_G=G^{-1}\sum_{i=1}^G R_i$. The
+group-centered advantage is $\widehat A_i=R_i-\bar R_G$. The
+corresponding Monte Carlo REINFORCE update on that group is
+\[
+ \widehat g=\frac1G\sum_{i=1}^G\widehat A_i
+ \grad\log\Pi_\theta(A_i\mid X).
+\]
+If every reward in the group is equal, then $\widehat A_i=0$ for every
+$i$ and $\widehat g=0$. All-correct and all-incorrect groups therefore
+contribute nothing after centering. Mixed groups carry the entire
+centered signal. The population objective
+$J_{E,\theta}=\E_{E,\theta}[R_1]$ can still agree for two reset laws
+that place different mass on mixed groups.
+
+\idea{What stays fixed.}{Hold $\theta$ and the grader $b$ fixed. Only
+the reset law $d$ changes. Matching $J_{E,\theta}$ does not match the
+chance that a group is mixed, and it need not match $\grad J_{E,\theta}$.}
+
+\subsection{Two reset laws with $J_{E,\theta}=1/2$}
+Give each row its own success probability under the frozen policy.
+Law $d_1$ draws one medium row with success probability $1/2$.
+Law $d_2$ draws an easy row with probability $9/10$ or a hard row
+with probability $1/10$, each with reset mass $1/2$. Both laws have
+$J_{E,\theta}=1/2$. For a group of size $G=2$,
+\[
+ \Pr_{d_1}(\text{mixed})=\frac12,\qquad
+ \Pr_{d_2}(\text{mixed})=\frac9{50}.
+\]
+A mixed pair produces the centered update $1/4$ when each success
+probability is an interior logit, so the expected centered updates are
+$1/8$ and $9/200$. The uncentered score gradients are $1/4$ and
+$9/100$. The
+\href{https://github.com/brando90/rl-notes/blob/main/src/examples/mixed_signal.py}{enumerating script}
+checks every pair.
+
+\subsection{The released probe at four scales}
+Each released scale uses 256 groups of eight responses. Accuracy stays
+inside a few percentage points, while mixed-group counts separate the
+high-mixed and low-mixed files. These figures come from the
+\href{https://github.com/brando90/anarres/blob/0cbb3fd405e26478855eacad821caebd05780381/experiments/mathematics/environment-utility/results/mechanism/prerl_rho_h.csv}{released pre-training measurements}.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\key{Scale} & \key{HH mixed} & \key{LH mixed} & \key{HH accuracy} & \key{LH accuracy}\\\midrule
+1.7B & $180/256$ & $62/256$ & $19.24\%$ & $18.16\%$\\
+4B & $219/256$ & $37/256$ & $31.01\%$ & $30.71\%$\\
+8B & $228/256$ & $54/256$ & $33.59\%$ & $33.25\%$\\
+14B & $210/256$ & $56/256$ & $33.06\%$ & $30.91\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Held-out pass@1 after the released training runs is a different
+measurement: every trained policy is scored on one shared 1,000-prompt
+panel. High mixed-group frequency does not by itself determine that
+score. The
+\href{https://github.com/brando90/rl-notes/blob/main/experiments/03_anarres_mixed_signal_start_20Dec2026/results.md}{all-scale audit}
+records the endpoint table.
+
+\exercise{mixed-signal}{Same accuracy, different groups}{Separate $J$ from the centered update}{Core}
+Use the two reset laws above with $G=2$. Compute $J_{E,\theta}$, the
+mixed-group probability and the expected group-centered update under
+$d_1$ and $d_2$. Then say which factor of $P_{E,\theta}(\tau)$ changed.
 \endgroup

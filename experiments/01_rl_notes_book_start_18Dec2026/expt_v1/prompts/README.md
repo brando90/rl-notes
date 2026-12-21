@@ -12,6 +12,7 @@
 | [03 · Joint notation and LLM environments](03_notation_and_language.md) | Reading questions, author-led topics and model boundaries | [Chapter 8](../../../../paper_latex_and_notes/rl_notes/chapters/08-language.pdf) |
 | [04 · Publishing and archiving](04_publication.md) | PDF access, agent setup, provenance and prompt storage | [Layout](../../../../LAYOUT.md) |
 | [Anarres](../../../02_anarres_reset_start_20Dec2026/expt_v1/cc.md) | Separate code audit and decision rule | [Case study](../../../../book/anarres.pdf) |
+| [Anarres mixed-group signal](../../../03_anarres_mixed_signal_start_20Dec2026/expt_v1/cc.md) | All-scale probe, post-RL tables and a finite reset-law identity | [Case study](../../../../book/anarres.pdf) |
 
 [Four earlier public prompts](history/README.md) are preserved with their original Git versions. The records quote the relevant project requests and identify editorial context. They omit private links, mail and unrelated conversation.
 

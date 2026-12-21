@@ -117,8 +117,8 @@ def build() -> None:
     # Keep the mixture example and both of its related solutions with the case study.
     extract(ANARRES, [
         ("Anarres and the reset law", range(page("ex:environment-mixture"), page("sec:anarres"))),
-        ("The OpenR1-Math comparison", range(page("sec:anarres"), page("ex:anarres-reset") + 1)),
-        ("Worked solutions", range(page("sol:environment-mixture"), page("sol:anarres-reset") + 1))])
+        ("The OpenR1-Math comparison", range(page("sec:anarres"), page("ex:mixed-signal") + 1)),
+        ("Worked solutions", range(page("sol:environment-mixture"), page("sol:mixed-signal") + 1))])
     MANIFEST.write_text(manifest())
 
 

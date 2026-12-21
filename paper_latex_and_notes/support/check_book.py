@@ -29,7 +29,8 @@ def check() -> None:
     require(bool(exercises), "No exercises")
     require(len(set(exercises)) == len(exercises), f"Duplicate exercises: {Counter(exercises)}")
     require(exercises == answers, f"Solution names or order differ: {exercises} versus {answers}")
-    require({"step-45", "anarres-reset"}.issubset(exercises), "Missing a core reading exercise")
+    require({"step-45", "anarres-reset", "mixed-signal"}.issubset(exercises),
+            "Missing a core reading exercise")
     main = (BOOK / "00_main.tex").read_text()
     require(main.index(r"\bibliography{") < main.index("Solutions to All Exercises"),
             "References belong before the final solutions")

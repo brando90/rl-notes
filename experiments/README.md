@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- |
 | 18 Dec 2026 | [01 · RL notes](01_rl_notes_book_start_18Dec2026/README.md) | [Writing prompt](01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) · [Reader requests](01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md) · [Four annotated photos](01_rl_notes_book_start_18Dec2026/assets/README.md) | [Protocol](01_rl_notes_book_start_18Dec2026/PROTOCOL.md) · [Checks](01_rl_notes_book_start_18Dec2026/results.md) | Active book |
 | 20 Dec 2026 | [02 · Anarres reset law](02_anarres_reset_start_20Dec2026/README.md) | [Question and audit prompt](02_anarres_reset_start_20Dec2026/expt_v1/cc.md) · [Checker](02_anarres_reset_start_20Dec2026/expt_v1/audit.py) | [Protocol](02_anarres_reset_start_20Dec2026/PROTOCOL.md) · [Results](02_anarres_reset_start_20Dec2026/results.md) | Open for review |
+| 20 Dec 2026 | [03 · Anarres mixed-group signal](03_anarres_mixed_signal_start_20Dec2026/README.md) | [Question and audit prompt](03_anarres_mixed_signal_start_20Dec2026/expt_v1/cc.md) · [Checker](03_anarres_mixed_signal_start_20Dec2026/expt_v1/audit.py) | [Protocol](03_anarres_mixed_signal_start_20Dec2026/PROTOCOL.md) · [Results](03_anarres_mixed_signal_start_20Dec2026/results.md) | Open for review |
 
 ## Add a question
 

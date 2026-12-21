@@ -28,6 +28,7 @@ examples:
 	$(PYTHON) src/examples/evaluation.py
 	$(PYTHON) src/examples/policy_gradient.py
 	$(PYTHON) src/examples/language_environment.py
+	$(PYTHON) src/examples/mixed_signal.py
 
 clean:
 	$(LATEXMK) -cd -C -outdir=../../build $(MAIN)

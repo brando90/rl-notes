@@ -19,7 +19,7 @@ Use [the notation and teaching rules](AGENTS.md#default-notation) for every expl
 - Read [the current prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) and [manuscript](paper_latex_and_notes/rl_notes/00_main.tex). Every chapter and every solution file must be included in source order. The semantic exercise and solution keys must match.
 - Publish the [complete PDF](rl-notes.pdf), [reading index](book/README.md) and [chapter PDFs](paper_latex_and_notes/rl_notes/chapters/) with the LaTeX. Share the PDF first. Keep the manuscript PDF alongside `00_main.tex`.
 - Use `make check`, `make examples` and a visual check of changed pages. Run `make check-readers` before a rebuild to check an existing commit. After rebuilding include `readers.json`. Override `PYTHON` and `LATEXMK` for other local installations. No API key is needed.
-- Shared examples live in `src/examples/` and their tests in `tests/`. The [Anarres audit](experiments/02_anarres_reset_start_20Dec2026/README.md) reads released YAML and CSV files from a separate checkout. It needs PyYAML. Keep that checkout and third-party PDFs outside Git here.
+- Shared examples live in `src/examples/` and their tests in `tests/`. The [Anarres audit](experiments/02_anarres_reset_start_20Dec2026/README.md) reads released YAML and CSV files from a separate checkout. It needs PyYAML. The [mixed-signal audit](experiments/03_anarres_mixed_signal_start_20Dec2026/README.md) reads released CSV files from the same kind of checkout. Keep that checkout and third-party PDFs outside Git here.
 - [Track versions and source status](paper_latex_and_notes/sources/manifest.yaml). Use [the folder map](LAYOUT.md) before moving files.
 
 ## Git and experiments
