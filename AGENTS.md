@@ -23,6 +23,15 @@ BMG-RL is an earlier local name. Use the [notation guide](paper_latex_and_notes/
 - Translate the step-6 probability to $\Pr_{E,\theta}(S_k=s,k<T\mid S_0=s_0)=[K_{E,\theta}^k]_{s_0s}$. Keep the start law explicit whenever it is averaged. Holding $E$ fixed in a derivative leaves its role in the probability intact.
 - Distinguish expected visits $\eta_{E,\theta}$, total mass $Z_{E,\theta}$ and the normalized distribution $\mu_{E,\theta}$. Use the exact normalization for the chosen objective.
 
+## Purpose and teaching principles
+
+The notes give everyone working on Anarres the background for solid ML research. They show what changes from classical reinforcement learning textbooks when the agent is a language model or another agent, and they focus on the techniques our papers and experiments use. The raw notes and prompts stay public in `experiments/`. Publishing a textbook is an option, not a promise.
+
+- **Be precise, never magical.** Say exactly which probability, expectation and variable each step uses. Replace phrases that make a result sound mysterious with the identity that gives it.
+- **Teach how to think.** Give the reason for each choice of definition, index or order. Do not make arbitrary choices silently.
+- **Prune the proof.** At each step name the identity applied and why it is the natural move. Keep the full mechanical check in the worked solutions. Test which parts of a derivation a reader can see as obvious, since machines can do the brute-force algebra faster.
+- **Connect to experiments.** End a topic with what it implies for conjectures, diagnostics or experiments.
+
 ## Author-led topics
 
 Brando will lead **PPO and GRPO** through his handwritten notes, questions and prompts. Keep both on the roadmap. Let him choose the scope and sequence. Answer the specific question he brings and wait for his direction before drafting book material, exercises or code for these topics. Work on the other chapters can continue independently.
