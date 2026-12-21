@@ -1,0 +1,21 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{../rl_notes/preamble}
+\hypersetup{pdftitle={Reinforcement Learning | Author's edition},pdfsubject={Chapter 0. Notation and exercises}}
+\fancyhead[L]{\small\sffamily\color{pine}Brando Miranda\quad/\quad Reinforcement Learning}
+\fancyhead[R]{\small\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancypagestyle{plain}{\fancyhf{}
+  \fancyhead[L]{\small\sffamily\color{pine}Brando Miranda\quad/\quad Reinforcement Learning}
+  \fancyhead[R]{\small\sffamily\color{ink}Author's edition\enspace/\enspace 12-21-2026}
+  \fancyfoot[C]{\small\sffamily\color{ink}\thepage}\renewcommand{\headrulewidth}{.3pt}}
+\newcommand{\uses}[1]{\par\nobreak{\small\color{ochre}\sffamily [#1]}\par}
+\newcommand{\pS}{p_E^{S}}
+\newcommand{\pR}{p_E^{R}}
+\begin{document}
+\color{ink}
+\mainmatter
+\setcounter{chapter}{-1}
+\input{chapters/00-notation}
+\backmatter
+\chapter{Solutions to All Exercises}\label{solutions}
+\input{solutions/00-notation}
+\end{document}

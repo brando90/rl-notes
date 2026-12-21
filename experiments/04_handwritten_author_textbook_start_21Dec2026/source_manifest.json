@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "as_of": "2026-12-21",
   "source_title": "Note Dec 21, 2026",
   "author_attribution": "Brando Miranda, according to the user request",
-  "source_acquisition_status": "preview_only",
-  "full_note_page_count": null,
-  "full_note_export": null,
+  "source_acquisition_status": "full_pdf_export",
+  "full_note_page_count": 4,
+  "full_note_export": "assets/2026-12-21_notability_rl_notation.pdf",
   "private_source_url": "retained in restricted provenance record; omitted from public repository",
   "assets": [
     {
@@ -21,6 +21,62 @@
       "lower_edge_cropped": true,
       "original_download_filename": "f8e17e10-c636-40fe-9997-bafe715dd401",
       "transcription": "assets/2026-12-21_notability_rl_notation_preview.md"
+    },
+    {
+      "source_id": "N2",
+      "role": "notebook_photo",
+      "path": "assets/handwritten_chapter_zero.jpeg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 682485,
+      "sha256": "1f358efdafae10e18e921bbf579d06971e97007bb1f2a86f3ee4e800b0009dd9",
+      "width_pixels": 1152,
+      "height_pixels": 1536,
+      "visible_page_id": "P1",
+      "received": "2026-12-21",
+      "original_download_filename": "IMG_0047(1).jpeg",
+      "scope": "One unnumbered notebook page. Same bytes as IMG_0047.jpeg in the earlier Chapter 0 submission.",
+      "transcription": "assets/handwritten_chapter_zero.md"
+    },
+    {
+      "source_id": "N3",
+      "role": "notebook_photo",
+      "path": "assets/handwritten_trajectory_score.jpeg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 756140,
+      "sha256": "b0a78dbdb853dec362cbf07d0801dfcfa6d06b975c0d44c0e4aa0bdf3a7a6f39",
+      "width_pixels": 1152,
+      "height_pixels": 1536,
+      "visible_page_id": "P1",
+      "received": "2026-12-21",
+      "original_download_filename": "IMG_0045.jpeg",
+      "scope": "One unnumbered notebook page. Background annotations partly cut off.",
+      "transcription": "assets/handwritten_trajectory_score.md"
+    },
+    {
+      "source_id": "N1F",
+      "path": "assets/2026-12-21_notability_rl_notation.pdf",
+      "transcription": "assets/2026-12-21_notability_rl_notation.md",
+      "role": "full_notability_pdf_export",
+      "mime_type": "application/pdf",
+      "size_bytes": 1785132,
+      "sha256": "ae6ee5c527a3f1e647423ec3923b3fc523816c3813c2fced1a2302e12bd40141",
+      "original_title": "Note Dec 21, 2026",
+      "original_download_filename": "e38bd019-04aa-4a57-b7a6-bc7df7b14600",
+      "retrieved": "2026-12-21",
+      "page_count": 4,
+      "page_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "paper_size_points": [
+        612,
+        792
+      ]
     }
-  ]
+  ],
+  "source_acquisition_scope": "N1 and N1F are the preview and the subsequent Notability PDF export of the same note. The editor's fifth canvas was blank. N2 and N3 are separate photos.",
+  "editor_canvas_count": 5,
+  "blank_trailing_canvas": 5
 }

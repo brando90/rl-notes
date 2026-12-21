@@ -4,6 +4,16 @@
 
 **TLDR** The [reading edition](../../rl-notes.pdf) has eight chapters and 38 original problems. Chapter 7 reconstructs the missing line on printed page 325 and identifies the law behind the state probabilities.
 
+## Author’s edition · Chapter 0
+
+[Chapter PDF](../../book/rl-notes-author-edition.pdf) · [Statements](../author_edition/chapters/00-notation.tex) · [All ten solutions](../author_edition/solutions/00-notation.tex) · [Source map and corrections](../../experiments/04_handwritten_author_textbook_start_21Dec2026/source_map.md)
+
+| Exercises | Handwritten evidence | Question |
+| --- | --- | --- |
+| 0.1–0.5 | [Lined notebook](../../experiments/04_handwritten_author_textbook_start_21Dec2026/assets/handwritten_chapter_zero.md) | Which law is averaged, and where does it enter a value or a learning update? |
+| 0.6–0.8 | [Cream notebook](../../experiments/04_handwritten_author_textbook_start_21Dec2026/assets/handwritten_trajectory_score.md) | What does the simulator keep, and when can a reward be replaced in a trajectory score? |
+| 0.9–0.10 | [Complete Notability note](../../experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation.md) | Which variable was observed? Can you redraw the loop and compute the state marginal from memory? |
+
 ## Reading map
 
 Each row links the chapter and its complete solutions. The numbers belong to this book. The problem and answer share a key, for example `ex:step-45` and `sol:step-45`.

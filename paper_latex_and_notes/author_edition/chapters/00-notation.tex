@@ -1,0 +1,381 @@
+\chapter{Notation}\label{ch:notation}
+% N1:P1:trajectory-diagram and initial reward. N3:P1:loop and margin.
+\key{If I take two actions, which two rewards do I add?}
+
+I put a reward next to the state it arrives with. That gives each turn
+of the environment the same shape, even at reset. The catch is that the
+first reward I write down may already be there before I act. Here is one
+path under the trajectory law $P_{E,\theta}$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,
+ env/.style={draw=pine,fill=mist,rounded corners=3pt,minimum width=19mm,minimum height=9mm},
+ act/.style={draw=ochre,fill=ochre!6,rounded corners=3pt,minimum width=11mm,minimum height=9mm}]
+\node[env] (x0) at (0,0) {$(0,s_0)$};
+\node[act] (a0) at (2.25,0) {$a_0$};
+\node[env] (x1) at (4.5,0) {$(r_1,s_1)$};
+\node[act] (a1) at (6.75,0) {$a_1$};
+\node[env] (x2) at (9,0) {$(r_2,s_2)$};
+\foreach \i in {0,1}{\draw[->] (x\i) -- (a\i);}
+\draw[->] (a0) -- (x1);
+\draw[->] (a1) -- (x2);
+\foreach \i/\l in {0/reset,1/response,2/terminal}{
+ \node[above=1mm of x\i,text=pine] {$E$ \sffamily\l};}
+\foreach \i in {0,1}{\node[above=1mm of a\i,text=ochre] {$A$ \sffamily acts};}
+\draw[pine] (3.55,-.6) -- (3.55,-.78) -- (9.95,-.78) -- (9.95,-.6);
+\node[below,text=pine] at (6.75,-.78) {$\tau_{1:2}$ \sffamily starts with the arrival at 1};
+\end{tikzpicture}
+\end{center}
+The answer is $r_1+r_2$ for the undiscounted return. The first action
+$a_0$ produces the pair $(r_1,s_1)$ through the environment. The second
+produces $(r_2,s_2)$. There is no $a_2$. Writing $r_{t+1}$ in place of a
+prime forces us to answer the question \emph{after which action?}
+
+\section{Why keep a zero at the start?}
+The same syntax now works at every arrival. Define
+$p_E(r_0,s_0\mid a_{-1},s_{-1}):=p_E(r_0,s_0)$.
+The negative indices are placeholders. The episode starts with a draw
+of $S_0$ and a dummy $R_0=0$.
+
+Imagine piloting a helicopter. Do you start over a fire or over
+the ocean? A reset payment of $c(S_0)$ adds $\E[c(S_0)]$ to an objective
+that counts it. With a fixed start law this shifts every policy's objective
+by the same amount. Changing the \emph{start law} also changes which
+decisions the pilot faces. It can even reverse the ranking of two policies.
+
+\section{How to read the endpoints}
+Write $T=|\tau|$ for the number of transitions. Our $\tau_{t:T}$ includes
+the arrival at $t$ and the final pair at $T$. Its action indices form the
+half-open interval $[t,T)$. Thus $\tau_{T:T}$ contains one pair and no action.
+Starting a return at $t$ skips the payment already in hand.
+
+\idea{Optional chapter}{\hyperref[sec:recall]{Try the recall exercise} \enspace$\cdot$\enspace \hyperref[sec:table]{Sum a column} \enspace$\cdot$\enspace
+\hyperref[sec:score]{Read L5 and L6} \enspace$\cdot$\enspace
+\hyperref[solutions]{Solutions}}
+
+\clearpage
+\section{What does one dot leave open?}\label{sec:table}
+% N2:P1:one, N3:P1:loop. Example table from the earlier edited packet.
+Use a finite Markov model with a fixed horizon, including time in the
+state as needed. Write $S_t\in\Sset$ for a random decision state,
+$s_t$ for a realization and $A_t\in\Aset(S_t)$ for an admissible action.
+The final $s_T$ lies in $\Sset_\perp$, the terminal set. The path
+$\tau=(0,s_0,a_0,r_1,s_1,\ldots,r_T,s_T)$ has mass
+\[
+ p_{E,\theta}(\tau)=p_E(0,s_0)
+ \prod_{t=0}^{T-1}\underbrace{\pg(a_t\mid s_t)}_{\text{agent}}\,
+ \underbrace{p_E(r_{t+1},s_{t+1}\mid a_t,s_t)}_{\text{environment}}.
+\]
+This is our BMG--SB--H order. Move each variable with its argument
+when translating a state-first expression.
+
+Fix $S_t=s,A_t=a$ with positive probability. Set $R=R_{t+1}$ and
+$X=S_{t+1}$. Read the same conditional mass two ways.
+\[
+ \underbrace{p_{X,R\mid S_t,A_t}(x,r\mid s,a)}_{\text{state first}}
+  =\underbrace{p_E(r,x\mid a,s)}_{\text{book order}} .
+\]
+Write $\pS(x\mid a,s)$ for the successor probability and $\pR(r\mid a,s)$
+for the reward probability. Each entry in this example is a joint probability.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lcc@{}}\toprule
+$p_E(r,x\mid a,s)$ & $x=u$ & $x=v$\\\midrule
+$r=0$ & $1/8$ & $3/8$\\
+$r=4$ & $2/8$ & $2/8$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The dot in $p_E(\cdot,u\mid a,s)$ is a slot for $r$. Compare reading
+down the column as printed with reading it after someone has told you
+that $X=u$. What must the weights sum to in each case?
+
+\exercise{slice}{What happened to the 1?}{Identify the law behind an expectation}{Warm-up}
+Hold $x=u$ fixed. Which equalities are valid?
+\[
+ \pS(u\mid a,s)
+ \ \overset{?}{=}\ \sum_r p_E(r,u\mid a,s)\cdot 1
+ \ \overset{?}{=}\ \E_{E,\theta}[1\mid S_t=s,A_t=a,X=u].
+\]
+Compute each quantity. Repair the last expression in two ways, once with
+an indicator and once by restoring a probability factor. What if $u$ is
+impossible? Explain what a single dot in $p_E(\cdot,u\mid a,s)$ leaves free.
+\uses{Uses only the table. This sum turns up again in both state and action values.}
+
+\clearpage
+\section{Which one did I actually see?}\label{sec:observed}
+% N1F:P1--2, tilde and policy average.
+Suppose the log on my desk says the helicopter was over the ocean.
+I know the state I saw. I can still ask what my policy would have
+done there, averaging over \emph{all} the actions it could take.
+
+\idea{The tilde}{Write $\tilde s_t$ for the state actually observed at
+time $t$. In the calculation below, keep it fixed. Write $a_t$ for the
+action we run through in the sum. Only one action occurred in the log.}
+
+Let $G_t=\sum_{j=t+1}^{T}\gamma^{j-t-1}R_j$ with $0<\gamma\le1$.
+Use $v_\pi=\V$ and $q_\pi=\Q$ for the mean return given a state and
+given a state and first action, respectively, with $\pi=\pg$. Here is
+the example on the second page of the note.
+\begin{align*}
+ \V(\tilde s_t)
+ &=\E_{E,\theta}\!\left[\Q(\tilde s_t,A_t)\mid S_t=\tilde s_t\right]\\
+ &=\sum_{a_t\in\Aset(\tilde s_t)}
+ \pg(a_t\mid\tilde s_t)\,\Q(\tilde s_t,a_t).
+\end{align*}
+The first line conditions on the recorded state and averages over the
+decision. The second line writes out that average. Rename $a_t$ to $b$
+everywhere in the sum and the value stays the same. Replace $\tilde s_t$
+by a different state and you may change every term, even the legal
+actions. The distinction is between a \emph{bound} index and a
+\emph{fixed} input.
+
+\section{What if I take the best action?}
+The handwritten arrow from an average to a maximum asks us to change
+the decision rule. Compare
+\[
+ \sum_a\pg(a\mid\tilde s_t)\Q(\tilde s_t,a)
+ \quad\text{and}\quad
+ \max_{a\in\Aset(\tilde s_t)}\Q(\tilde s_t,a).
+\]
+The maximum removes the current action weights. It can still depend on
+$\theta$ because $\Q$ follows $\pg$ \emph{after} that first decision.
+Optimizing every remaining decision gives the separate quantity $q_*$.
+
+\key{Try it.} Cover the two displays. Say which state you observed,
+which symbol you can rename, and which policy chooses the next action.
+Then write the displays from memory. Compare with
+\hyperref[ex:greedy]{Exercise~\ref*{ex:greedy}}.
+
+\clearpage
+\section{What does the expectation already tell me?}
+\exercise{two-means}{Do I need to name the law twice?}{Write one mean three ways}{Core}
+The lined page uses $R_{t+1}(s_t,a_t)$ for the mean. Write
+$R_E(s,a)$ to keep it distinct from the reward $R_{t+1}$.
+Start with $\E_{E,\theta}[R_{t+1}\mid S_t=s,A_t=a]$. Rewrite it as an
+average over just $R$, then over $(R,X)$. Show why all three agree even
+when $R$ and $X$ are dependent. What changes if I also fix $X=u$?
+\uses{Uses the two marginals. Revisit when splitting the Bellman equation.}
+
+\exercise{arguments}{Which arguments can be random?}{Read the inputs of a mean reward}{Core}
+For each expression, name what is fixed, what is random and a place
+where you would use it in reinforcement learning.
+\[
+ R_E(s,a),\qquad R_E(S_t,a),\qquad R_E(s,A_t),\qquad R_E(S_t,A_t).
+\]
+If I write $R_E(\tilde s_t,A_t)$ for a fixed recorded state $\tilde s_t$,
+which law should I use for $A_t$ to evaluate my policy there?
+Does the last expression in the display equal the reward on every path?
+\uses{Uses functions of random variables. Revisit when taking a policy average.}
+
+\section{Where do these expressions show up?}
+At $s$, action $a$ uses the \hyperref[sec:table]{table on page~\pageref*{sec:table}}.
+The only other action $b$ gives $(0,v)$ for sure. The policy chooses each
+action with probability $1/2$. From $u$ the only move pays $4$ and ends
+the episode. From $v$ it pays $0$ and ends it. The discount is $\gamma=1/2$.
+
+\exercise{both-values}{Where do both sums enter?}{Expand the action and state values}{Core}
+Let $G_t=R_{t+1}+\gamma R_{t+2}$ here. Write $q_\pi=\Q$ for its mean
+given $s$ and a first action, and $v_\pi=\V$ for its mean given $s$.
+Compute both from the joint law, then separate the immediate mean from
+the continuation. What changes for the optimal action value $q_*$?
+\uses{Revisit after the Bellman equations for $q_\pi$, $v_\pi$ and $q_*$.}
+
+\exercise{one-update}{Which reward goes into the update?}{Read a sampled target}{Application}
+Observe $(s,a,4,u)$. Set $\widehat V(s)=1$, $\widehat V(u)=4$ and $\widehat V(v)=0$.
+Apply one temporal-difference update with step size $\alpha=1/4$.
+\[
+ \widehat V(s)\gets\widehat V(s)+
+ \alpha\bigl[R_{t+1}+\gamma\widehat V(X)-\widehat V(s)\bigr].
+\]
+Replace only the observed reward by $R_E(s,a)$ and repeat from the same
+start. Do the updates agree on this sample? On average given $(s,a)$?
+\uses{Revisit after one-step temporal-difference learning, TD(0).}
+
+\clearpage
+\section{What does the reward routine keep?}\label{sec:step}
+% N3:P1:routine and loop. Diagram is an editorial redrawing.
+The blue note asks what happens if the routine returns $R$ and
+\emph{secretly} keeps the state. Suppose a call at $(s,a)$ returns $4$.
+The next call needs a state. Can we generate it now?
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw=pine,fill=mist,rounded corners=3pt,align=center,inner sep=7pt},
+ line/.style={->,thick,draw=ink}]
+\node[box] (pi) at (0,0) {\sffamily Policy\\$\pg(\cdot\mid s_t)$};
+\node[box] (env) at (6.6,0) {\sffamily Environment $E$\\$p_E(\cdot,\cdot\mid a_t,s_t)$};
+\node[box,draw=ochre,fill=ochre!5] (learn) at (3.3,-2.25) {\sffamily Learning rule};
+\draw[line] (pi.east) -- node[above] {action $a_t$} (env.west);
+\draw[line] (env.north) -- ++(0,.67) -| node[pos=.24,above] {next state $s_{t+1}$ if continuing} (pi.north);
+\draw[line] (env.south) |- node[pos=.28,right] {$(r_{t+1},s_{t+1})$} (learn.east);
+\draw[line] (learn.west) -| node[pos=.27,below] {$\theta$} (pi.south);
+\end{tikzpicture}
+\end{center}
+\smallskip
+\key{One draw, two outputs.}
+A simulator can draw $(r,x)$ once from $p_E(\cdot,\cdot\mid a,s)$, store
+$x$ and return $r$. Another implementation can take the state as input
+and return \emph{both} values. Either can implement the same joint law.
+The diagram separates the learner from the policy. For the derivation on
+the next page we update $\theta$ only after the rollout.
+
+\key{One output now, one later.}
+Yes, we can defer drawing $x$ if we remember $r$. Draw $r$ from $\pR$,
+then draw $x$ using the row for that $r$ divided by its total mass.
+For $r=4$ the row gives
+\[
+ \Pr_{E,\theta}(X=u\mid S_t=s,A_t=a,R=4)
+ =\frac{2/8}{2/8+2/8}=\frac12.
+\]
+This works because the chain rule gives, for a possible reward,
+\[
+ p_E(r,x\mid a,s)=\pR(r\mid a,s)\,
+ \Pr_{E,\theta}(X=x\mid S_t=s,A_t=a,R=r).
+\]
+Drawing $x$ independently from the column totals instead gives $3/8$
+even after a $4$. Either way the long-run fraction of visits to $u$ is
+$3/8$ over independent calls at $(s,a)$. Restricting the log to steps that
+paid $4$ exposes the difference.
+
+\exercise{coupling}{Can I throw away the state?}{Test two simulators}{Application}
+Compute the chance of $(4,u)$ for a joint draw and for two independent
+marginal draws. Give a method with no hidden state that reproduces all
+four cells. Could a routine returning $R_E(s,a)$ alone reproduce even the
+observed rewards? Specify what you would log to catch the difference.
+\uses{Uses conditional probability. Revisit when testing a rollout implementation.}
+
+\clearpage
+\section{Why can I cross out the environment term?}\label{sec:score}
+% N3:P1:L5 and L6. Explicit finite, fixed-support assumptions.
+For a fixed trajectory let $R(\tau)=\sum_{j=1}^{T}r_j$. Set
+$J(\theta)=\E_{E,\theta}[R(\tau)]$. Assume the initial law and environment
+are fixed, and the policy is differentiable and positive on a fixed set of
+actions. All logs are natural. On the positive support, abbreviate
+$p=p_{E,\theta}(\tau)$. Holding the path fixed gives
+\begin{align*}
+ \grad J(\theta)
+ &=\sum_\tau (\grad p)R(\tau)
+ =\sum_\tau p\,\frac{\grad p}{p}R(\tau)\\
+ &=\E_{E,\theta}\!\left[(\grad\log p_{E,\theta}(\tau))R(\tau)\right].
+ \tag{L5}
+\end{align*}
+The sum is finite and $R(\tau)$ is fixed on this path. Dividing and multiplying
+by $p$ restores the sampling law. Now take the log of the product on
+page~\pageref{sec:table} before differentiating.
+\[
+ \log p=\log p_E(0,s_0)+\sum_{t=0}^{T-1}
+ \big[\log\pg(a_t\mid s_t)+\log p_E(r_{t+1},s_{t+1}\mid a_t,s_t)\big].
+\]
+Both environment derivatives are zero \emph{at this fixed path}. The
+environment still weights which paths occur. With the policy score
+$g_t=\grad\log\pg(A_t\mid S_t)$, L5 becomes
+\[
+ \grad J(\theta)=\E_{E,\theta}\!\left[
+   \left(\sum_{t=0}^{T-1}g_t\right)
+   \left(\sum_{j=1}^{T}R_j\right)\right].
+ \tag{L6}
+\]
+
+\exercise{indices}{Which action earned it?}{Translate the two sums}{Core}
+Expand L6 for $T=2$. Which input pair belongs to the mean of payment
+$j$? If the reset law depends on $\theta$, what term does L5 retain?
+\uses{Uses the product rule. Revisit when differentiating a rollout.}
+
+\exercise{replacement}{May I use the mean in L6?}{Test a proposed substitution}{Extension}
+Replace each $R_j$ by $R_E(S_{j-1},A_{j-1})$. Prove or disprove equality
+on every path and in expectation. Then take the two-step example with
+$\pg(a\mid s)=1/(1+e^{-\theta})$. At $\theta=0$, check the gradient
+for $R_1+\gamma R_2$ with $\gamma=1$ and $\gamma=1/2$, starting at $s$.
+\uses{Uses conditional expectation. Revisit for the policy gradient theorem.}
+
+\clearpage
+\section{Reading the notation at a glance}
+% Provenance appendix precedes all solutions.
+\key{What does the symbol on the left promise to return?}
+Here is a way to read the blue note about a hidden state alongside the
+black formula for a conditional mean. Cover the last column. Could another call
+with the same inputs change the answer?
+\begin{center}\small
+\renewcommand{\arraystretch}{1.48}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{.395\linewidth}@{}}
+\toprule
+\key{Expression} & \key{Given} & \key{What comes out}\\\midrule
+$S_t,\ s_t,\ \tilde s_t$ & State at time $t$ & Random variable, possible value, recorded value\\
+$a_t$ under $\sum_{a_t}$ & A fixed state & A bound action index\\
+$p_E(\cdot,\cdot\mid a,s)$ & A fixed pair & A probability law over pairs\\
+$(R_{t+1},S_{t+1})$ & One step at $s,a$ & A jointly sampled pair\\
+$R_{t+1}$ & The same step & Its reward coordinate\\
+$R_E(s,a)$ & A fixed pair & A number, $2$ in the table\\
+$R_E(S_t,A_t)$ & A random pair & A random conditional mean\\
+$R(\tau)$ & A complete path & Its undiscounted reward sum\\
+$J(\theta)$ & A fixed policy and $E$ & A mean over paths\\\bottomrule
+\end{tabular}
+\end{center}
+
+\idea{An experiment to run}{At a fixed state and action, compare the
+successor counts among steps that paid $4$ with the counts among all
+steps. On the table, the fraction going to $u$ should approach $1/2$
+in the first group and $3/8$ overall under independent repetitions.
+A test of the average reward alone misses the difference.}
+
+\section{Source notes}
+\key{N1F \enspace The trajectory.} The four written pages give the reset discussion,
+helicopter example, time indices and terminal boundary. They also supply
+the tilde, the greedy comparison, the table request and the four recall
+steps adapted in Exercise 0.10. The quotation on the next page comes
+from the full export.
+
+\key{N2 \enspace The lined page.} The boxed sum and the questions about
+expectations, random inputs and future chapters guide Exercises 0.1--0.5.
+The numerical table and its two-step extension come from an earlier
+edited exercise sheet.
+
+\key{N3 \enspace The cream page.} The score boxes, loop and reward routine
+guide Exercises 0.6--0.8. The redrawings, prose, added assumptions and
+worked proofs are editorial. The labels L5 and L6 follow the handwriting.
+
+\smallskip
+{\small\sffamily\href{https://github.com/brando90/rl-notes/blob/main/experiments/04_handwritten_author_textbook_start_21Dec2026/source_map.md}{View the original pages, transcriptions and mathematical corrections on GitHub.}}
+
+\clearpage
+\section{Make it your textbook}\label{sec:recall}
+% N1F:P3--4, the four parts of Exercise 1.
+\begin{quote}
+\itshape Make your own \& recall them. Write them on the textbook.
+Make it your textbook.\par
+\hfill{\upshape\small\color{pine}Brando Miranda, notebook, p.~3}
+\end{quote}
+
+Here is a way to use this optional chapter. Start tomorrow morning with
+a blank page. Draw the loop and write the kernel before checking the
+book. If you miss an index, explain in your own words which action
+earned the reward. Keep that explanation beside the equation.
+
+\exercise{greedy}{Can I drop the policy?}{Separate an average from a maximum}{Core}
+At the recorded state $\tilde s_0=s$ use the two-step example with
+$\gamma=1/2$. The log contains $b$. Compute the value of the recorded
+action, the policy average and the greedy value. When does the average
+equal the maximum? Give an example where even the maximum over the
+first action depends on the continuation policy.
+\uses{Uses the tilde and Exercise 0.4. Revisit during policy improvement.}
+
+\exercise{recall}{Fill the dots, then draw the loop}{From the handwritten Exercise 1}{Recall}
+Do the four steps in order. Use the two-step example with $S_0=s$.
+\begin{enumerate}
+\item Fill $p_E(\cdot,\cdot\mid\cdot,\cdot)$ with the correct indices.
+Write the law before sampling and a possible observation after sampling.
+Explain $S_t$, $s_t$ and $\tilde s_t$ in your drawing.
+\item Redraw two agent decisions and both environment responses.
+Mark the reset, the terminal state and what the simulator keeps.
+\item Fix the first action at $a$ and hold $u$ in the successor slot.
+Which variable does the single dot in $p_E(\cdot,u\mid a,s)$ represent?
+Compute the sum against $1$. Then compute the expectation of $1$
+under the normalized reward law given that successor. Name each quantity.
+\item Compute the marginal distribution of $S_1$ before inspecting the
+first action. Then write the general update from the distribution of $S_t$.
+\end{enumerate}
+\uses{Try first from memory. Revisit before state visitation and policy gradients.}
+
+\idea{A check on your drawing}{Point to the state you actually saw. Put
+your finger on it and leave it there while you sum over the actions.}

@@ -1,0 +1,12 @@
+{
+  "sources": {
+    "paper_latex_and_notes/author_edition/00_main.tex": "68ff4ffb3b6808551d586773bbbebc73921d7ac5bb62d0d3e1a6ac890d679291",
+    "paper_latex_and_notes/author_edition/chapters/00-notation.tex": "d61cbc227e54a122587026be4d1a0090c7801f001aaf725a0ab36bd04beb7e7a",
+    "paper_latex_and_notes/author_edition/solutions/00-notation.tex": "efe57a340c0da531d3b56a1a06a2a1ec25d56b5044bc00b57b4153c7ea7f2423",
+    "paper_latex_and_notes/rl_notes/preamble.tex": "e66d83f73f919be9317951f6195f7267da88c661b7d456488a2a391ee6b265f2"
+  },
+  "pdfs": {
+    "paper_latex_and_notes/author_edition/00_main.pdf": "4b40dbfa01084e26728227480731c279f04d95974e884c8186b2cb0dbb2ea51c",
+    "book/rl-notes-author-edition.pdf": "4b40dbfa01084e26728227480731c279f04d95974e884c8186b2cb0dbb2ea51c"
+  }
+}

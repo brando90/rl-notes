@@ -1,39 +1,32 @@
-# Brando's author-led RL textbook — 12-21-2026
+# 04 · Chapter 0 from Brando Miranda’s handwriting
 
 **Doc link:** <https://github.com/brando90/rl-notes/blob/main/experiments/04_handwritten_author_textbook_start_21Dec2026/README.md>
 
-**TLDR:** This intake preserves a handwritten Notability preview and a reusable prompt for a textbook edition built primarily from Brando Miranda's own writing. The full note export is pending; the current source is explicitly partial.
+**TLDR:** [Read Chapter 0 · Notation (PDF)](../../book/rl-notes-author-edition.pdf). The author’s edition starts with four handwritten Notability pages and two notebook photos. The 14-page chapter contains ten exercises and all ten worked solutions.
 
-As of 12-21-2026. Status: **ACTIVE — source intake and writing prompt; complete note export pending.**
+As of 12-21-2026.
 
-## Open the material
+**[Open the chapter](../../book/rl-notes-author-edition.pdf)** · [LaTeX](../../paper_latex_and_notes/author_edition/00_main.tex) · [Writing prompt](expt_v3/cc.md) · [Verification prompt](expt_v2/verify.md) · [Results](results.md)
 
-| Artifact | Purpose |
-| --- | --- |
-| [Handwritten source preview](assets/2026-12-21_notability_rl_notation_preview.webp) | Original downloaded image bytes |
-| [Faithful transcription](assets/2026-12-21_notability_rl_notation_preview.md) | Visible handwriting, diagram description and uncertainty markers |
-| [Writing prompt](expt_v1/cc.md) | Start the author-led textbook edition |
-| [Original request](expt_v1/prompts/00_author_textbook_request.md) | Author's commission, with the private URL omitted from this public copy |
-| [Author-source inventory](author_source_inventory.md) | Distinguishes handwriting, exact requests, supplied text and editorial output |
-| [Source manifest](source_manifest.json) | Formats, sizes, checksums and current source coverage |
-| [Protocol](PROTOCOL.md) · [Results](results.md) | Scope, checks and actual progress |
+## Start with the handwritten question
 
-## What the visible page contributes
+Which state did I actually see, and which action am I summing over? Page 3 gives Brando’s tilde convention. Page 8 asks you to close the book, draw the loop, then fill in the dots from memory. Solutions begin on page 9.
 
-The handwriting begins with a preference for definitions and mostly Sutton–Barto notation, then develops a unified trajectory convention. It discusses the initial reward, alternates environment reward/state blocks with agent actions, crosses out a terminal action, marks a subtrajectory, and writes a joint reward–successor kernel. It also favors explicit time indices. The lower edge cuts off a request to explain a tilde convention.
+| ID | Original | Transcription | Use |
+| --- | --- | --- | --- |
+| N1F | [Notability export · four written pages](assets/2026-12-21_notability_rl_notation.pdf) | [Pages 1–4](assets/2026-12-21_notability_rl_notation.md) | Reset, indices, tilde, greedy comparison and four-part recall exercise |
+| N2 | [Lined page](assets/handwritten_chapter_zero.jpeg) | [Sum and TODOs](assets/handwritten_chapter_zero.md) | Exercises 0.1–0.5 on expectations, values and a sampled update |
+| N3 | [Cream page](assets/handwritten_trajectory_score.jpeg) | [Score, loop and marginal notes](assets/handwritten_trajectory_score.md) | Exercises 0.6–0.8 on the reward routine and policy gradient |
+| N1 | [Historical preview](assets/2026-12-21_notability_rl_notation_preview.webp) | [Cropped preview](assets/2026-12-21_notability_rl_notation_preview.md) | Acquisition history for N1F. Count this note once. |
 
-This is useful source material for the first chapter because it records the author's reasons for a notation choice, not just a finished notation table. The transcription preserves the distinction between his words and the editor's interpretation. No unseen continuation is reconstructed.
+The [source map and correction ledger](source_map.md) distinguish Brando’s words and diagrams from the edited exposition. The [inventory](author_source_inventory.md) identifies earlier inputs and the [manifest](source_manifest.json) gives byte counts and SHA-256 hashes.
 
-## How the writing prompt uses it
+## Run history
 
-The proposed edition follows the author's questions and diagrams. It preserves the original, a diplomatic transcription and the edited exposition separately; maintains a section-level source map; and records mathematical corrections. Existing generated chapters are supporting editorial material. The first writing milestone is a small, readable chapter on notation and trajectory timing, with complete exercise solutions at the end.
+1. [Initial request](expt_v1/prompts/00_author_textbook_request.md) → [edition brief](expt_v1/cc.md). Preserve the author’s questions and keep the existing reading edition available.
+2. [Chapter 0 assignment](expt_v2/prompts/00_chapter_zero.md) and [two-photo request](expt_v2/prompts/01_notation_photos.md) → [photo-based writing pass](expt_v2/cc.md). Extend the earlier five exercises through the simulator and L5 and L6.
+3. [Complete export](expt_v3/prompts/00_notability_export.md) → **[current writing pass](expt_v3/cc.md)** → [verification](expt_v2/verify.md). Restore the cross-page explanation of the tilde, notation table and recall exercise.
 
-The existing book remains available through [its reading index](../../book/README.md). Creating this prompt has not produced a new textbook edition or rebuilt those PDFs.
+## Reproduce
 
-## Suggested writing configuration
-
-Mathematical editing and ambiguous handwriting benefit from the configured reasoning-critical master. The shared settings recommend Codex `gpt-6-astra` with `ultra` effort, or Claude Code `claude-fable-5-1` with `max` effort, subject to actual availability. This is a future writing recommendation; neither configuration is claimed as an executed writing run here. Keep the choice outside the reusable prompt.
-
-## Live dependency
-
-Keep this experiment active while the author-led manuscript uses its source intake and writing assignment. Follow the [archive procedure](../archive/README.md) only when the work has a final outcome and its live dependencies are resolved.
+From the repository root, install the [book dependencies](../../README.md#reproduce-the-pdf-and-checks). Run `make check-author` to build and check the chapter, then `make check-author-readers` to check the published files. See the [protocol](PROTOCOL.md), [results](results.md), [experiment index](../README.md) and [archive procedure](../archive/README.md).

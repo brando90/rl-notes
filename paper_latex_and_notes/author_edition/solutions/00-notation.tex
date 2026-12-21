@@ -1,0 +1,286 @@
+\answer{slice}{What happened to the 1?}
+Only the first equality holds. Summing down the $u$ column gives
+\[
+ \pS(u\mid a,s)=\sum_r p_E(r,u\mid a,s)\cdot 1
+ =\tfrac18+\tfrac28=\boxed{\tfrac38}.
+\]
+The dot in $p_E(\cdot,u\mid a,s)$ leaves the reward slot open.
+It tells us which argument can vary. It says nothing about normalization.
+Conditioning on $X=u$ divides that column by its total mass. The
+two weights become $1/3$ and $2/3$, so the mean of $1$ is $1$.
+
+\key{First repair.} Keep the whole joint law and put the restriction
+inside the expectation. The indicator is one exactly when $X=u$.
+\begin{align*}
+ \E_{E,\theta}[\one\{X=u\}\mid S_t=s,A_t=a]
+ &=\sum_{r,x}p_E(r,x\mid a,s)\one\{x=u\}\\
+ &=\sum_r p_E(r,u\mid a,s).
+\end{align*}
+\key{Second repair.} For a possible successor, factor its probability
+out of the joint mass before taking the conditional average. Write
+$C=\{S_t=s,A_t=a\}$. Then
+\begin{align*}
+ \sum_r p_E(r,u\mid a,s)\cdot 1
+ &=\pS(u\mid a,s)\sum_r\Pr_{E,\theta}(R=r\mid C,X=u)\cdot1\\
+ &=\pS(u\mid a,s)\,\underbrace{\E_{E,\theta}[1\mid C,X=u]}_{1}.
+\end{align*}
+If $u$ is impossible, its column sums to zero. The indicator still works.
+The conditional law given that column cannot be obtained by division.
+
+\answer{two-means}{Do I need to name the law twice?}
+The global path law $P_{E,\theta}$ and the event $C$ already determine
+the local law $p_E(\cdot,\cdot\mid a,s)$. Once we fix $s,a$, the policy
+no longer enters the response law. Expand the reward marginal.
+\begin{align*}
+ R_E(s,a)&=\E_{E,\theta}[R_{t+1}\mid C]\\
+ &=\E_{R\sim\pR(\cdot\mid a,s)}[R]=\sum_r r\,\pR(r\mid a,s)\\
+ &=\sum_r r\sum_x p_E(r,x\mid a,s)
+ =\E_{(R,X)\sim p_E(\cdot,\cdot\mid a,s)}[R].
+\end{align*}
+Either way the result is $0(4/8)+4(4/8)=\boxed{2}$. The calculation
+allows dependence. Fixing $X=u$ gives $0(1/3)+4(2/3)=8/3$.
+Averaging over $X$ and conditioning on $X=u$ answer different questions.
+
+\clearpage
+\answer{arguments}{Which arguments can be random?}
+The function $R_E$ is fixed. Its arguments can still be random.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}\toprule
+\key{Input pattern} & \key{Book form} & \key{Random inputs} & \key{Where it occurs}\\\midrule
+$R_{t+1}(s_t,a_t)$ & $R_E(s,a)$ & None & Look up a fixed pair.\\
+$R_{t+1}(S_t,a_t)$ & $R_E(S_t,a)$ & State & Try $a$ across visited states.\\
+$R_{t+1}(\tilde s_t,A_t)$ & $R_E(\tilde s_t,A_t)$ & Action & Sample at a recorded state.\\
+$R_{t+1}(S_t,A_t)$ & $R_E(S_t,A_t)$ & Both & Evaluate pairs on a rollout.\\\bottomrule
+\end{tabular}
+\end{center}
+In row two, $a$ must be legal at every state used. The fixed $s$ in $R_E(s,A_t)$ plays the same role as the recorded state in row three. Hold
+the recorded $\tilde s_t$ fixed and draw $A_t\sim\pg(\cdot\mid\tilde s_t)$.
+In the last row the conditional mean is itself a random variable.
+\[
+ \E_{E,\theta}[R_{t+1}\mid S_t,A_t]=R_E(S_t,A_t)
+ \quad\text{almost surely}.
+\]
+At $(s,a)$ this mean is $2$, yet every actual reward there is $0$ or $4$.
+
+\answer{both-values}{Where do both sums enter?}
+The last move gives $\V(u)=4$ and $\V(v)=0$. For $c\in\{a,b\}$,
+\begin{align*}
+ \Q(s,c)&=\sum_{r,x}p_E(r,x\mid c,s)[r+\gamma\V(x)]\\
+ &=\underbrace{\sum_{r,x}r\,p_E(r,x\mid c,s)}_{R_E(s,c)}
+ +\gamma\sum_x\underbrace{\Bigl(\sum_r p_E(r,x\mid c,s)\Bigr)}_{\pS(x\mid c,s)}\V(x).
+\end{align*}
+For $a$, the four cells give $(1\cdot2+3\cdot0+2\cdot6+2\cdot4)/8=11/4$.
+The split gives $2+\tfrac12(3/8)\,4=11/4$. Action $b$ gives zero.
+Now average the same two terms over the first action.
+\begin{align*}
+ \V(s)&=\sum_c\pg(c\mid s)\Q(s,c)\\
+ &=\sum_c\pg(c\mid s)\Bigl[R_E(s,c)+\gamma\sum_x\pS(x\mid c,s)\V(x)\Bigr]\\
+ &=\tfrac12\cdot\tfrac{11}{4}+\tfrac12\cdot0=\boxed{\tfrac{11}{8}} .
+\end{align*}
+Each successor has only one move, so $q_*(s,c)=\Q(s,c)$ here.
+Choosing the best first action gives $v_*(s)=\max_c q_*(s,c)=11/4$.
+
+\answer{one-update}{Which reward goes into the update?}
+The observed target is $4+\tfrac12(4)=6$. The new estimate is
+$1+\tfrac14(6-1)=\boxed{9/4}$. Substituting the mean gives target
+$2+\tfrac12(4)=4$ and estimate $1+\tfrac14(4-1)=\boxed{7/4}$.
+
+Given $(s,a)$, both targets have mean $2+\tfrac12(3/8)\,4=11/4$ by
+linearity. Both new estimates therefore have mean $1+\tfrac14(11/4-1)=23/16$.
+If we also fix $X=u$, the original reward mean is $8/3$ and the
+substituted one is $2$. That extra condition breaks the equality.
+
+\clearpage
+\answer{coupling}{Can I throw away the state?}
+The joint law assigns $(4,u)$ mass $2/8=1/4$. Under independent draws
+the probability is
+\[
+ \pR(4\mid a,s)\pS(u\mid a,s)
+ =\left(\frac{2+2}{8}\right)\left(\frac{1+2}{8}\right)
+ =\boxed{\frac{3}{16}} .
+\]
+Both routines pass checks of the individual frequencies. Log a pair
+$(r,x)$ from each call, together with $(s,a)$ and a step identifier.
+Compare the frequency of $(4,u)$ at that input to $1/4$. Pairing records
+from different steps would destroy exactly the dependence being tested.
+
+For a routine with explicit state, draw an integer $K$ uniformly from
+$\{1,\ldots,8\}$ on each call. Return the following pair and pass its
+state to the next call.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccc@{}}\toprule
+$K$ & $1$ & $2,3,4$ & $5,6$ & $7,8$\\
+$(r,x)$ & $(0,u)$ & $(0,v)$ & $(4,u)$ & $(4,v)$\\\bottomrule
+\end{tabular}
+\end{center}
+The four preimage sizes are $1,3,2,2$. This realizes the table exactly.
+A routine returning only $R_E(s,a)$ would output $2$ every time.
+The table assigns probability zero to that reward.
+
+\answer{indices}{Which action earned it?}
+Reading left to right, the two decision indices are $0,1$. The payments
+have indices $1,2$. Thus
+\begin{align*}
+ \grad J(\theta)
+ &=\E_{E,\theta}[(g_0+g_1)(R_1+R_2)]\\
+ &=\E_{E,\theta}[g_0R_1+g_0R_2+g_1R_1+g_1R_2].
+\end{align*}
+For $R_j$ use $(S_{j-1},A_{j-1})$. In particular $R_2$ follows $A_1$.
+Using $A_2$ would require a decision at a terminal state. The term
+$g_1R_1$ has zero mean because $R_1$ is known before the second action
+and the conditional mean of its score is zero, as shown next.
+
+If the start mass is $\rho_\theta(0,s_0)$ with differentiable, fixed
+positive support, add $\grad\log\rho_\theta(0,S_0)$ to the policy score
+sum. Its contribution is
+$\E_{E,\theta}[(\grad\log\rho_\theta(0,S_0))R(\tau)]$.
+A zero reset payment does not remove this term.
+
+\clearpage
+\answer{replacement}{May I use the mean in L6?}
+\key{Test a path first.}
+At $\theta=0$ let the first action be $a$ and the first outcome $(4,u)$.
+At $u$ the only action pays $4$. Write $p=\pg(a\mid s)$.
+Differentiating the logistic gives $p'=p(1-p)$, so the first score is
+$p'/p=1-p=1/2$. The second score is zero. The two contributions to
+the gradient estimate are
+\[
+ \tfrac12(4+4\gamma)
+ \qquad\text{and}\qquad
+ \tfrac12(2+4\gamma).
+\]
+For $\gamma=1/2$ these are $3$ and $2$. The substitution changes the
+sample for both discounts.
+
+\key{Now average.}
+Let $\hist_t$ contain the history through $S_t$ and let
+$\post_t$ also include $A_t$. By the Markov assumption,
+$D_j=R_j-R_E(S_{j-1},A_{j-1})$ has conditional mean zero given
+$\post_{j-1}$. We must check \emph{each} score in the product with $D_j$.
+
+For $t<j$, $g_t$ is known given $\post_{j-1}$. Thus
+$\E_{E,\theta}[g_tD_j\mid\post_{j-1}]=g_t\cdot0$.
+For $t\ge j$, $D_j$ is known given $\hist_t$. Use the identity
+\[
+ \E_{E,\theta}[g_t\mid\hist_t]
+ =\sum_a\pg(a\mid S_t)\frac{\grad\pg(a\mid S_t)}{\pg(a\mid S_t)}
+ =\grad\sum_a\pg(a\mid S_t)=0 .
+\]
+Hence $\E_{E,\theta}[g_tD_j\mid\hist_t]=0$ in the second case as well.
+Taking expectations and summing gives
+\[
+ \E_{E,\theta}\!\left[\left(\sum_t g_t\right)
+   \sum_{j=1}^T\gamma^{j-1} D_j\right]=0 .
+\]
+This changes the integrand on the original paths. The joint sampler and
+the policy's information stay fixed. Feeding altered rewards back into a
+simulator or learner could change the path law.
+
+\key{Check by differentiating the objective.}
+For $a$, the first payment has mean $2$ and the second has mean $4(3/8)=3/2$.
+For $b$ both vanish. So $J_\gamma=p(2+3\gamma/2)$ and
+$J_\gamma'(0)=(2+3\gamma/2)/4$. The values are $\boxed{7/8}$ for
+$\gamma=1$ and $\boxed{11/16}$ for $\gamma=1/2$.
+
+To check L6 directly, the four returns after $a$ are $4\gamma,0,4+4\gamma,4$.
+Weighting by the four table masses gives $2+3\gamma/2$. Multiplying
+by the action probability $1/2$ and score $1/2$ recovers the same
+derivative. Paths through $b$ have zero return.
+
+\clearpage
+\answer{greedy}{Can I drop the policy?}
+The recorded decision $b$ leads to $v$ with zero payment, followed by a
+zero final payment. Its value is $\Q(s,b)=0$. Before looking up the
+action in the log we instead average over the two possibilities.
+\[
+ \V(s)=\tfrac12\underbrace{\Q(s,a)}_{11/4}
+       +\tfrac12\underbrace{\Q(s,b)}_{0}
+       =\boxed{11/8},\qquad
+ \max_c\Q(s,c)=\boxed{11/4}.
+\]
+For any fixed state, let $M=\max_c\Q(s,c)$. Subtract the policy
+average from $M$ and use $\sum_c\pg(c\mid s)=1$.
+\[
+ M-\V(s)=\sum_c\pg(c\mid s)\bigl[M-\Q(s,c)\bigr].
+\]
+Every summand is nonnegative. Equality holds exactly when every action
+receiving positive probability attains $M$. Ties are allowed.
+
+To see the remaining policy dependence, let a single first move pay zero
+and lead to $u$. At $u$ the policy now chooses a move paying $4$ with
+probability $p_\theta$ and one paying zero otherwise, then stops. The
+maximum at the start is $4\gamma p_\theta$ even though the first move
+is forced. Optimizing at $u$ as well would give $4\gamma$.
+
+\answer{recall}{Fill the dots, then draw the loop}
+\key{(a) The four slots.}
+Given $S_t=s_t,A_t=a_t$, sample
+$(R_{t+1},S_{t+1})\sim p_E(\cdot,\cdot\mid a_t,s_t)$.
+The mass at a possible output is $p_E(r_{t+1},s_{t+1}\mid a_t,s_t)$.
+One possible entry in the log is
+$(\tilde s_0,\tilde a_0,\tilde r_1,\tilde s_1)=(s,a,4,u)$.
+Here $S_t$ names a random state, $s_t$ a possible value and
+$\tilde s_t$ the one recorded. We extend the same mark to other
+recorded coordinates in this example.
+
+\key{(b) The drawing.}
+Check the drawing against page~\pageref{ch:notation} by substituting that
+sample. Let $c$ be the only move at $u$ and let $z$ be terminal.
+\[
+ \underbrace{(0,s)}_{E}\,
+ \underbrace{a}_{A}\,
+ \underbrace{(4,u)}_{E}\,
+ \underbrace{c}_{A}\,
+ \underbrace{(4,z)}_{E}.
+\]
+The simulator can retain $u$ from the very call that returned $4$.
+The policy uses $u$ to choose $c$. The second $4$ arrives with $z$ and
+there is no next action.
+
+\clearpage
+\section{From a single dot to a state distribution}
+\key{(c) The single slot.}
+The dot runs over possible rewards $r_1$. Keep the input $(s,a)$ and
+the successor $u$ fixed. Summing the two unnormalized masses gives a
+transition probability.
+\[
+ \sum_{r_1}p_E(r_1,u\mid a,s)\,1=\tfrac18+\tfrac28=\tfrac38
+ =\pS(u\mid a,s).
+\]
+Normalizing the same two weights gives the conditional law of $R_1$
+given $S_0=s,A_0=a,S_1=u$. Its expectation of the constant $1$ is
+$(1/3)\,1+(2/3)\,1=1$. One calculation finds the mass of the column.
+The other starts by dividing that mass out.
+
+\key{(d) The next state before I look up the action.}
+Now $A_0$ is unknown. The law of total probability averages the
+two transition probabilities under the policy.
+\begin{align*}
+ \Pr_{E,\theta}(S_1=u)
+ &=\pg(a\mid s)\pS(u\mid a,s)+\pg(b\mid s)\pS(u\mid b,s)\\
+ &=\tfrac12\cdot\tfrac38+\tfrac12\cdot0=\boxed{\tfrac3{16}},\\
+ \Pr_{E,\theta}(S_1=v)
+ &=\tfrac12\cdot\tfrac58+\tfrac12\cdot1=\boxed{\tfrac{13}{16}} .
+\end{align*}
+The two entries sum to one. In Exercise 0.6, $3/16$ described another
+event under an independent simulator. The numerical match is incidental.
+
+Write $d_{E,\theta,t}(s)=\Pr_{E,\theta}(S_t=s)$ and start with
+$d_{E,\theta,0}(s)=p_E(0,s)$. For $0\le t<T$, expand over the state
+we were in, the action we took and the reward that came with $x$.
+\[
+ d_{E,\theta,t+1}(x)
+ =\sum_{s\in\Sset}d_{E,\theta,t}(s)
+   \sum_{a\in\Aset(s)}\pg(a\mid s)
+   \underbrace{\sum_r p_E(r,x\mid a,s)}_{\text{part (c)}} .
+\]
+The innermost sum leaves $x$ free. The next two sums average away
+the action and its starting state. This gives the state distribution
+at one specified time.
+
+\idea{Check your explanation}{Why did the answer change from $3/8$
+to $3/16$? The first question told us the action was $a$. The second
+let the policy choose, and only half the decisions choose $a$.}

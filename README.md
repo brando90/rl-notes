@@ -8,6 +8,12 @@ Brando Miranda · Reading edition 03 · December 2026 · 46 pages · 8 chapters 
 
 [Step 4.5 on Sutton and Barto p. 325](paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf) · [What changes in Anarres?](book/anarres.pdf) · [Questions and photos](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md)
 
+## Author’s edition · Chapter 0
+
+**[Notation · 14-page PDF with ten worked exercises](book/rl-notes-author-edition.pdf)** · [Handwritten pages and transcriptions](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Source map](experiments/04_handwritten_author_textbook_start_21Dec2026/source_map.md)
+
+Which state did I actually see, and which action am I summing over? Reconstruct the trajectory from memory on page 8, then check the complete answers on pages 9–14. This edition starts with Brando’s handwriting and has its own page numbers.
+
 ## Start with a question
 
 Each chapter PDF ends with its references and worked solutions. Page numbers below count from the cover of the full book.
@@ -29,14 +35,15 @@ Each chapter PDF ends with its references and worked solutions. Page numbers bel
 
 ## Work on the book
 
-- [Author-led edition from Brando's handwriting](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Start writing prompt](experiments/04_handwritten_author_textbook_start_21Dec2026/expt_v1/cc.md) · [Original handwritten preview](experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation_preview.webp)
-
+- [Author-led edition from Brando's handwriting](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Current writing prompt](experiments/04_handwritten_author_textbook_start_21Dec2026/expt_v3/cc.md) · [Full note](experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation.pdf)
 - [Manuscript and sources](paper_latex_and_notes/README.md) · [Main LaTeX file](paper_latex_and_notes/rl_notes/00_main.tex) · [PDF beside it](paper_latex_and_notes/rl_notes/00_main.pdf)
 - [Experiment index](experiments/README.md) · [Book prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) · [Prompt archive](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md) · [Anarres audit](experiments/02_anarres_reset_start_20Dec2026/results.md) · [Mixed-signal audit](experiments/03_anarres_mixed_signal_start_20Dec2026/results.md)
 - [Agent instructions](AGENTS.md) · [Folder map](LAYOUT.md) · [Archive procedure](experiments/archive/README.md)
 - [ ] **PPO and GRPO** remain author-led. Brando will set the scope and sequence with handwritten notes and prompts.
 
 ## Reproduce the PDF and checks
+
+For Chapter 0 alone run `make check-author` followed by `make check-author-readers`. The full check includes both editions.
 
 Use Python 3.10 or later, latexmk, pdfLaTeX, BibTeX, Latin Modern, TikZ and the standard LaTeX extra packages. The [GitHub workflow](.github/workflows/book.yml) lists the Linux packages.
 

@@ -2,6 +2,8 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/book/README.md)**
 
+**[Author’s edition · Chapter 0 · Notation](rl-notes-author-edition.pdf)** · 14 pages · 10 worked exercises · [Handwritten sources and prompt](../experiments/04_handwritten_author_textbook_start_21Dec2026/README.md)
+
 **[Full book · 46 pages](rl-notes.pdf)** · **[All 38 worked solutions](../paper_latex_and_notes/rl_notes/solutions/solutions.pdf)** · **[Anarres · 6 pages](anarres.pdf)**
 
 Brando Miranda · Reinforcement Learning · Reading edition 03

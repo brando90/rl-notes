@@ -1,14 +1,26 @@
 PYTHON ?= python3
 LATEXMK ?= latexmk
 PAPER := paper_latex_and_notes
+AUTHOR := $(PAPER)/author_edition/00_main.tex
+AUTHOR_CHECK := $(PYTHON) $(PAPER)/support/check_notation.py
 MAIN := $(PAPER)/rl_notes/00_main.tex
 READERS := $(PYTHON) $(PAPER)/support/readers.py
-.PHONY: all book check test clean examples check-readers
+.PHONY: all book check test clean examples check-readers author-edition check-author check-author-readers
 all: book
 
 book:
 	$(LATEXMK) -cd -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../../build $(MAIN)
 	$(READERS)
+
+author-edition:
+	$(LATEXMK) -cd -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../../build/author $(AUTHOR)
+	$(AUTHOR_CHECK) --publish
+
+check-author-readers:
+	$(AUTHOR_CHECK) --check-readers
+
+check-author: author-edition
+	$(AUTHOR_CHECK)
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -18,9 +30,9 @@ check-readers:
 
 check:
 ifeq ($(GITHUB_ACTIONS),true)
-	$(MAKE) check-readers
+	$(MAKE) check-readers check-author-readers
 endif
-	$(MAKE) book test
+	$(MAKE) book test check-author
 	$(PYTHON) $(PAPER)/support/check_book.py
 	$(MAKE) check-readers
 
@@ -32,3 +44,4 @@ examples:
 
 clean:
 	$(LATEXMK) -cd -C -outdir=../../build $(MAIN)
+	$(LATEXMK) -cd -C -outdir=../../build/author $(AUTHOR)

@@ -1,10 +1,10 @@
 # Author source inventory — 12-21-2026
 
-**Doc link:** <https://github.com/brando90/rl-notes/blob/main/experiments/04_handwritten_author_textbook_start_21Dec2026/author_source_inventory.md> (intended publication link)
+**Doc link:** <https://github.com/brando90/rl-notes/blob/main/experiments/04_handwritten_author_textbook_start_21Dec2026/author_source_inventory.md>
 
-**TLDR:** Build the new reinforcement learning (RL) edition around Brando Miranda's handwriting, exact questions and supplied mathematical text. Keep those sources distinct from editorial summaries, generated explanations and the printed material in annotated reference pages. The Notability intake currently contains a cropped preview; this inventory does not claim that the complete note has been retrieved or transcribed.
+**TLDR** [Read Chapter 0](../../book/rl-notes-author-edition.pdf). The author’s edition draws on four pages of handwriting exported from Notability, two distinct notebook photos and Brando’s earlier questions. See the [source map](source_map.md) for the contribution of each page and the changes made while editing.
 
-**As of:** 12-21-2026. **Scope:** source intake and a proposed writing order. No textbook writing or build is reported here.
+As of 12-21-2026. Chapter 0 is the first readable milestone. Subsequent topics below remain a proposed order.
 
 ## Source hierarchy
 
@@ -18,13 +18,17 @@ The IDs below are stable identifiers for section-level attribution. An ID identi
 
 | ID | Source and verified local pointer | Provenance and permitted use |
 | --- | --- | --- |
-| **N1** | Notability note titled *Note Dec 21, 2026*: [preserved preview image](assets/2026-12-21_notability_rl_notation_preview.webp) and [paired transcription and provenance](assets/2026-12-21_notability_rl_notation_preview.md). | Handwriting attributed to Brando by the supplied request. Current intake is one 864 × 1118 preview image, with a cropped lower edge. The complete note, total page count and unseen continuation are unavailable at this stage. Cite the visible preview region, not an assumed full-note page number. |
+| **N1** | [Initial preview](assets/2026-12-21_notability_rl_notation_preview.webp) and [transcription](assets/2026-12-21_notability_rl_notation_preview.md) | The 864 × 1118 preview ends at a cropped edge. It is an earlier view of N1F. |
+| **N1F** | [Complete Notability PDF](assets/2026-12-21_notability_rl_notation.pdf) and [four-page transcription](assets/2026-12-21_notability_rl_notation.md) | All four written pages of *Note Dec 21, 2026*. The editor also showed a blank fifth canvas. Brando’s trajectory conventions, tilde, policy comparison and recall exercise. |
+| **N2** | [Lined page](assets/handwritten_chapter_zero.jpeg) and [transcription](assets/handwritten_chapter_zero.md) | One photo supplied twice. Conditional expectation, reward arguments and applications to values and learning. |
+| **N3** | [Cream page](assets/handwritten_trajectory_score.jpeg) and [transcription](assets/handwritten_trajectory_score.md) | L5, L6, environment loop, reward routine and marginal mean. Background print is separate. |
 | **U1** | [User-supplied policy-gradient mathematical text](../01_rl_notes_book_start_18Dec2026/expt_v1/prompts/01_policy_gradients.txt), with its [archive explanation](../01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md). | Preserved mathematical input covering the trajectory law, boundary conventions, rewards, direct gradient derivation and occupancy. The archive records recovery of displays from supplied text and retains contested starting claims. Treat this as user-supplied text; sentence-by-sentence composition provenance is not established. Keep its raw claims separate from subsequent corrections. |
 | **U2** | [Exact unrolling questions and follow-ups](../01_rl_notes_book_start_18Dec2026/expt_v1/prompts/02_unrolling.md). | The block quotations preserve Brando's questions, including the line 4-to-5 jump, the phrase “unrolling the recurrence for ∇vπ,” the requested step 4.5, and apparent reward double counting. Surrounding summaries and chapter links are editorial context. |
 | **U3** | [Exact notation and language-model requests](../01_rl_notes_book_start_18Dec2026/expt_v1/prompts/03_notation_and_language.md). | The block quotations establish Brando's preference for explicit environment and policy dependence, clear language-model environment definitions, and author-led treatment of PPO and GRPO. Surrounding explanations are editorial context. |
 | **R1** | [Index of four annotated reference images and paired sidecars](../01_rl_notes_book_start_18Dec2026/assets/README.md). | The printed pages are by Richard S. Sutton and Andrew G. Barto, or Jubayer Ibn Hamid. Brando supplied the annotations and reading aids. Attribute the annotations separately; do not describe the printed prose or equations as Brando's own writing. The sidecars are selected editorial transcriptions, not complete page transcriptions. |
 | **E1** | [Edited reader-question summaries](../../paper_latex_and_notes/sources/user-notes/README.md). | The file explicitly labels its contents editorial summaries. Use it to find questions and related chapters, not as a verbatim author source. Trace any substantive attribution back to U1–U3 or an original image. |
 | **E2** | [Existing manuscript source](../../paper_latex_and_notes/rl_notes/00_main.tex), [notation dictionary](../../paper_latex_and_notes/rl_notes/notation.tex), and [coverage map](../../paper_latex_and_notes/sources/coverage.md). | Existing developed exposition and project infrastructure. These are useful for comparison, definitions, examples and build reuse. Their presence in the author's repository does not establish that every paragraph was personally written by Brando. Record reused exposition as editorial material unless a more specific author source supports it. |
+| **E3** | Earlier standalone Chapter 0 exercise packet, associated with the [lined-page request](expt_v2/prompts/00_chapter_zero.md). | The earlier edited packet supplied the four-cell example, two-step extension and five exercise keys. The current chapter includes reworked statements and solutions. The numerical choices are editorial. |
 
 ### R1 image-level pointers
 
@@ -46,15 +50,15 @@ These sources establish what to build and deliver. They are separate from the ma
 | [Current project instructions](../../AGENTS.md) and [workflow](../../CLAUDE.md) | The BMG–SB–H project notation, source and exercise checks, reading PDFs, and author-led scope for proximal policy optimization (PPO) and group relative policy optimization (GRPO). |
 | [Earlier consolidated writing prompt](../01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) and [its historical versions](../01_rl_notes_book_start_18Dec2026/expt_v1/prompts/history/README.md) | Previous editorial assignments and workflow context. They are not themselves verbatim author prose and do not determine the new edition's chapter order. |
 
-## Initial small chapter outline
+## Reading order
 
-This is an editorial proposal grounded in the available sources. Revisit its order after reading the complete N1 note; do not infer its unseen contents from the existing textbook.
+Start with the completed notation chapter. The remaining order follows Brando’s questions and can change with later notes.
 
 | Order | Focus | Author-source anchor | Boundary |
 | --- | --- | --- | --- |
-| **1** | **Notation, timing and the joint trajectory law.** Explain trajectory blocks, initial and terminal conventions, who generates each variable, and random variables versus realizations. | N1 visible preview; U1 setup; U3 notation requests. | Use only visible N1 material. Label any completed explanation or proof as editorial development and retain uncertain transcription readings. |
-| **2** | **Policy gradients from trajectory rollouts.** Develop the score identity, reward-to-go, action values, expected visits and exact occupancy normalization. | U1. | Preserve the supplied derivation separately from a corrected exposition. State assumptions for conditioning, differentiation, stopping and normalization. |
-| **3** | **What unrolling actually substitutes.** Show the missing intermediate line, repeated substitution with its remainder, and how one reward can depend on multiple decisions. | U2 and Brando's annotations within R1. | Credit the printed proofs to their authors. Keep the local step 4.5 and handwritten line numbers distinct from printed equation numbering. |
+| **0** | [Notation, timing and the trajectory law](../../book/rl-notes-author-edition.pdf). | N1F, N2, N3, U1 and U3. | The [ledger](source_map.md) separates the handwriting, E3 exercises, new examples and proofs. |
+| **1** | **Policy gradients from trajectory rollouts.** Develop the score identity, reward-to-go, action values, expected visits and exact occupancy normalization. | U1. | Preserve the supplied derivation separately from a corrected exposition. State assumptions for conditioning, differentiation, stopping and normalization. |
+| **2** | **What unrolling actually substitutes.** Show the missing intermediate line, repeated substitution with its remainder, and how one reward can depend on multiple decisions. | U2 and Brando's annotations within R1. | Credit the printed proofs to their authors. Keep the local step 4.5 and handwritten line numbers distinct from printed equation numbering. |
 | **Later** | **The environment when a language model acts.** Define token, complete-response and tool-interaction choices of action; distinguish the initial law from fixed-state transitions. | U3. | Expand in response to the stated author questions and subsequent notes. Keep PPO and GRPO on the author-led roadmap until Brando supplies their direction. |
 
 The current book's broader planning, control, approximation and critic chapters can supply editorial reference material when necessary. Their existence alone is not a reason to import their full outline into this edition.
@@ -69,8 +73,8 @@ The [existing archive note](../01_rl_notes_book_start_18Dec2026/expt_v1/prompts/
 
 ## Current limitations
 
-- N1 is a cropped preview. Full-note retrieval, complete transcription and page-level coverage remain pending.
+- Use N1F for the full note. Small superscripts, crossed-out text and marginal annotations remain tentative where marked.
 - U1 is preserved user-supplied text with recorded reconstruction of some displays; it is not a clean transcription of N1 and must not be presented as one.
 - R1 mixes third-party printed material with author annotations. Existing sidecars cover selected visible material and flag uncertain handwriting.
 - E1 and E2 are editorial resources. This inventory does not establish personal authorship of their prose or report a fresh mathematical verification of their contents.
-- This document records source provenance and a proposed outline. It does not report that a new textbook edition, exercises, solutions or PDF has been written or built.
+- The [execution record](results.md) covers the first chapter only. Later chapter outlines are editorial proposals.

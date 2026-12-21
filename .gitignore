@@ -44,3 +44,6 @@ __pycache__/
 !/experiments/archive/*/assets/*.webp
 !/experiments/archive/*/assets/*.jpg
 !/experiments/archive/*/assets/*.jpeg
+!/paper_latex_and_notes/author_edition/00_main.pdf
+!/book/rl-notes-author-edition.pdf
+!/experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation.pdf

@@ -2,6 +2,8 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/paper_latex_and_notes/README.md)**
 
+**[Author’s edition · Chapter 0](author_edition/00_main.pdf)** · [Editable source](author_edition/00_main.tex) · [Answers](author_edition/solutions/00-notation.tex) · [Writing record](../experiments/04_handwritten_author_textbook_start_21Dec2026/README.md). Run `make check-author` for this edition.
+
 **[Read the manuscript](rl_notes/00_main.pdf)** · [Individual chapter PDFs](../book/README.md) · [Solutions](rl_notes/solutions/solutions.pdf)
 
 **TLDR** Edit [00_main.tex](rl_notes/00_main.tex) and its inputs. Run `make check` from the project root. The PDF alongside the main file and the two public reading copies come from the same build.
