@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-21",
+  "source_title": "Note Dec 21, 2026",
+  "author_attribution": "Brando Miranda, according to the user request",
+  "source_acquisition_status": "preview_only",
+  "full_note_page_count": null,
+  "full_note_export": null,
+  "private_source_url": "retained in restricted provenance record; omitted from public repository",
+  "assets": [
+    {
+      "source_id": "N1",
+      "role": "original_visible_preview",
+      "path": "assets/2026-12-21_notability_rl_notation_preview.webp",
+      "mime_type": "image/webp",
+      "size_bytes": 145918,
+      "sha256": "702fbda1ed7fea9f8f0dc2e940cbfcd9d11426d4fb2c6e4eb9d7e65f5a7e9af4",
+      "width_pixels": 864,
+      "height_pixels": 1118,
+      "visible_page_id": "P1",
+      "lower_edge_cropped": true,
+      "original_download_filename": "f8e17e10-c636-40fe-9997-bafe715dd401",
+      "transcription": "assets/2026-12-21_notability_rl_notation_preview.md"
+    }
+  ]
+}

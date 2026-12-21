@@ -12,3 +12,7 @@
 - **Which part of Anarres changed?** [Exercise 8.6](../../../book/anarres.pdf) holds the row and response fixed to separate a new task distribution from a new grading rule.
 
 These are editorial summaries. The [prompt archive](../../../experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/README.md) links the four annotated source photos to the original questions. Keep private correspondence, document links and full reference downloads outside the public tree.
+
+## Author-led edition intake — 12-21-2026
+
+As of 12-21-2026. The [handwritten-source experiment](../../../experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) preserves a new Notability preview and its faithful transcription. Its [writing prompt](../../../experiments/04_handwritten_author_textbook_start_21Dec2026/expt_v1/cc.md) makes Brando's own notes the primary source for a distinct edition. The [source inventory](../../../experiments/04_handwritten_author_textbook_start_21Dec2026/author_source_inventory.md) keeps the editorial summaries above separate from verbatim author material. Check the current source manifest for complete-note coverage.
