@@ -4,7 +4,7 @@
 
 **TLDR** Supply the action yourself. Whatever the program returns next is a sample from $p_E(r,s'\mid a,s)$. A fixed append operation is already a valid environment transition. A proof checker can be another part of the same environment.
 
-[Read the working draft on PDF pages 25–32](../../rl-notes.pdf#page=25) · [LaTeX](../rl_notes/chapters/08-language.tex) · [Enumerate every path](../../src/examples/language_environment.py) · [End solutions](../rl_notes/solutions/solutions.pdf#page=10)
+[Read the working draft on PDF pages 25–34](../../rl-notes.pdf#page=25) · [LaTeX](../rl_notes/chapters/08-language.tex) · [Enumerate every path](../../src/examples/language_environment.py) · [End solutions](../rl_notes/solutions/solutions.pdf#page=10)
 
 ## Who chose the next word?
 
@@ -62,7 +62,7 @@ The numbers above are teaching examples. Exercise 8.5 shows how an apparent gain
 
 ### What the Anarres code changes
 
-[Read the four-page case study](../../book/anarres.pdf) or [inspect the comparison](../../experiments/02_anarres_reset_start_20Dec2026/results.md). Across the released OpenR1-Math quadrants, hold the initial policy, model size and seed fixed. A task is $z=(x,y^\star)$ with a hidden reference answer. The model sees $x$. For an ordinary completed response $a$ and grade $r$,
+[Read the six-page case study](../../book/anarres.pdf) or [inspect the comparison](../../experiments/02_anarres_reset_start_20Dec2026/results.md). Across the released OpenR1-Math quadrants, hold the initial policy, model size and seed fixed. A task is $z=(x,y^\star)$ with a hidden reference answer. The model sees $x$. For an ordinary completed response $a$ and grade $r$,
 
 $$
 P_{E_c,\theta}(z,a,r)=d_c(z)\,\Pi_\theta(a\mid x)\,\mathbf{1}\{r=b(a,y^\star)\}.

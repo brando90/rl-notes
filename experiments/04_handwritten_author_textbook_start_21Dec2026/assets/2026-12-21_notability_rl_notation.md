@@ -30,7 +30,7 @@ Brando Miranda, *Note Dec 21, 2026*. Exported through Notability’s PDF command
 
 [Diagonal note at left.]
 
-> from python I now liked the exclusive or whatever notation.
+> from python I never liked the exclusive or whatever notation.
 >
 > set to zero ala SB.
 
@@ -76,11 +76,11 @@ $$
 
 $$
 \sum_{a_t\in\mathcal A(\tilde s_t)}
-\pi_\theta(a_t\mid\tilde s_t)
+\pi_\theta(a_t\mid\tilde s_t)(\cdot)
 =\mathbb E_{A_t\mid\tilde s_t}[\ \cdot\ ]
 $$
 
-[The left is written as a sum with weights and the right has an open argument. An arrow to the state at right reads as follows.]
+[Both sides carry an open argument slot `(\cdot)` / `[\cdot]`. An arrow to the state at right reads as follows.]
 
 > likely, maybe or at least I like to think of it as an actual/true sample from reality. At least for $\tilde s_0$.
 >

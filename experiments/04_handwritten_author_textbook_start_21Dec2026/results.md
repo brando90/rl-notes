@@ -26,7 +26,7 @@ For the four-cell worked example, fix the initial state $s$. Action $a$ uses the
 | Question | Result |
 | --- | --- |
 | Sum the column for $u$ after $a$, then normalize | Column mass $3/8$. The normalized weights are $1/3$ and $2/3$, so the expectation of one is $1$. An impossible column has mass zero and cannot be normalized by division. |
-| Marginalize over the first action | $P(S_1=u)=3/16$ and $P(S_1=v)=13/16$ given this start. |
+| Marginalize over the first action | $\Pr_{E,\theta}(S_1=u)=3/16$ and $\Pr_{E,\theta}(S_1=v)=13/16$ given this start. |
 | Average the immediate reward after $a$ | $2$ under either the reward marginal or the joint outcome law. Conditioning additionally on $u$ gives $8/3$. |
 | Test the simulator at $(s,a)$ | The actual probability of $(4,u)$ is $1/4$. Independent draws from the marginals give $3/16$. |
 | Evaluate with discount $1/2$ | The action values are $11/4$ and $0$. Their policy average is $11/8$ and their maximum is $11/4$. |

@@ -26,9 +26,9 @@ $$
 
 > trying to respect order but
 >
-> only 1 dot [unclear] so [unclear]
+> only 1 dot to give
 >
-> lose hints.
+> less hints.
 >
 > = shows up in $\tau_{0:T}$ [a sequence including $r$, $s$, $a$, $r_{t+1}$, $s_{t+1}$, $a_{t+1}$, with small braces and uncertain subscripts] etc.
 

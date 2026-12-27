@@ -84,7 +84,7 @@ be "flying", but this is not a confirmed reading.]
 
 ### Diagonal annotation at the left
 
-> from python I now liked the
+> from python I never liked the
 > exclusive or whatever notation.
 
 [This is written diagonally beside the trajectory; an initial parenthesis-like
