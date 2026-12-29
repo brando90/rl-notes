@@ -4,6 +4,7 @@ from math import exp, fsum, log, prod
 
 from src.examples.language_environment import (
     anarres_grade_kernel,
+    anarres_reset_law,
     anarres_reset_mass,
     append_or_grade,
     expected_return,
@@ -81,11 +82,31 @@ class TestLanguageEnvironment(unittest.TestCase):
         self.assertLess(mixture(.50, a), mixture(.50, b))
 
     def test_anarres_reset_vs_grader_factorization(self) -> None:
-        # Exercise 8.6: swapping HH -> LH changes only p_{E_c}(0, s_0), not the grader kernel.
-        self.assertEqual(anarres_reset_mass("hh_frac_part_7", "HH"), Fraction(1, 256))
-        self.assertEqual(anarres_reset_mass("hh_frac_part_7", "LH"), Fraction(0))
-        self.assertEqual(anarres_grade_kernel("7", "7", half_credit_wrong=False), {Fraction(1): Fraction(1)})
-        self.assertEqual(anarres_grade_kernel("6", "7", half_credit_wrong=False), {Fraction(0): Fraction(1)})
-        # Swapping the grader rule b -> 1/2 + (1/2)b shifts terminal reward mass on fixed (z_H, 6).
-        self.assertEqual(anarres_grade_kernel("6", "7", half_credit_wrong=True), {Fraction(1, 2): Fraction(1)})
-        self.assertEqual(anarres_grade_kernel("7", "7", half_credit_wrong=True), {Fraction(1): Fraction(1)})
+        # Exercise 8.6: normalized 256-row disjoint cells D_HH and D_LH.
+        d_hh = ("hh_frac_part_7", *(f"hh_row_{i}" for i in range(1, 256)))
+        d_lh = ("lh_binom_zeros_0", *(f"lh_row_{i}" for i in range(1, 256)))
+        law_hh = anarres_reset_law(d_hh)
+        law_lh = anarres_reset_law(d_lh)
+        self.assertEqual(sum(law_hh.values()), Fraction(1))
+        self.assertEqual(sum(law_lh.values()), Fraction(1))
+        self.assertEqual(anarres_reset_mass("hh_frac_part_7", d_hh), Fraction(1, 256))
+        self.assertEqual(anarres_reset_mass("hh_frac_part_7", d_lh), Fraction(0))
+        self.assertEqual(anarres_reset_mass("lh_binom_zeros_0", d_lh), Fraction(1, 256))
+        with self.assertRaises(ValueError):
+            anarres_reset_law(())
+        # Holding row z_H and response fixed, the grader kernel sums to 1 and is quadrant-invariant.
+        k_pass = anarres_grade_kernel(r"\boxed{7}", "7", half_credit_wrong=False)
+        k_fail = anarres_grade_kernel(r"\boxed{6}", "7", half_credit_wrong=False)
+        self.assertEqual(k_pass, {(Fraction(1), None): Fraction(1)})
+        self.assertEqual(k_fail, {(Fraction(0), None): Fraction(1)})
+        self.assertEqual(sum(k_pass.values()), Fraction(1))
+        self.assertEqual(sum(k_fail.values()), Fraction(1))
+        # Swapping the grader rule b -> 1/2 + (1/2)b shifts terminal reward mass on fixed (z_H, \boxed{6}).
+        self.assertEqual(
+            anarres_grade_kernel(r"\boxed{6}", "7", half_credit_wrong=True),
+            {(Fraction(1, 2), None): Fraction(1)},
+        )
+        self.assertEqual(
+            anarres_grade_kernel(r"\boxed{7}", "7", half_credit_wrong=True),
+            {(Fraction(1), None): Fraction(1)},
+        )

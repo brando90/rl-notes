@@ -8,7 +8,7 @@
     "paper_latex_and_notes/rl_notes/chapters/05-trajectories.tex": "103ef40b3fc3fddc742d84feba374a508787b6d1e66ecf8e6548048e9a397771",
     "paper_latex_and_notes/rl_notes/chapters/06-critics.tex": "a1f29f04d93471b5b36f785f77ee717cb72e551a674cb286e89513d314e27b78",
     "paper_latex_and_notes/rl_notes/chapters/07-recurrence.tex": "01266f0b071e7cecf4c71a9ff19e558e2d1ab2d4bd96fa96d59ef60e1ee385b9",
-    "paper_latex_and_notes/rl_notes/chapters/08-language.tex": "0a032e41768ee3128a349fe471c17cb9998ac0bc90bc5f0ffb54a13b41e391e5",
+    "paper_latex_and_notes/rl_notes/chapters/08-language.tex": "bc3227d6058c403cbad946aad64975bf03250b0a8bf1720940e4e62abe0b7ca9",
     "paper_latex_and_notes/rl_notes/front.tex": "0fe2fef1ed1fe6f312730d302127e5907283d9da011da43546f7871b00346068",
     "paper_latex_and_notes/rl_notes/notation.tex": "3eafe08ad738c30afa6e6459ca55f7652cfc8b293432b43d52c0b019f6b44bc4",
     "paper_latex_and_notes/rl_notes/preamble.tex": "e66d83f73f919be9317951f6195f7267da88c661b7d456488a2a391ee6b265f2",
@@ -17,12 +17,12 @@
     "paper_latex_and_notes/rl_notes/solutions/gradients.tex": "807d00d3d036a5b989a1b8f9156924e48047676a63757cb6613e3aea5d451761",
     "paper_latex_and_notes/rl_notes/solutions/language.tex": "78c7650ecdc7ca38e30094e92dbacfc2da08449c887de9b541fd024388710ccb",
     "paper_latex_and_notes/rl_notes/solutions/recurrence.tex": "3259a020fe17784875b5fc90812223878afd839a477c7fc2e92f38f1bfd182c2",
-    "paper_latex_and_notes/support/readers.py": "120e150eeeb367f2ad970b53e872dcc710ed97fdf52c3ecee57328d5a87766d6"
+    "paper_latex_and_notes/support/readers.py": "0fbf8a5958965407a526adac3f0cf13d5f5ac76b64a081624f38e3cd3f82757a"
   },
   "pdfs": {
-    "book/anarres.pdf": "f2b7a1248b49b9a11681e073bdedcaeb495a4fdc0fc55a4d5027de6640b7df8d",
-    "book/rl-notes.pdf": "fad1bb61549d21116428125657b1cf4d9fbede0d87b7012cac198b9f3a023b3f",
-    "paper_latex_and_notes/rl_notes/00_main.pdf": "fad1bb61549d21116428125657b1cf4d9fbede0d87b7012cac198b9f3a023b3f",
+    "book/anarres.pdf": "c382ec4f7139ac970f8cb5a62e31754cf60599cb2da7cd21426562e8732f53e4",
+    "book/rl-notes.pdf": "86c01d1e6db3d723791e6eec6e6feb43e4e17aaf84f5b1c6f3112ac06dbc4183",
+    "paper_latex_and_notes/rl_notes/00_main.pdf": "86c01d1e6db3d723791e6eec6e6feb43e4e17aaf84f5b1c6f3112ac06dbc4183",
     "paper_latex_and_notes/rl_notes/chapters/01-laws.pdf": "d5e4a0507324dc28fb3ec056047fec1a8072965d81c93fa768a8b8b326b5e280",
     "paper_latex_and_notes/rl_notes/chapters/02-values.pdf": "78a7408d618ac84fb5e6d8101d3d7ed9d703a935ca4bd19ef94d36070b20299b",
     "paper_latex_and_notes/rl_notes/chapters/03-planning.pdf": "07e797a404a79418b58b1d53ec5e89828cf49e2d6a1815eb48a6a13498184c76",
@@ -30,8 +30,8 @@
     "paper_latex_and_notes/rl_notes/chapters/05-trajectories.pdf": "93ad161455a78cecd49bd382739a0eb2b0faed5da5d08af1b282606312fa8e6d",
     "paper_latex_and_notes/rl_notes/chapters/06-critics.pdf": "48eb94a0d40d9210e05964e2ffae9ab0640cef12c90f82cb3e689f8a0ab8850c",
     "paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf": "2dc923c7b55d826f22740e7dc39e0797d2aa1802cab9656c7aea09c116fb3391",
-    "paper_latex_and_notes/rl_notes/chapters/08-language.pdf": "05ede5abefb7d5c3eb8b9e6bd04a20d3caa56c57250550b0b0d128c7add27dc2",
+    "paper_latex_and_notes/rl_notes/chapters/08-language.pdf": "09938b27284335c84910000a71b2f5ee82cddaa59d1e7391f9b41dc069733a29",
     "paper_latex_and_notes/rl_notes/solutions/solutions.pdf": "646ed3a18a1d1ebe1b3f11d68d805d9a778f0b56275f3e9d46d2dddc0b5c5657",
-    "rl-notes.pdf": "fad1bb61549d21116428125657b1cf4d9fbede0d87b7012cac198b9f3a023b3f"
+    "rl-notes.pdf": "86c01d1e6db3d723791e6eec6e6feb43e4e17aaf84f5b1c6f3112ac06dbc4183"
   }
 }

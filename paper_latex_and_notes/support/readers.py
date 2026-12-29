@@ -32,7 +32,7 @@ def manifest() -> str:
                Path("paper_latex_and_notes/support/readers.py")]
     documents = COPIES + [p.with_suffix(".pdf") for p in chapters()] + [ANSWERS, ANARRES]
     pdfs = fingerprint(documents)
-    if len({pdfs[str(p)] for p in COPIES}) != 1:
+    if len({pdfs[p.as_posix()] for p in COPIES}) != 1:
         raise SystemExit("Full PDF copies differ. Run make book.")
     if set(BOOK.glob("chapters/*.pdf")) != {p.with_suffix(".pdf") for p in chapters()}:
         raise SystemExit("Chapter PDF list differs from the manuscript. Check for obsolete copies.")

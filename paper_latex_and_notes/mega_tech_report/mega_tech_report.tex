@@ -1,5 +1,5 @@
 % Mega tech report: all results of this repo, one section per result, in chronological order (Rule 93).
-% Do not list results here by hand: build_mega_report.py regenerates mega_results.tex from results/*.tex.
+% Do not list results here by hand: check_mega_report.py --build regenerates mega_results.tex from results/*.tex.
 \documentclass[11pt]{article}
 \input{mega_preamble}
 \input{mega_meta}
@@ -8,9 +8,7 @@
 \date{Built \MegaBuilt\ ($\MegaCount$ results)}
 \begin{document}
 \maketitle
-\noindent Every result of this repository, in the order it first landed on \texttt{main}. Each section is one file in
-\texttt{results/}; the experiment's \texttt{results.md} and Google Doc stay the working record. Metrics: RPS, CE and TVD
-(lower is better) come first, Spearman and Pearson are secondary.
+\noindent Every numbered experiment and writing record of \texttt{brando90/rl-notes}, ordered by the Central Standard Time (\texttt{CST}, \texttt{UTC-06:00}) commit timestamp at which its initial \texttt{results.md} record landed on \texttt{main} (later revisions and post-review amendments are dated inside each section). Each section corresponds to one fragment in \texttt{results/}, verified deterministically against the experiment's \texttt{results.md} by \nolinkurl{paper_latex_and_notes/support/check_mega_report.py}.
 \bigskip
 \input{mega_results}
 \end{document}

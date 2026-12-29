@@ -3,9 +3,10 @@ LATEXMK ?= latexmk
 PAPER := paper_latex_and_notes
 AUTHOR := $(PAPER)/author_edition/00_main.tex
 AUTHOR_CHECK := $(PYTHON) $(PAPER)/support/check_notation.py
+MEGA_CHECK := $(PYTHON) $(PAPER)/support/check_mega_report.py
 MAIN := $(PAPER)/rl_notes/00_main.tex
 READERS := $(PYTHON) $(PAPER)/support/readers.py
-.PHONY: all book check test clean examples check-readers author-edition check-author check-author-readers
+.PHONY: all book check test clean examples check-readers author-edition check-author check-author-readers mega-report check-mega-report
 all: book
 
 book:
@@ -28,11 +29,17 @@ test:
 check-readers:
 	$(READERS) --check
 
+mega-report:
+	$(MEGA_CHECK) --build
+
+check-mega-report:
+	$(MEGA_CHECK)
+
 check:
 ifeq ($(GITHUB_ACTIONS),true)
-	$(MAKE) check-readers check-author-readers
+	$(MAKE) check-readers check-author-readers check-mega-report
 endif
-	$(MAKE) book test check-author
+	$(MAKE) book check-author check-mega-report test
 	$(PYTHON) $(PAPER)/support/check_book.py
 	$(MAKE) check-readers
 

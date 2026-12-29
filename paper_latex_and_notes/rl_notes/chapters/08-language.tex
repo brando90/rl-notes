@@ -3,7 +3,7 @@
 \newcommand{\stopword}{\mathtt{EOS}}
 \newcommand{\tok}[1]{\mathtt{#1}}
 \newcommand{\cat}{\mathbin{\Vert}}
-\newcommand{\ppath}{P_{E,\theta}}
+\newcommand{\ppath}{p_{E,\theta}}
 \newcommand{\checkact}{\act{Check}}
 \newcommand{\submitact}{\act{Submit}}
 \newcommand{\promptx}{\texttt{example (P : Prop) (h : P) : P := by}}
@@ -241,7 +241,7 @@ kernel $p_E(r_{t+1},s_{t+1},o_{t+1}\mid a_t,s_t)$. The complete path,
 including hidden states, has mass
 \[
 \begin{aligned}
- P_{E,\theta}(\tau_{\rm full})&=p_E(0,s_0,o_0)\\[-2pt]
+ p_{E,\theta}(\tau_{\rm full})&=p_E(0,s_0,o_0)\\[-2pt]
  &\quad{}\cdot\prod_{t=0}^{T-1}
  \pg(a_t\mid h_t)\,
  p_E(r_{t+1},s_{t+1},o_{t+1}\mid a_t,s_t).
@@ -250,7 +250,7 @@ including hidden states, has mass
 Sum over hidden variables for a visible transcript probability. With a
 fixed environment and positive path mass, the same argument as L6 gives
 \[
- \grad\log P_{E,\theta}(\tau_{\rm full})=
+ \grad\log p_{E,\theta}(\tau_{\rm full})=
  \sum_{t=0}^{T-1}\grad\log\pg(a_t\mid h_t).
 \]
 If an action is itself generated as several tokens, apply
@@ -393,7 +393,7 @@ With unit discount, let $\Pi_\theta$ be the whole-response policy of
 Then for a complete response and grade,
 \[
 \begin{aligned}
- P_{E_c,\theta}(z,a,r)
+ p_{E_c,\theta}(z,a,r)
  &=\underbrace{d_c(z)}_{\text{changes with }c}
    \underbrace{\Pi_\theta(a\mid x)}_{\text{fixed given }x,\theta}
    \underbrace{\one\{r=b(a,y^\star)\}}_{\text{same grader}},\\
@@ -475,9 +475,9 @@ $\grad J_{E_c,\theta}=\sum_z d_c(z)p_z(1-p_z)$ are $1/4$ and $9/100$.
 \key{Centering rescales, it does not add information.} In expectation
 the centered update equals $(1-1/G)\,\grad J_{E_c,\theta}$; here
 $G=2$ gives the factor $1/2$, so $1/8$ and $9/200$ are half of $1/4$
-and $9/100$. Centering changes which groups carry the update and its
-variance, not its mean. The two laws differ because their gradients of
-$J$ differ. The
+and $9/100$. Centering rescales the mean by $1-1/G$ and changes which
+groups carry the update and its variance. The two laws differ because
+their gradients of $J$ differ. The
 \href{https://github.com/brando90/rl-notes/blob/main/src/examples/mixed_signal.py}{enumerating script}
 checks every pair.
 
@@ -512,7 +512,7 @@ In single-turn verifiable reinforcement learning with a fixed grader
 $b(a,y^\star)$, curating \texttt{data.train.data\_path} chooses the reset
 law $d_c(z)=p_{E_c}(0,(x,y^\star,\varnothing))$ while leaving
 $p_{E_c}(r,\perp\mid a,(x,y^\star))$ invariant. That equivalence breaks
-when an intervention alters the grader or partial-credit rule, uses a
+when an intervention alters the grader or partial-credit rule, varies a
 stochastic judge, adds stateful multi-turn tool replies, or hides
 diagnostics from the observation.
 
@@ -529,5 +529,5 @@ held-out transfer.}
 Use the two reset laws above with $G=2$. Compute $J_{E_c,\theta}$, the
 mixed-group probability $\Pr_{E_c,\theta}(\text{mixed})$ and the expected
 group-centered update under $E_1$ and $E_2$. Then say which factor of
-$P_{E_c,\theta}(\tau)$ changed.
+$p_{E_c,\theta}(\tau)$ changed.
 \endgroup

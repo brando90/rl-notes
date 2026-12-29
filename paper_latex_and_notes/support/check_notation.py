@@ -11,6 +11,9 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+if not __debug__:
+    raise RuntimeError("Run Python with assertions enabled.")
+
 BOOK = Path("paper_latex_and_notes/author_edition")
 BUILD = Path("build/author")
 CELLS = ((0, "u", F(1, 8)), (0, "v", F(3, 8)), (4, "u", F(2, 8)), (4, "v", F(2, 8)))
@@ -145,7 +148,7 @@ def check_pdf() -> None:
                 continue
             if action.get("/S") == "/URI":
                 base = "https://github.com/brando90/rl-notes/blob/main/"
-                assert action["/URI"] == f"{base}{INTAKE}/source_map.md"
+                assert action["/URI"] == f"{base}{INTAKE.as_posix()}/source_map.md"
                 continue
             assert action.get("/S") == "/GoTo"
             assert 0 <= pdf.get_destination_page_number(destinations[action["/D"]]) < len(pdf.pages)

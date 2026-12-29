@@ -96,23 +96,34 @@ def mixture(weight: float, passes: tuple[float, float]) -> float:
     return weight * passes[0] + (1 - weight) * passes[1]
 
 
-def anarres_reset_mass(row_id: str, quadrant: str, pool_size: int = 256) -> Fraction:
-    """Reset mass p_{E_c}(0, (x, y*, empty)) for a row in a 256-row Anarres cell."""
-    if pool_size <= 0:
-        raise ValueError("Expected a positive pool size")
-    if quadrant == "HH":
-        return Fraction(1, pool_size) if row_id == "hh_frac_part_7" else Fraction(0)
-    if quadrant == "LH":
-        return Fraction(1, pool_size) if row_id == "lh_binom_zeros_0" else Fraction(0)
-    raise ValueError(f"Unknown quadrant {quadrant}")
+def anarres_reset_law(cell_rows: tuple[str, ...]) -> dict[str, Fraction]:
+    """Uniform reset law d_c(z) = p_{E_c}(0, (x, y*, empty)) over a non-empty cell D_c of distinct rows."""
+    if not cell_rows or len(set(cell_rows)) != len(cell_rows):
+        raise ValueError("Expected a non-empty tuple of distinct row identifiers")
+    mass = Fraction(1, len(cell_rows))
+    return {row_id: mass for row_id in cell_rows}
 
 
-def anarres_grade_kernel(answer: str, key: str, half_credit_wrong: bool = False) -> dict[Fraction, Fraction]:
-    """Terminal reward law p_E(r, None | a, (x, y*)) holding row and response fixed."""
-    if answer == key:
-        return {Fraction(1): Fraction(1)}
+def anarres_reset_mass(row_id: str, cell_rows: tuple[str, ...]) -> Fraction:
+    """Evaluate the normalized uniform reset law d_c(row_id) for any candidate row in the union of tasks."""
+    return anarres_reset_law(cell_rows).get(row_id, Fraction(0))
+
+
+def _strip_boxed(text: str) -> str:
+    stripped = text.strip()
+    if stripped.startswith(r"\boxed{") and stripped.endswith("}"):
+        return stripped[len(r"\boxed{"):-1].strip()
+    return stripped
+
+
+def anarres_grade_kernel(
+    answer: str, key: str, half_credit_wrong: bool = False
+) -> dict[tuple[Fraction, None], Fraction]:
+    """Normalized terminal transition kernel p_E(r, None | a, (x, y*)) for a simplified boxed/string-match grader."""
+    if _strip_boxed(answer) == _strip_boxed(key):
+        return {(Fraction(1), None): Fraction(1)}
     wrong_payoff = Fraction(1, 2) if half_credit_wrong else Fraction(0)
-    return {wrong_payoff: Fraction(1)}
+    return {(wrong_payoff, None): Fraction(1)}
 
 
 if __name__ == "__main__":

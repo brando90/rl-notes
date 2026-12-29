@@ -1,0 +1,138 @@
+**FAIL — 5 major and 6 minor findings.** This was a read-only review of `60b2678..d6c5c10`: **1 model, 1 stage; no fixes applied**. HEAD and the working tree remained unchanged. Before/after content fingerprints matched across all 179 working files.
+
+Verification completed:
+
+- **27/27 unit tests passed.**
+- All three requested reader/math checks passed; `git diff --check` passed.
+- All four example scripts passed.
+- Independently verified **48 exercise–solution pairs and all 96 directional links**, including matching exercise numbers.
+- Both ranked tables are strictly descending and cover **all nine chapters, 48 exercises, and five experiments**.
+- No new PPO or GRPO chapters, exercises, or implementations were drafted.
+- Found **zero matches** for the specified private-link domains, internal shorthand, or secret patterns in tracked text, extracted PDF text, and PDF annotations. The four requested names are spelled correctly.
+- Inspected changed book pages and the report’s rendered tables. I did **not** rebuild inside the repository; historical “zero warnings” claims were therefore not independently reproduced.
+
+The findings below distinguish new defects from inherited issues that remain relevant to the requested readiness review.
+
+1. **MAJOR — The new reset helper does not define the advertised probability law.**  
+   [src/examples/language_environment.py:99](<repo-root>/src/examples/language_environment.py:99), lines 99–107; [tests/test_language_environment.py:83](<repo-root>/tests/test_language_environment.py:83).
+
+   For HH, exactly one possible string receives mass `1/256`; every other string receives zero. Consequently, its total mass over its entire nonzero support is **`1/256`, not `1`**. LH has the same defect. The tests assert selected constants and never check normalization or another legitimate row.
+
+   **Minimal fix:** Either accept an explicit cell membership set and return its normalized uniform mass, or label this as a partial illustrative lookup and reject unsupported row IDs instead of assigning them zero. Verify normalization and membership behavior. Also label `anarres_grade_kernel` as a simplified string-equality grader: `anarres_grade_kernel(r"\boxed{7}", "7")` currently returns reward zero, unlike the manuscript’s intended checker example.
+
+2. **MAJOR — Completed independent QA is claimed before the recorded review happened.**  
+   [05_monograph_hardening_llm_bridge_and_readiness.tex:8](<repo-root>/paper_latex_and_notes/mega_tech_report/results/05_monograph_hardening_llm_bridge_and_readiness.tex:8), [README.md:62](<repo-root>/README.md:62), versus [Experiment 05 results.md:18](<repo-root>/experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/results.md:18).
+
+   The report says the assessment was “verified by independent dual-family QA,” but the source record says **“IN PROGRESS”** and “Scheduled immediately after deterministic build verification.” The commit itself is explicitly marked **pre-QA**.
+
+   **Minimal fix:** Mark independent review as pending consistently. Record completed reviewers, reviewed commit, verdicts, and unresolved findings before claiming completion. This review does not retroactively substantiate the claim at `d6c5c10`.
+
+3. **MAJOR — Readiness probabilities and verification coverage are overstated.**  
+   [Readiness assessment:22](<repo-root>/experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/HONEST_MONOGRAPH_READINESS_ASSESSMENT_12-28-2026.md:22), lines 22–28 and 39; [README.md:64](<repo-root>/README.md:64).
+
+   The assessment supplies `95%+` moderation success, `15%–25%` publication success, `70%–85%` after expansion, and award probabilities without a reference population, estimation method, or calibration evidence. Likewise, **27 passing tests do not establish that “every numerical claim” is checked**: the Anarres unit tests use fixtures, and the new reset-law defect passes the suite.
+
+   **Minimal fix:** Label readiness scores as editorial judgments, remove unsupported probabilities and the unmeasured `45%–50%` completion estimate, and replace universal verification claims with the actual checked scope. Distinguish repository availability from educational effectiveness or venue acceptance.
+
+4. **MAJOR — A repository-wide open license is incorrectly presented as a deposit prerequisite.**  
+   [Readiness assessment:25](<repo-root>/experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/HONEST_MONOGRAPH_READINESS_ASSESSMENT_12-28-2026.md:25), lines 25 and 51–58.
+
+   Selecting CC BY for prose and MIT for code is presented as required before arXiv or Stanford Digital Repository deposit. arXiv permits its limited, perpetual nonexclusive distribution license; SDR supports custom rights. Neither cited requirement establishes that the entire GitHub repository must first receive an open reuse license. [arXiv licensing](https://info.arxiv.org/help/license/index.html), [SDR rights options](https://sdr.library.stanford.edu/documentation/copyrights-licenses-and-access-restrictions).
+
+   **Minimal fix:** Separate the required rights and distribution permissions for the **deposited artifact** from the optional repository-wide reuse-license decision. Do not make edition unification or removal of “Working draft” sound like formal repository admission requirements either.
+
+5. **MAJOR — The new technical report is outside the repository’s reproducible verification pipeline.**  
+   [mega_tech_report.tex:2](<repo-root>/paper_latex_and_notes/mega_tech_report/mega_tech_report.tex:2), [Experiment 05 results.md:31](<repo-root>/experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/results.md:31), [Makefile:33](<repo-root>/Makefile:33).
+
+   The documented `build_mega_report.py` is absent from this repository and its installation instructions. I located it in the separate shared-skills checkout and successfully ran its read-only header check. However, that check validates fragment headers; it does **not** compare the committed generated files or PDF against their sources. Neither `make check`, CI, nor either reader manifest covers the new report.
+
+   **Minimal fix:** Provide a pinned, documented generator dependency or repository-local entry point; add report freshness/build verification to the normal checks. Verify that changing a fragment without updating the report causes the check to fail.
+
+6. **MINOR — Centering is incorrectly said to leave the mean unchanged. Inherited.**  
+   [08-language.tex:475](<repo-root>/paper_latex_and_notes/rl_notes/chapters/08-language.tex:475), lines 475–479.
+
+   The correct equation states  
+   \[
+   \mathbb E[\widehat g]=(1-1/G)\nabla J,
+   \]
+   immediately followed by “variance, not its mean.” For `G=2`, the executable examples give **`1/4 → 1/8`** and **`9/100 → 9/200`**: the mean changes.
+
+   **Minimal fix:** Say that centering rescales the mean and can change variance. An unchanged mean requires the appropriate correction, such as multiplication by `G/(G−1)` for `G>1`.
+
+7. **MINOR — Independence must be conditional on the shared row.**  
+   [03_anarres_all_scale_mixed_signal.tex:24](<repo-root>/paper_latex_and_notes/mega_tech_report/results/03_anarres_all_scale_mixed_signal.tex:24); corresponding exposition at [08-language.tex:438](<repo-root>/paper_latex_and_notes/rl_notes/chapters/08-language.tex:438).
+
+   The fragment’s “holds θ and binary grades independent” is not the required assumption. Under `d₂`, responses share a randomly selected task:
+   \[
+   \mathbb E[R_1R_2]=41/100,\qquad
+   \operatorname{Cov}(R_1,R_2)=4/25.
+   \]
+   Thus the rewards are **not marginally independent**.
+
+   **Minimal fix:** State “responses are independent and identically distributed **conditional on the selected row**, under a frozen policy and fixed grader.” This preserves the valid centered-gradient identity.
+
+8. **MINOR — The ranked guide drops mathematical qualifications and one answer page.**  
+   [README.md:44](<repo-root>/README.md:44), lines 44, 46, and 50.
+
+   Three corrections are needed:
+
+   - Chapter 2 says finite expected episode length **suffices**; the guide changes this to “is needed.” Counterexample: let `Pr(T>t)=1/(t+1)` and every reward be zero. Then `E[T]=∞`, while the undiscounted return is integrable.
+   - Immediate-reward weighting loses **half** the gradient only in the specified symmetric example. Generally it drops the selector contribution `γu∇p`; that contribution need not be half.
+   - Chapter 8’s answer locations should include **PDF page 45**. Exercises 8.1–8.4 link there; 8.5–8.7 link to page 46.
+
+   **Minimal fix:** Restore “sufficient,” qualify “half” by the symmetric example, and change the placement to `25–34, 45–46`. Also distinguish the exact binary teaching example from the empirical four-scale measurements in rank 1.
+
+9. **MINOR — Strict discrete-mass notation compliance remains incomplete. Primarily inherited.**  
+   [08-language.tex:6](<repo-root>/paper_latex_and_notes/rl_notes/chapters/08-language.tex:6), lines 100, 244, and 396; [language-environment.md:43](<repo-root>/paper_latex_and_notes/notes/language-environment.md:43), line 68.
+
+   These displays use uppercase `P_{E,θ}(τ)` as a discrete path mass/product, while the project dictionary explicitly reserves lowercase `p_{E,θ}(τ)` for that mass. The Author’s Edition correctly uses lowercase at its trajectory factorization. The newly repaired environment and policy subscripts are otherwise sound.
+
+   **Minimal fix:** Use lowercase `p` for evaluated discrete masses, retaining uppercase `P` for the trajectory law, or explicitly revise the dictionary to authorize the shorthand. Do not claim all residual notation issues are closed meanwhile.
+
+10. **MINOR — Historical timestamps mix result revisions with “first landed” chronology.**  
+    [mega_tech_report.tex:11](<repo-root>/paper_latex_and_notes/mega_tech_report/mega_tech_report.tex:11), [02 fragment:2](<repo-root>/paper_latex_and_notes/mega_tech_report/results/02_anarres_reset_law_config_audit.tex:2), [03 fragment:2](<repo-root>/paper_latex_and_notes/mega_tech_report/results/03_anarres_all_scale_mixed_signal.tex:2).
+
+    Experiment 02’s `13:10` does not match its cited commit’s `13:09:17−06:00`. Experiment 03 uses the correction commit’s `12-21-2026 11:24`, whereas its initial result landed in commit `d9b0481`, timestamped `12-21-2026 00:26:23Z`. Git timestamps alone do not establish push times.
+
+    **Minimal fix:** Define whether metadata records initial result, verified revision, or publication time; specify the timezone and supporting commit. Preserve the initial and corrected Experiment 03 dates separately.
+
+11. **MINOR — Report tables are excessively reduced.**  
+    [mega_preamble.tex:24](<repo-root>/paper_latex_and_notes/mega_tech_report/mega_preamble.tex:24), [05 fragment:11](<repo-root>/paper_latex_and_notes/mega_tech_report/results/05_monograph_hardening_llm_bridge_and_readiness.tex:11).
+
+    The unrestricted `\resizebox` reduces the final results table’s ordinary text to **approximately 5.43 points**. Other tables use roughly 7–8-point ordinary text. This is visible in the rendered report despite successful compilation.
+
+    **Minimal fix:** Wrap columns, shorten labels, or split tables rather than shrinking all content. Reinspect at ordinary reading/print size.
+
+The empirical cross-check found **no transcription mismatch** in the requested four-scale tables:
+
+| Scale | HH / LH mixed groups | HH / LH accuracy | Held-out HH / HL / LH |
+|---|---|---|---|
+| 1.7B | 180 / 62 | 19.24% / 18.16% | .198 / .233 / .162 |
+| 4B | 219 / 37 | 31.01% / 30.71% | .388 / .440 / .313 |
+| 8B | 228 / 54 | 33.59% / 33.25% | .447 / .4835 / .4315 |
+| 14B | 210 / 56 | 33.06% / 30.91% | .5855 / .6335 / .557 |
+
+Mixed-group denominators are **256 per cell**, with eight responses per group; held-out values average **two seeds on 1,000 prompts**. HL leads the reported means at every scale, but this is not evidence of significant superiority everywhere: the reported 8B mixed-effect interval includes zero.
+
+The five report fragments’ numerical values agree with their experiment records and executable examples, subject to the provenance and qualification findings above. The binary shared-logit example correctly yields `J=1/2`, mixed probabilities `1/2` versus `9/50`, gradients `1/4` versus `9/100`, and centered updates `1/8` versus `9/200`. The reset-only interpretation is valid when the conditional environment and observation mechanisms remain fixed; stochasticity alone does not invalidate that factorization.
+
+**TLDR-end:** [rl-notes: read-only QA] Deterministic checks pass, but the probability helper, unsupported completion/readiness claims, and report verification gap prevent approval.
+
+My independent readiness calibration is **subjective, not an acceptance forecast**:
+
+| Target | Score | Assessment |
+|---|---:|---|
+| ICML 2027 research submission | **1/10** | No standalone research contribution is established by this change; the current artifact is teaching material. |
+| Lab onboarding monograph | **7.5/10** | Useful now as reviewed working notes, with the identified corrections outstanding. |
+| arXiv/SDR tutorial preprint | **6.5/10** | Needs accurate claims, a coherent release scope, and reproducible report verification. |
+| Full published textbook | **4/10** | Strong focused foundations; breadth, chapter depth, and edition integration remain incomplete. |
+
+```text
+VERDICT: FAIL
+CRITICAL_ISSUES: 0
+MAJOR_ISSUES: 5
+MINOR_ISSUES: 6
+FIXES_APPLIED: 0
+STRUCTURAL: FAIL
+SUMMARY: All requested deterministic checks pass, but the new reset helper is not a normalized law and the publication record overstates QA completion and readiness evidence. Correct these issues and integrate technical-report verification before declaring the change ready.
+```

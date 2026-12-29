@@ -40,7 +40,7 @@ The [executable version](../../src/examples/language_environment.py) enumerates 
 The policy sends a check request. The checker replies. The policy reads that reply before submitting an answer. For a particular successful path,
 
 $$
-P_{E,\theta}(\tau)=
+p_{E,\theta}(\tau)=
 \underbrace{0.4}_{\text{ask}}\,
 \underbrace{0.8}_{\text{diagnostic}}\,
 \underbrace{0.75}_{\text{correct submission given diagnostic}}\,
@@ -65,12 +65,12 @@ The numbers above are teaching examples. Exercise 8.5 shows how an apparent gain
 [Read the six-page case study](../../book/anarres.pdf) or [inspect the comparison](../../experiments/02_anarres_reset_start_20Dec2026/results.md). Across the released OpenR1-Math quadrants, hold the initial policy, model size and seed fixed. A task is $z=(x,y^\star)$ with a hidden reference answer. The model sees $x$. For an ordinary completed response $a$ and grade $r$,
 
 $$
-P_{E_c,\theta}(z,a,r)=d_c(z)\,\Pi_\theta(a\mid x)\,\mathbf{1}\{r=b(a,y^\star)\}.
+p_{E_c,\theta}(z,a,r)=d_c(z)\,\Pi_\theta(a\mid x)\,\mathbf{1}\{r=b(a,y^\star)\}.
 $$
 
-Changing the training file changes $d_c(z)=p_{E_c}(0,(x,y^\star,\varnothing))$. Replaying a fixed row and response calls the same checker $b$ in every quadrant. In single-turn verifiable RL with a fixed checker $b$, curating the training dataset ("environments are data") therefore means choosing the reset law $d_c(z)$ while keeping $p_{E_c}(r,\perp\mid a,(x,y^\star))$ invariant. That equivalence breaks when an intervention alters the checker or partial-credit rule, introduces a stochastic judge, adds stateful multi-turn tool replies, or hides diagnostics from the policy's observation. Changing the prompt distribution alone can still change the expected gradient and therefore the learned policy.
+Changing the training file changes $d_c(z)=p_{E_c}(0,(x,y^\star,\varnothing))$. Replaying a fixed row and response calls the same checker $b$ in every quadrant. In single-turn verifiable reinforcement learning with a fixed checker $b$ (or any fixed conditional reward law), curating the training dataset ("environments are data") therefore means choosing the reset law $d_c(z)$ while keeping $p_{E_c}(r,\perp\mid a,(x,y^\star))$ invariant. That equivalence breaks when an intervention alters the checker or partial-credit rule, varies a stochastic judge, adds stateful multi-turn tool replies, or hides diagnostics from the policy's observation. Changing the prompt distribution alone can still change the expected gradient and therefore the learned policy.
 
-A later comparison asks whether two reset laws can share $J_{E_c,\theta}$ and still induce different mixed-group signal. After group-mean centering, an all-correct or all-incorrect group has zero advantage on every response. The [finite example](../../src/examples/mixed_signal.py) keeps $J_{E_1,\theta}=J_{E_2,\theta}=1/2$ while the mixed-group probability $\Pr_{E_c,\theta}(\text{mixed})$ moves from $1/2$ to $9/50$. The [all-scale audit](../../experiments/03_anarres_mixed_signal_start_20Dec2026/results.md) records the released probe at 1.7B, 4B, 8B and 14B, showing that held-out pass@1 on the shared 1,000-prompt evaluation law $d_{\mathrm{eval}}$ is highest in the high-mixed, low-admission (`HL`) cell at every scale rather than tracking mixed-group count alone.
+A later comparison asks whether two reset laws can share $J_{E_c,\theta}$ and still induce different mixed-group signal. After group-mean centering, an all-correct or all-incorrect group has zero advantage on every response. The [finite example](../../src/examples/mixed_signal.py) keeps $J_{E_1,\theta}=J_{E_2,\theta}=1/2$ while the mixed-group probability $\Pr_{E_c,\theta}(\text{mixed})$ moves from $1/2$ to $9/50$. The [all-scale audit](../../experiments/03_anarres_mixed_signal_start_20Dec2026/results.md) records the released probe at 1.7B, 4B, 8B and 14B, showing that two-seed mean held-out pass@1 on the shared 1,000-prompt evaluation law $d_{\mathrm{eval}}$ is highest in the high-mixed, low-admission (`HL`) cell at every scale (with the 8B mixed-effect confidence interval including zero) rather than tracking mixed-group count alone.
 
 ## Where to read more
 
