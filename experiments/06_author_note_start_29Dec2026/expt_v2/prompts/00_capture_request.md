@@ -17,7 +17,13 @@ The request asks to follow the repository rules, commit the PDFs and page images
 Archived captures:
 
 - [Complete transcription](../../assets/2026-12-28_notability_reinforce.md)
-- [Screenshot PDF](../../assets/2026-12-28_notability_reinforce_from_screenshots.pdf) and [transcription](../../assets/2026-12-28_notability_reinforce_from_screenshots.md)
-- [Print PDF](../../assets/2026-12-28_notability_reinforce_print.pdf) and [transcription](../../assets/2026-12-28_notability_reinforce_print.md)
+- `2026-12-28_notability_reinforce_from_screenshots.pdf` · [Screenshot PDF](../../assets/2026-12-28_notability_reinforce_from_screenshots.pdf) and [transcription](../../assets/2026-12-28_notability_reinforce_from_screenshots.md)
+- `2026-12-28_notability_reinforce_print.pdf` · [Print PDF](../../assets/2026-12-28_notability_reinforce_print.pdf) and [transcription](../../assets/2026-12-28_notability_reinforce_print.md)
+- `2026-12-28_notability_reinforce_page_01.png` · [page 1](../../assets/2026-12-28_notability_reinforce_page_01.png) and [transcription](../../assets/2026-12-28_notability_reinforce_page_01.md)
+- `2026-12-28_notability_reinforce_page_02.png` · [page 2](../../assets/2026-12-28_notability_reinforce_page_02.png) and [transcription](../../assets/2026-12-28_notability_reinforce_page_02.md)
+- `2026-12-28_notability_reinforce_page_03.png` · [page 3](../../assets/2026-12-28_notability_reinforce_page_03.png) and [transcription](../../assets/2026-12-28_notability_reinforce_page_03.md)
+- `2026-12-28_notability_reinforce_page_04.png` · [page 4](../../assets/2026-12-28_notability_reinforce_page_04.png) and [transcription](../../assets/2026-12-28_notability_reinforce_page_04.md)
+- `2026-12-28_notability_reinforce_page_05.png` · [page 5](../../assets/2026-12-28_notability_reinforce_page_05.png) and [transcription](../../assets/2026-12-28_notability_reinforce_page_05.md)
+- `2026-12-28_notability_reinforce_page_06.png` · [page 6](../../assets/2026-12-28_notability_reinforce_page_06.png) and [transcription](../../assets/2026-12-28_notability_reinforce_page_06.md)
 - [Page images and transcriptions](../../assets/README.md)
 - [Runnable prompt](../cc.md)

@@ -46,6 +46,12 @@ policy-gradient theorem’s state sum restores the missing expectation, and how
 to write $G_t$, $q_{\pi_\theta}$ and nested expectations from the trajectory.
 Both editions remain unchanged.
 
+`make check` passed on 12-29-2026: 28 tests, the reading edition at 46 pages
+with 76 exercise links, and the author’s edition at 14 pages with 20 exercise
+links. The local rebuild rewrote PDF bytes without a manuscript change, so the
+committed reading copies were left as they were. `make check-readers` still
+matches those committed copies.
+
 ## One reward, two decisions
 
 This is an editorial check of the preview question using
