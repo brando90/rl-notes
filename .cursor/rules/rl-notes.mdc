@@ -5,4 +5,11 @@ alwaysApply: true
 
 Read [AGENTS.md](../../AGENTS.md) and [the project workflow](../../CLAUDE.md#project-workflow) first. Apply Brando’s unified BMG–SB–H notation and keep PPO and GRPO author-led. Use the [experiment index](../../experiments/README.md) for every prompt, its original images and transcriptions, protocol and results. Retain all versions and follow the [archive procedure](../../experiments/archive/README.md).
 
-Keep the main PDF beside the LaTeX and publish the [reading copies](../../book/README.md) with each change. Run `make check`, inspect the PDF and give the reader the PDF link first.
+For each Notability note, follow [Notability intake](../../AGENTS.md#notability-intake).
+Save the full, untouched PDF with its prompt, provenance, SHA-256 and transcription
+in its own numbered experiment. If only a preview is available, mark intake pending.
+
+Keep the author’s edition faithful to Brando’s notes and put broader explanations
+in the reading edition. Keep each PDF beside its LaTeX and publish the
+[reading copies](../../book/README.md) with each change. Run `make check` and
+`make check-author-readers`, inspect the PDFs and give the reader the PDF links first.

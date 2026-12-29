@@ -4,3 +4,8 @@ alwaysApply: true
 ---
 
 Follow [Git and experiments](../../AGENTS.md#git-and-experiments). Keep research work in numbered experiment folders on `main`. Keep shared book examples in `src/examples/`. Fetch the latest tip, integrate concurrent changes, verify, and push directly to `main`. Never force-push. Do not create a branch or pull request for ordinary work.
+
+For Notability, apply [the source checks](../../AGENTS.md#notability-intake) before
+staging. Push the complete, untouched PDF in its own numbered experiment with the
+prompt, provenance, SHA-256 and transcription. Verify the remote PDF against the
+original. If the full export is missing, publish the pending status without a substitute.

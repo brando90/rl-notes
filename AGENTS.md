@@ -44,6 +44,34 @@ Brando will lead **PPO and GRPO** through his handwritten notes, questions and p
 4. Run `make check` and inspect changed PDF pages. Commit the full book, chapter PDFs, solutions, case study and `readers.json` with their sources. Lead with a [PDF link](book/README.md) when sharing a result.
 5. Keep independent writing and verification parallel when requested, with distinct file ownership.
 
+## Notability intake
+
+For each new Notability note, create its own numbered folder in the
+[experiment index](experiments/README.md). Use the intake date for the folder and the
+note date for the source filename. Keep revisions together without overwriting earlier exports.
+
+1. **Record the request.** Keep the original prompt in `expt_vN/prompts/`, the runnable
+   prompt in `expt_vN/cc.md` and provenance in `source_manifest.json`. Record the author,
+   title, source link and date. Keep private share links in a restricted record and
+   identify that record by name in the public manifest.
+2. **Obtain the complete PDF.** Use Notability’s all-pages PDF export or the original
+   file supplied by Brando. Check the title, page count and every page for ownership,
+   completeness and private or unrelated content before public release. If blocked,
+   mark the raw PDF pending in the manifest, results and index. Never substitute a
+   thumbnail, screenshot, printout or reconstructed PDF.
+3. **Commit the untouched export.** Put the verified original under
+   `assets/YYYY-MM-DD_notability_<topic>.pdf` in that experiment. Record the original
+   filename, export date if known, byte count, page count and SHA-256. Pair it with
+   a same-name Markdown transcription by page. Mark uncertainties and keep editorial
+   corrections separate. Link both files from the request. Verify the SHA-256 against
+   the original before staging and against the Git blob on `origin/main` after pushing.
+4. **Keep both editions.** Follow Brando’s notation, questions and order in the
+   author’s edition. Map additions to the source and label editorial work. Put freer
+   explanations and supplements in the reading edition. Build with `make author-edition`
+   and `make book`. Keep each `00_main.pdf` beside its own `00_main.tex` and check both
+   [reading copies](book/README.md), manifests and exercise links with `make check`
+   and `make check-author-readers`. Leave both editions unchanged while intake is pending.
+
 ## Git and experiments
 
 Commit and push directly to `main`, following the owner's standing instruction. Inspect changes and preserve concurrent work. Run `git pull --rebase` before pushing, never force-push, and never clobber in-flight edits. Each piece of work lives in `experiments/<name>/` on `main`. Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record. Do not create branches or pull requests for that work. Shared files such as `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript stay where they belong. With GitHub tools, read the current tip, integrate any changes and use a nonforced update with the expected parent.

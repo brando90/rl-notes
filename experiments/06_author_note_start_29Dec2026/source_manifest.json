@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment": 6,
+  "started": "2026-12-29",
+  "author": "Brando Miranda",
+  "source_title": "Note Dec 28, 2026",
+  "note_date": "2026-12-28",
+  "request": "expt_v1/prompts/00_author_request.md",
+  "source_link": {
+    "visibility": "private",
+    "record": "2026-12-28_notability_provenance.json",
+    "location": "Restricted rl-notes Drive folder, experiment 06"
+  },
+  "raw_pdf": {
+    "status": "pending",
+    "reason": "Notability required sign-in for the full note. No matching all-pages export was located.",
+    "planned_path": "assets/2026-12-28_notability_reinforce.pdf",
+    "original_filename": null,
+    "export_date": null,
+    "page_count": null,
+    "size_bytes": null,
+    "sha256": null,
+    "transcription": null
+  },
+  "preview": {
+    "scope": "Clipped preview only. The last equation extends past the lower edge.",
+    "received": "2026-12-29",
+    "private_filename": "2026-12-28_reinforce_preview.webp",
+    "private_partial_transcription": "2026-12-28_reinforce_preview.md",
+    "width_pixels": 864,
+    "height_pixels": 1118,
+    "size_bytes": 121850,
+    "sha256": "96e2f465ab4f4667b3be841dae09f5f6beecc89b40ffa7d805325eb7308e7856"
+  }
+}
