@@ -2,13 +2,14 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/experiments/06_author_note_start_29Dec2026/results.md)**
 
-**TLDR** The first run located a cropped preview and verified the sampling
-distinction in an existing exercise. The original Notability PDF is pending.
-Neither edition changed.
+**TLDR** The supplied screenshots of the 12-28-2026 note are archived and
+transcribed. The original all-pages Notability PDF is still pending. Neither
+edition changed.
 
-**Status** Blocked on full source, 12-29-2026 UTC.
-[Request](expt_v1/prompts/00_author_request.md) · [Executed prompt](expt_v1/cc.md) ·
-[Protocol](PROTOCOL.md) · [Manifest](source_manifest.json)
+**Status** Screenshots transcribed · original PDF pending, 12-29-2026 UTC.
+[Capture request](expt_v2/prompts/00_capture_request.md) · [Capture prompt](expt_v2/cc.md) ·
+[Earlier request](expt_v1/prompts/00_author_request.md) · [Protocol](PROTOCOL.md) ·
+[Manifest](source_manifest.json) · [Transcription](assets/2026-12-28_notability_reinforce.md)
 
 ## What was accessible
 
@@ -23,6 +24,27 @@ The raw PDF, page count, PDF checksum, page comparison, complete transcription
 and edition updates remain pending. Resume at step 2 with the unmodified
 all-pages export. Preserve the public [intake rule](../../AGENTS.md#notability-intake)
 and add the PDF and transcription links to the request.
+
+## Capture and transcription · 12-29-2026
+
+The [capture request](expt_v2/prompts/00_capture_request.md) supplied
+`note.pdf`, `note_from_screenshots.pdf` and `page_01.png` through `page_06.png`.
+Those bytes are stored under the dated names in [assets](assets/README.md).
+The print PDF has 3 pages and is cropped at the edges. The screenshot PDF has
+2 pages and is uncropped. Screenshot pages 1–3 carry the handwriting.
+Screenshot page 4 repeats the green box. Pages 5 and 6 are blank.
+
+Grok 4.7 read the screenshots and both PDFs. The
+[complete transcription](assets/2026-12-28_notability_reinforce.md) keeps his
+wording, marks uncertain readings, and adds a separate BMG–SB–H translation
+and question list. The official path `assets/2026-12-28_notability_reinforce.pdf`
+remains unused. Notability’s PDF URL redirected to sign-in. The print PDF and
+screenshot PDF are labeled supporting captures.
+
+The note asks whether $S_t$ needs a bar when $A_t$ does, whether the
+policy-gradient theorem’s state sum restores the missing expectation, and how
+to write $G_t$, $q_{\pi_\theta}$ and nested expectations from the trajectory.
+Both editions remain unchanged.
 
 ## One reward, two decisions
 

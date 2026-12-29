@@ -1,11 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "experiment": 6,
   "started": "2026-12-29",
+  "as_of": "2026-12-29",
   "author": "Brando Miranda",
   "source_title": "Note Dec 28, 2026",
   "note_date": "2026-12-28",
-  "request": "expt_v1/prompts/00_author_request.md",
+  "request": "expt_v2/prompts/00_capture_request.md",
+  "earlier_request": "expt_v1/prompts/00_author_request.md",
   "source_link": {
     "visibility": "private",
     "record": "2026-12-28_notability_provenance.json",
@@ -13,14 +15,14 @@
   },
   "raw_pdf": {
     "status": "pending",
-    "reason": "Notability required sign-in for the full note. No matching all-pages export was located.",
+    "reason": "Notability required sign-in for the all-pages PDF. The supplied print PDF and screenshot PDF are supporting captures, not that export.",
     "planned_path": "assets/2026-12-28_notability_reinforce.pdf",
     "original_filename": null,
     "export_date": null,
     "page_count": null,
     "size_bytes": null,
     "sha256": null,
-    "transcription": null
+    "transcription": "assets/2026-12-28_notability_reinforce.md"
   },
   "preview": {
     "scope": "Clipped preview only. The last equation extends past the lower edge.",
@@ -31,5 +33,95 @@
     "height_pixels": 1118,
     "size_bytes": 121850,
     "sha256": "96e2f465ab4f4667b3be841dae09f5f6beecc89b40ffa7d805325eb7308e7856"
-  }
+  },
+  "supporting_captures": [
+    {
+      "role": "notability_print_pdf",
+      "path": "assets/2026-12-28_notability_reinforce_print.pdf",
+      "transcription": "assets/2026-12-28_notability_reinforce_print.md",
+      "original_filename": "note.pdf",
+      "upload_filename": "note_31b6.pdf",
+      "page_count": 3,
+      "size_bytes": 1466029,
+      "sha256": "efd7f07762819e4d9e7d4fa3ae1adde71e878f001bfd9d204b9dba8ec08082d2",
+      "scope": "Notability print-to-PDF. Handwriting is cropped at the left, right and bottom edges."
+    },
+    {
+      "role": "screenshot_assembled_pdf",
+      "path": "assets/2026-12-28_notability_reinforce_from_screenshots.pdf",
+      "transcription": "assets/2026-12-28_notability_reinforce_from_screenshots.md",
+      "original_filename": "note_from_screenshots.pdf",
+      "upload_filename": "note_from_screenshots_8aec.pdf",
+      "page_count": 2,
+      "size_bytes": 348273,
+      "sha256": "cd690268a13069d8e6fe551d2c7d2b6c9e02d73e6d547d83e508e1d3531d992b",
+      "scope": "Uncropped PDF assembled from screenshots. Primary reading source."
+    },
+    {
+      "role": "page_screenshot",
+      "path": "assets/2026-12-28_notability_reinforce_page_01.png",
+      "transcription": "assets/2026-12-28_notability_reinforce_page_01.md",
+      "original_filename": "page_01.png",
+      "upload_filename": "page_01_5433.png",
+      "width_pixels": 1920,
+      "height_pixels": 1072,
+      "size_bytes": 188258,
+      "sha256": "ac53a9c3757310b910ca6ce122867139111d49ebd0080c52dbcc5dbb6e0352d9"
+    },
+    {
+      "role": "page_screenshot",
+      "path": "assets/2026-12-28_notability_reinforce_page_02.png",
+      "transcription": "assets/2026-12-28_notability_reinforce_page_02.md",
+      "original_filename": "page_02.png",
+      "upload_filename": "page_02_9ee6.png",
+      "width_pixels": 1920,
+      "height_pixels": 1072,
+      "size_bytes": 201057,
+      "sha256": "60634d9851d33c740488b020e81015078671830deac021e3f1adc2c6eff95fe6"
+    },
+    {
+      "role": "page_screenshot",
+      "path": "assets/2026-12-28_notability_reinforce_page_03.png",
+      "transcription": "assets/2026-12-28_notability_reinforce_page_03.md",
+      "original_filename": "page_03.png",
+      "upload_filename": "page_03_2209.png",
+      "width_pixels": 1920,
+      "height_pixels": 1072,
+      "size_bytes": 191501,
+      "sha256": "dccb81181c1d7f4b5c4ac43485d47352b1b6f7c842f73a916e07556eee55ad53"
+    },
+    {
+      "role": "page_screenshot",
+      "path": "assets/2026-12-28_notability_reinforce_page_04.png",
+      "transcription": "assets/2026-12-28_notability_reinforce_page_04.md",
+      "original_filename": "page_04.png",
+      "upload_filename": "page_04_ad88.png",
+      "width_pixels": 1920,
+      "height_pixels": 1072,
+      "size_bytes": 60459,
+      "sha256": "c0bbd2f7301fb26fc35febc72bd30a6bb6fe7636a78c36c00441f1b8339b9efa"
+    },
+    {
+      "role": "page_screenshot",
+      "path": "assets/2026-12-28_notability_reinforce_page_05.png",
+      "transcription": "assets/2026-12-28_notability_reinforce_page_05.md",
+      "original_filename": "page_05.png",
+      "upload_filename": "page_05_670d.png",
+      "width_pixels": 1920,
+      "height_pixels": 1072,
+      "size_bytes": 29117,
+      "sha256": "5fa86be359decc79ae6a1aa5540dfd72b0423afddb37b11441dfa1b44be83ccf"
+    },
+    {
+      "role": "page_screenshot",
+      "path": "assets/2026-12-28_notability_reinforce_page_06.png",
+      "transcription": "assets/2026-12-28_notability_reinforce_page_06.md",
+      "original_filename": "page_06.png",
+      "upload_filename": "page_06_fe18.png",
+      "width_pixels": 1920,
+      "height_pixels": 1072,
+      "size_bytes": 26286,
+      "sha256": "2c6185a9fd93bdccfd3f34e6741d0518e8eaff25f9fa4db19804e46785530c51"
+    }
+  ]
 }
