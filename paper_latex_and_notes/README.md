@@ -17,5 +17,6 @@
 | [sources](sources/) | [Coverage](sources/coverage.md), [version checks](sources/errata.md), citations and permissions |
 | [source-editions](source-editions/README.md) | Status of the separate reference readers |
 | [support](support/) | Build checks, reading-copy generation and reference inventory |
+| [mega_tech_report](mega_tech_report/mega_tech_report.pdf) | Chronological technical report across all numbered experiments |
 
 [Project prompts, photos and protocols](../experiments/README.md) live with their experiments. The chapter source is shared by all of them.

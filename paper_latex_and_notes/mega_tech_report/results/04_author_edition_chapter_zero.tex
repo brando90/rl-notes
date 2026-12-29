@@ -1,0 +1,36 @@
+%% title: Author's Edition Chapter 0 from Handwritten Notability and Notebook Sources (12-21-2026)
+%% result-date: 12-21-2026
+%% result-time: 14:39
+%% experiment: experiments/04_handwritten_author_textbook_start_21Dec2026
+%% headline: Built standalone 14-page Author's Edition Chapter 0 ($10$ exercises, $20$ links) from $4$ SHA-256-verified handwritten assets (\texttt{N1}, \texttt{N1F}, \texttt{N2}, \texttt{N3}) with exact rational verification ($\gamma=1 \to 7/8$, $\gamma=1/2 \to 11/16$).
+
+\subsection*{Bottom line}
+Constructed and verified the standalone $14$-page Author's Edition Chapter 0 (\emph{Notation}, \nolinkurl{book/rl-notes-author-edition.pdf}, $10$ worked exercises, $20$ bidirectional links) from Brando Miranda's $4$-page Notability export (\texttt{N1F}, $1{,}785{,}132$ bytes), initial preview (\texttt{N1}), and two notebook photographs (\texttt{N2}, \texttt{N3}). Verified every worked calculation over the $4$-cell joint transition kernel via exact rational arithmetic and central differences (\nolinkurl{paper_latex_and_notes/support/check_notation.py}).
+
+\textbf{Update (As of 12-27-2026, commit \texttt{60b2678}):} Following 1-stage Antigravity (\texttt{agy}) Light Quality Assurance (\texttt{QA}, \texttt{gemini-4-neon-xhigh}), corrected diplomatic transcription readings in \texttt{N1F}/\texttt{N1}/\texttt{N2} (\texttt{now liked} $\to$ \texttt{never liked} on P1; restored omitted \texttt{(\textbackslash cdot)} on the left-hand side of P2's expectation display; \texttt{only 1 dot to give less hints} in \texttt{N2}) and updated companion metadata.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l l l@{}}
+\toprule
+Chapter 0 Check / Calculation & Condition & Exact Rational Value & Independent Numerical / Structural Check \\ \midrule
+Column sum vs.\ normalized mean of $1$ & Successor $x=u$ after $a$ & $3/8$ vs.\ $1$ & Exact \texttt{Fraction} sum over 4 cells \\
+Next-state marginal $\Pr_{E,\theta}(S_1=\cdot)$ & Uniform policy ($1/2, 1/2$) & $(u: 3/16,\ v: 13/16)$ & Sums to $1$ \\
+Joint vs.\ independent simulator mass & Event $(R_1=4, S_1=u)$ & $1/4$ vs.\ $3/16$ & Conditional $\Pr(X=u\mid R=4)=1/2$ \\
+Action average vs.\ greedy maximum & $\gamma=1/2$ at $\tilde s_0=s$ & $V_{E,\theta}(s)=11/8$ vs.\ $11/4$ & $Q_{E,\theta}(s,a)=11/4,\ Q_{E,\theta}(s,b)=0$ \\
+Sampled vs.\ mean-reward TD(0) update & Sample $(4,u)$, $\alpha=1/4$ & $9/4$ vs.\ $7/4$ & Common conditional mean $23/16$ \\
+Trajectory score derivative (\texttt{L6} vs.\ $R_E$) & $\theta=0,\ \gamma=1$ & $7/8$ ($0.875$) & Central diff ($h=10^{-5}$): $0.87499999999$ \\
+Trajectory score derivative (\texttt{L6} vs.\ $R_E$) & $\theta=0,\ \gamma=1/2$ & $11/16$ ($0.6875$) & Central diff ($h=10^{-5}$): $0.68750000000$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Author's Edition currently comprises Chapter 0 ($14$ pages) only; later chapters proposed in \texttt{author\_source\_inventory.md} await author-led expansion and unification with the 46-page Reading Edition.
+  \item Minor ambiguous strokes in handwritten margins remain marked in brackets in the diplomatic transcriptions and documented in \texttt{source\_map.md}.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Verification harness: \nolinkurl{paper_latex_and_notes/support/check_notation.py} (SHA-256 asset digests, \texttt{Fraction} arithmetic, central differences, LaTeX log and bidirectional PDF link checks).
+  \item Records: \href{https://github.com/brando90/rl-notes/blob/main/experiments/04_handwritten_author_textbook_start_21Dec2026/results.md}{\nolinkurl{experiments/04_handwritten_author_textbook_start_21Dec2026/results.md}} and commits \href{https://github.com/brando90/rl-notes/commit/3eae245}{\texttt{3eae245}} and \href{https://github.com/brando90/rl-notes/commit/60b2678}{\texttt{60b2678}}.
+\end{itemize}

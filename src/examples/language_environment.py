@@ -4,6 +4,7 @@ The fixed vocabulary is pedagogical. No language model or Lean installation is u
 """
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from fractions import Fraction
 from math import fsum, prod
 
 Prefix = tuple[str, ...]
@@ -93,6 +94,25 @@ def tool_law(diagnostic: float = 0.80) -> list[Path]:
 def mixture(weight: float, passes: tuple[float, float]) -> float:
     check_law([weight, 1 - weight])
     return weight * passes[0] + (1 - weight) * passes[1]
+
+
+def anarres_reset_mass(row_id: str, quadrant: str, pool_size: int = 256) -> Fraction:
+    """Reset mass p_{E_c}(0, (x, y*, empty)) for a row in a 256-row Anarres cell."""
+    if pool_size <= 0:
+        raise ValueError("Expected a positive pool size")
+    if quadrant == "HH":
+        return Fraction(1, pool_size) if row_id == "hh_frac_part_7" else Fraction(0)
+    if quadrant == "LH":
+        return Fraction(1, pool_size) if row_id == "lh_binom_zeros_0" else Fraction(0)
+    raise ValueError(f"Unknown quadrant {quadrant}")
+
+
+def anarres_grade_kernel(answer: str, key: str, half_credit_wrong: bool = False) -> dict[Fraction, Fraction]:
+    """Terminal reward law p_E(r, None | a, (x, y*)) holding row and response fixed."""
+    if answer == key:
+        return {Fraction(1): Fraction(1)}
+    wrong_payoff = Fraction(1, 2) if half_credit_wrong else Fraction(0)
+    return {wrong_payoff: Fraction(1)}
 
 
 if __name__ == "__main__":

@@ -38,7 +38,7 @@ class PublicationTests(unittest.TestCase):
                         self.assertTrue((folder / name).is_file(), name)
                     self.assertTrue(list(folder.glob("expt_v*/*.md")))
                     for image in (folder / "assets").glob("*"):
-                        if image.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".heic"):
+                        if image.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".heic", ".pdf"):
                             continue
                         sidecar = image.with_suffix(".md").read_text()
                         self.assertIn(image.name, sidecar)

@@ -1,0 +1,31 @@
+%% title: Anarres OpenR1-Math Configuration Audit: Dataset Swaps Intervene on the Reset Law (12-20-2026)
+%% result-date: 12-20-2026
+%% result-time: 13:10
+%% experiment: experiments/02_anarres_reset_start_20Dec2026
+%% headline: Audited all 32 released Anarres OpenR1-Math YAML configs ($8$ scale-seed blocks $\times$ $4$ quadrants): only \texttt{data.train.data\_path} and output paths vary, isolating quadrant changes in $p_{E_c}(0, s_0)$ under an invariant \texttt{hf\_math\_verify} grader.
+
+\subsection*{Bottom line}
+Audited all $32$ released Anarres OpenR1-Math YAML Ain't Markup Language (\texttt{YAML}) configurations ($4$ model scales $\times$ $2$ seeds $\times$ $4$ quadrants) and the released 4B pre-training probe at pinned commit \texttt{0cbb3fd4}. Within every fixed-scale, fixed-seed comparison block ($8/8$ blocks), only four fields vary: \texttt{data.train.data\_path} and three output/logging identifiers. Tracing \texttt{math\_hf\_data\_processor} and \texttt{MathEnvironment.step} confirms that switching from High-Mixed, High-Admission (\texttt{HH}) to Low-Mixed, High-Admission (\texttt{LH}) changes only the reset law $d_c(z)=p_{E_c}(0,(x,y^\star,\varnothing))$ while keeping the conditional grading kernel $p_{E_c}(r_1,\perp\mid a,(x,y^\star))=\mathbf{1}\{r_1=b(a,y^\star)\}$ invariant.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r@{}}
+\toprule
+4B Probe Quadrant & Varying Training Input & Accuracy ($n=2{,}048$) & Mixed Groups ($G=8$) & Admission Rate \\ \midrule
+High-Mixed, High-Admission (\texttt{HH}) & \texttt{4b\_high\_mixed\_high\_adm\_v4\_256.jsonl} & $31.01\%$ & $219/256$ ($85.55\%$) & $60.99\%$ \\
+High-Mixed, Low-Admission (\texttt{HL}) & \texttt{4b\_high\_mixed\_low\_adm\_v4\_256.jsonl} & $28.37\%$ & $214/256$ ($83.59\%$) & $36.57\%$ \\
+Low-Mixed, High-Admission (\texttt{LH}) & \texttt{4b\_low\_mixed\_high\_adm\_v4\_256.jsonl} & $30.71\%$ & $37/256$ ($14.45\%$) & $61.82\%$ \\
+Low-Mixed, Low-Admission (\texttt{LL}) & \texttt{4b\_low\_mixed\_low\_adm\_v4\_256.jsonl} & $30.08\%$ & $31/256$ ($12.11\%$) & $34.03\%$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Static configuration and pre-training probe audit only: does not inspect runtime command-line overrides or post-training trajectories.
+  \item Pre-training probe differences ($+182/256$ mixed groups between \texttt{HH} and \texttt{LH} at a $0.30$ percentage-point accuracy gap; single released probe, no confidence interval) describe initial signal structure rather than post-training learning gains.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Deterministic auditor: \nolinkurl{experiments/02_anarres_reset_start_20Dec2026/expt_v1/audit.py} against \nolinkurl{brando90/anarres@0cbb3fd4} and \nolinkurl{NVIDIA-NeMo/RL@5fb58893}.
+  \item Records: \href{https://github.com/brando90/rl-notes/blob/main/experiments/02_anarres_reset_start_20Dec2026/results.md}{\nolinkurl{experiments/02_anarres_reset_start_20Dec2026/results.md}}, standalone excerpt \href{https://github.com/brando90/rl-notes/blob/main/book/anarres.pdf}{\nolinkurl{book/anarres.pdf}}, and commit \href{https://github.com/brando90/rl-notes/commit/2da6db3}{\texttt{2da6db3}}.
+\end{itemize}

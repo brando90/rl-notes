@@ -1,0 +1,31 @@
+%% title: All-Scale Anarres Mixed-Group Signal Audit and Finite Reset-Law Identity (12-21-2026)
+%% result-date: 12-21-2026
+%% result-time: 11:24
+%% experiment: experiments/03_anarres_mixed_signal_start_20Dec2026
+%% headline: Proved $\mathbb{E}_{E_c,\theta}[\widehat g]=(1-1/G)\nabla_\theta J_{E_c,\theta}$ ($J=1/2$ yet mixed rate $1/2$ vs.\ $9/50$ and update $1/8$ vs.\ $9/200$) and verified $16$ pre-RL cells and $1{,}000$-prompt post-RL endpoints across 1.7B, 4B, 8B, and 14B scales.
+
+\subsection*{Bottom line}
+Proved via exact rational enumeration (\nolinkurl{src/examples/mixed_signal.py}) that two reset laws sharing identical expected accuracy $J_{E_1,\theta}=J_{E_2,\theta}=1/2$ and the same binary grader $b$ yield mixed-pair probabilities $\Pr_{E_1,\theta}(\text{mixed})=1/2$ versus $\Pr_{E_2,\theta}(\text{mixed})=9/50$ ($G=2$) and expected group-centered REINFORCE updates $1/8$ versus $9/200$, satisfying $\mathbb{E}_{E_c,\theta}[\widehat g]=(1-1/G)\nabla_\theta J_{E_c,\theta}$. Audited all $16$ pre-training probe cells ($256$ groups $\times$ $8$ responses each) and $2$-seed post-RL held-out \texttt{pass@1} endpoints ($1{,}000$-prompt shared panel) across \texttt{1.7B}, \texttt{4B}, \texttt{8B}, and \texttt{14B} released Anarres scales: \texttt{HH} minus \texttt{LH} mixed-group counts are $+118, +182, +174, +154$ groups at accuracy gaps of $0.29$--$2.15$ percentage points, while post-RL \texttt{HL} leads every scale.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r l@{}}
+\toprule
+Scale & \texttt{HH} Mixed & \texttt{LH} Mixed & Warm Start & Post-RL \texttt{HH} & Post-RL \texttt{HL} & Post-RL \texttt{LH} & Step-128 \texttt{mixed\_main} (95\% CI) \\ \midrule
+1.7B & $180/256$ & $62/256$ & $0.2010$ & $0.1980$ & $0.2330$ & $0.1620$ & $+0.0240\ [0.0080, 0.03925]$ \\
+4B & $219/256$ & $37/256$ & $0.3840$ & $0.3880$ & $0.4400$ & $0.3130$ & $+0.0535\ [0.0370, 0.06975]$ \\
+8B & $228/256$ & $54/256$ & $0.4680$ & $0.4470$ & $0.4835$ & $0.4315$ & $+0.00975\ [-0.0090, 0.0285]$ \\
+14B & $210/256$ & $56/256$ & $0.5770$ & $0.5855$ & $0.6335$ & $0.5570$ & $+0.04175\ [0.02575, 0.05775]$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Post-RL cell means average seeds \texttt{9001} and \texttt{9002} ($2$ seeds per cell; e.g., 14B \texttt{HH} endpoints are $0.655$ and $0.516$), and the 8B paired-prompt bootstrap 95\% confidence interval (\texttt{CI}) includes zero.
+  \item The finite identity holds $\theta$ and binary grades independent without truncation masking or multi-step parameter drift.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Deterministic auditor and offline unit tests: \nolinkurl{experiments/03_anarres_mixed_signal_start_20Dec2026/expt_v1/audit.py}, \nolinkurl{src/examples/mixed_signal.py}, \nolinkurl{tests/test_mixed_signal.py}, and \nolinkurl{tests/test_anarres_mixed_signal.py}.
+  \item Records: \href{https://github.com/brando90/rl-notes/blob/main/experiments/03_anarres_mixed_signal_start_20Dec2026/results.md}{\nolinkurl{experiments/03_anarres_mixed_signal_start_20Dec2026/results.md}} and commits \href{https://github.com/brando90/rl-notes/commit/d9b0481}{\texttt{d9b0481}} and \href{https://github.com/brando90/rl-notes/commit/fb2b34e}{\texttt{fb2b34e}}.
+\end{itemize}

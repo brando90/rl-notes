@@ -462,15 +462,15 @@ with probability $1/10$, each with reset mass $1/2$. Call the two
 environments $E_1$ and $E_2$. Both have $J_{E_1,\theta}=J_{E_2,\theta}=1/2$.
 For a group of size $G=2$,
 \[
- \Pr_{d_1}(\text{mixed})=\frac12,\qquad
- \Pr_{d_2}(\text{mixed})=\frac9{50}.
+ \Pr_{E_1,\theta}(\text{mixed})=\frac12,\qquad
+ \Pr_{E_2,\theta}(\text{mixed})=\frac9{50}.
 \]
-Let one scalar $\theta$ shift the logit of every row, so row $z$ has
-logit $\ell_z+\theta$. The score is then $1-p$ after a success and $-p$
-after a failure. A mixed pair produces the centered update $1/4$ for
-every $p\in(0,1)$, so the expected centered updates are $1/8$ and
-$9/200$. The gradients $\grad J_{E_c,\theta}=\sum_z d_c(z)p_z(1-p_z)$
-are $1/4$ and $9/100$.
+Model each response on row $z$ as a binary pass/fail draw with logit
+$\ell_z+\theta$, so $p_z=\sigma(\ell_z+\theta)$. For row probability $p$,
+the score is $1-p$ after a success and $-p$ after a failure. A mixed pair
+produces the centered update $1/4$ for every $p\in(0,1)$, so the expected
+centered updates are $1/8$ and $9/200$. The gradients
+$\grad J_{E_c,\theta}=\sum_z d_c(z)p_z(1-p_z)$ are $1/4$ and $9/100$.
 
 \key{Centering rescales, it does not add information.} In expectation
 the centered update equals $(1-1/G)\,\grad J_{E_c,\theta}$; here
@@ -499,13 +499,35 @@ high-mixed and low-mixed files. These figures come from the
 \end{center}
 Held-out pass@1 after the released training runs is a different
 measurement: every trained policy is scored on one shared 1,000-prompt
-panel. High mixed-group frequency does not by itself determine that
-score. The
+panel $d_{\rm eval}$. High mixed-group frequency does not by itself
+determine that score: at every released scale, the high-mixed,
+low-admission cell (HL) attains the highest two-seed mean held-out
+pass@1 (for instance, $.440$ versus $.388$ for HH and $.313$ for LH at
+4B from warm start $.384$). The
 \href{https://github.com/brando90/rl-notes/blob/main/experiments/03_anarres_mixed_signal_start_20Dec2026/results.md}{all-scale audit}
 records the endpoint table.
 
+\key{When ``environments are data'' holds---and where it breaks.}
+In single-turn verifiable reinforcement learning with a fixed grader
+$b(a,y^\star)$, curating \texttt{data.train.data\_path} chooses the reset
+law $d_c(z)=p_{E_c}(0,(x,y^\star,\varnothing))$ while leaving
+$p_{E_c}(r,\perp\mid a,(x,y^\star))$ invariant. That equivalence breaks
+when an intervention alters the grader or partial-credit rule, uses a
+stochastic judge, adds stateful multi-turn tool replies, or hides
+diagnostics from the observation.
+
+\idea{Two diagnostics for LLM environment experiments.}{First, compare
+policies trained under different reset laws $d_c$ on one shared
+evaluation reset law $d_{\rm eval}$ so task selection never masquerades
+as learning (Exercise~\ref{ex:environment-mixture}). Second, track both
+mixed-group frequency and where $d_c(z)$ places gradient weight: equal
+pre-training accuracy $J_{E_c,\theta_0}$ leaves mixed-group mass free to
+differ, and maximizing mixed-group count alone need not maximize
+held-out transfer.}
+
 \exercise{mixed-signal}{Same accuracy, different groups}{Separate $J$ from the centered update}{Core}
-Use the two reset laws above with $G=2$. Compute $J_{E,\theta}$, the
-mixed-group probability and the expected group-centered update under
-$d_1$ and $d_2$. Then say which factor of $P_{E,\theta}(\tau)$ changed.
+Use the two reset laws above with $G=2$. Compute $J_{E_c,\theta}$, the
+mixed-group probability $\Pr_{E_c,\theta}(\text{mixed})$ and the expected
+group-centered update under $E_1$ and $E_2$. Then say which factor of
+$P_{E_c,\theta}(\tau)$ changed.
 \endgroup

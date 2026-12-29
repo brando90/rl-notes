@@ -1,8 +1,15 @@
 import unittest
+from fractions import Fraction
 from math import exp, fsum, log, prod
 
 from src.examples.language_environment import (
-    append_or_grade, expected_return, mixture, token_law, tool_law,
+    anarres_grade_kernel,
+    anarres_reset_mass,
+    append_or_grade,
+    expected_return,
+    mixture,
+    token_law,
+    tool_law,
 )
 
 
@@ -72,3 +79,13 @@ class TestLanguageEnvironment(unittest.TestCase):
         self.assertAlmostEqual(mixture(.50, a), .25)
         self.assertGreater(mixture(.75, a), mixture(.25, b))
         self.assertLess(mixture(.50, a), mixture(.50, b))
+
+    def test_anarres_reset_vs_grader_factorization(self) -> None:
+        # Exercise 8.6: swapping HH -> LH changes only p_{E_c}(0, s_0), not the grader kernel.
+        self.assertEqual(anarres_reset_mass("hh_frac_part_7", "HH"), Fraction(1, 256))
+        self.assertEqual(anarres_reset_mass("hh_frac_part_7", "LH"), Fraction(0))
+        self.assertEqual(anarres_grade_kernel("7", "7", half_credit_wrong=False), {Fraction(1): Fraction(1)})
+        self.assertEqual(anarres_grade_kernel("6", "7", half_credit_wrong=False), {Fraction(0): Fraction(1)})
+        # Swapping the grader rule b -> 1/2 + (1/2)b shifts terminal reward mass on fixed (z_H, 6).
+        self.assertEqual(anarres_grade_kernel("6", "7", half_credit_wrong=True), {Fraction(1, 2): Fraction(1)})
+        self.assertEqual(anarres_grade_kernel("7", "7", half_credit_wrong=True), {Fraction(1): Fraction(1)})

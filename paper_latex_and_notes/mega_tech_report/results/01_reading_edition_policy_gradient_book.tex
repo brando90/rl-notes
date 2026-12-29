@@ -1,0 +1,35 @@
+%% title: Reading Edition 03: Two Policy-Gradient Proofs, Step 4.5, and Six-Path Verification (12-20-2026)
+%% result-date: 12-20-2026
+%% result-time: 13:09
+%% experiment: experiments/01_rl_notes_book_start_18Dec2026
+%% headline: Built 8-chapter unified BMG-SB-H monograph reconciling trajectory-score (L5/L6/T7) and recursive (Sutton-Barto p. 325 step 4.5) policy gradients across 9 exact/numerical checks (Z=1.4826764842, grad J=(0.2156953860, 0.2319364241)).
+
+\subsection*{Bottom line}
+Constructed the original unified Brando Miranda--Sutton \& Barto--Hamid (\texttt{BMG--SB--H}) Reinforcement Learning (\texttt{RL}) Reading Edition (\texttt{rl-notes.pdf}, initially 44 pages and 37 exercises on 12-20-2026; expanded to 46 pages, 8 chapters, 38 exercises, and 76 verified bidirectional links on 12-21-2026). Reconciled the direct trajectory-likelihood proof (\texttt{L5}, \texttt{L6}, \texttt{T7}) with the recursive state-value proof on printed page 325 of Sutton and Barto (2018) by supplying the explicit intermediate substitution (\textbf{step 4.5}: \emph{unrolling the recurrence for $\nabla_\theta V_{E,\theta}$}) and translating the step-6 visit probability into $\Pr_{E,\theta}(S_k=s, k<T \mid S_0=s_0) = [K_{E,\theta}^k]_{s_0 s}$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r l@{}}
+\toprule
+Quantity / Estimator & Scope & Component 1 & Component 2 & Verification Tolerance \\ \midrule
+Total discounted visit mass $Z_{E,\theta}$ & 6-path acyclic ($\gamma=0.8$) & $1.4826764842$ & --- & Exact enumeration \\
+Expected return $J_{E,\theta}$ & Logits $(0.35,-0.4)$ & $1.3533565164$ & --- & Exact enumeration \\
+Full trajectory score (\texttt{L6}) & 6 paths & $0.2156953860$ & $0.2319364241$ & $|\Delta| \le 10^{-12}$ vs.\ direct \\
+Reward-to-go / conditional $Q_{E,\theta}$ / mean $R_E$ & 6 paths & $0.2156953860$ & $0.2319364241$ & $|\Delta| \le 10^{-12}$ vs.\ direct \\
+Recursive unrolling / visit $\eta_{E,\theta}$ / normalized $\mu_{E,\theta}$ & 6 paths & $0.2156953860$ & $0.2319364241$ & $|\Delta| \le 10^{-12}$ vs.\ direct \\
+Centered finite difference ($h=10^{-5}$) & 6 paths & $0.2156953860$ & $0.2319364241$ & $|\Delta| \le 10^{-9}$ vs.\ direct \\
+Single-payment two-decision slope ($\theta=1/2, \gamma=1$) & $J=\gamma p(\theta)u(\theta)=\theta^2$ & $1/2$ (selector) & $1/2$ (solver) & Sum $=1$, $J=1/4$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Covers targeted mathematical questions from Sutton and Barto (2018) and Hamid (2025, 2026) rather than exhaustive textbook coverage.
+  \item Proximal Policy Optimization (\texttt{PPO}) and Group Relative Policy Optimization (\texttt{GRPO}) chapters remain reserved for author-led handwritten notes.
+  \item Full third-party reference PDFs stay outside the public repository pending explicit redistribution permissions.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Verification harness: Python 3 standard-library exact path enumeration (\nolinkurl{src/examples/policy_gradient.py}, \nolinkurl{src/examples/evaluation.py}), \texttt{pdfLaTeX}/\texttt{latexmk}, and \texttt{pypdf} bidirectional link checks (\nolinkurl{paper_latex_and_notes/support/check_book.py}).
+  \item Records: \href{https://github.com/brando90/rl-notes/blob/main/experiments/01_rl_notes_book_start_18Dec2026/results.md}{\nolinkurl{experiments/01_rl_notes_book_start_18Dec2026/results.md}} and commit \href{https://github.com/brando90/rl-notes/commit/2da6db3}{\texttt{2da6db3}}.
+\end{itemize}

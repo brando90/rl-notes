@@ -95,8 +95,8 @@ def digest(path: Path) -> str:
 def reader_manifest() -> str:
     sources = sorted([*BOOK.rglob("*.tex"), BOOK.parent / "rl_notes/preamble.tex"])
     assert len({digest(p) for p in READERS}) == 1, "Author reading copies differ"
-    data = {"sources": {str(p): digest(p) for p in sources},
-            "pdfs": {str(p): digest(p) for p in READERS}}
+    data = {"sources": {p.as_posix(): digest(p) for p in sources},
+            "pdfs": {p.as_posix(): digest(p) for p in READERS}}
     return json.dumps(data, indent=2) + "\n"
 
 
@@ -140,12 +140,14 @@ def check_pdf() -> None:
     edges = set()
     for index, sheet in enumerate(pdf.pages):
         for link in sheet.get("/Annots", []):
-            action = link.get_object()["/A"]
-            if action["/S"] == "/URI":
+            action = link.get_object().get("/A", {})
+            if not action:
+                continue
+            if action.get("/S") == "/URI":
                 base = "https://github.com/brando90/rl-notes/blob/main/"
                 assert action["/URI"] == f"{base}{INTAKE}/source_map.md"
                 continue
-            assert action["/S"] == "/GoTo"
+            assert action.get("/S") == "/GoTo"
             assert 0 <= pdf.get_destination_page_number(destinations[action["/D"]]) < len(pdf.pages)
             edges.add((index, action["/D"]))
     anchors = {labels[prefix + key][1] for key in keys for prefix in ("ex:", "sol:")}
@@ -165,14 +167,19 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--publish", action="store_true")
     mode.add_argument("--check-readers", action="store_true")
+    mode.add_argument("--check-math", action="store_true")
     args = parser.parse_args()
     if args.publish:
         for target in READERS:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(BUILD / "00_main.pdf", target)
         MANIFEST.write_text(reader_manifest())
-    check_readers()
-    if not args.publish and not args.check_readers:
+    if args.check_math:
         check_values()
         check_scores()
-        check_pdf()
+    else:
+        check_readers()
+        if not args.publish and not args.check_readers:
+            check_values()
+            check_scores()
+            check_pdf()

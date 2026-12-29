@@ -46,4 +46,5 @@ __pycache__/
 !/experiments/archive/*/assets/*.jpeg
 !/paper_latex_and_notes/author_edition/00_main.pdf
 !/book/rl-notes-author-edition.pdf
+!/paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf
 !/experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation.pdf

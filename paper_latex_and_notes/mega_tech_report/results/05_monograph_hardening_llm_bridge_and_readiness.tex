@@ -1,0 +1,34 @@
+%% title: Monograph Hardening, LLM Reset-Law Validity Boundary, Ranked Impact Guide, and Dual-Family QA (12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 21:55
+%% experiment: experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026
+%% headline: Closed all residual \texttt{BMG--SB--H} notation and \texttt{check\_notation.py} items across both PDF editions ($46$p + $14$p, $0$ warnings), formalized the ``environments are data'' boundary and Anarres diagnostics, expanded unit tests to $27/27$, and published the Ranked Impact Guide and honest readiness assessment.
+
+\subsection*{Bottom line}
+Hardened both published editions of \texttt{rl-notes} at $\$0.00$ paid API spend: (1) closed all residual \texttt{BMG--SB--H} subscript, binary-response logit specification, and cross-solution self-containment items in Chapter 8 (\nolinkurl{08-language.tex}), Solution 8.7 (\nolinkurl{solutions/language.tex}), Author's Edition Chapter 0 (\nolinkurl{author_edition/chapters/00-notation.tex}), and Solution 0.2 (\nolinkurl{author_edition/solutions/00-notation.tex}); (2) explicitly formalized when \emph{``environments are data''} holds in Large Language Model (\texttt{LLM}) RL ($d_c(z)=p_{E_c}(0,s_0)$ under fixed grader $b$) versus where it breaks (grader/rubric changes, stochastic judges, stateful tool replies, observation filtering), paired with two experimental diagnostics grounded in the 4-scale Anarres \texttt{HL} held-out \texttt{pass@1} tables; (3) hardened \nolinkurl{check_notation.py} (\texttt{as\_posix()}, guarded \texttt{/A}, \nolinkurl{--check-math}) and expanded \texttt{make test} from $23/23$ to $27/27$ deterministic unit tests; and (4) added a sorted Ranked Chapter, Exercise \& Experiment Impact Guide to \nolinkurl{README.md} alongside a candid monograph readiness assessment verified by independent dual-family QA.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r l@{}}
+\toprule
+Verification Gate / Deliverable & Scope & Measured Count & Status / Outcome \\ \midrule
+Reading Edition build \& bidirectional links & \texttt{rl-notes.pdf} + 8 chs + \texttt{anarres.pdf} & $46$ pp, $38$ ex, $76$ links & PASS ($0$ warnings/overfulls, SHA-256 synced) \\
+Author's Edition build \& bidirectional links & \texttt{book/rl-notes-author-edition.pdf} & $14$ pp, $10$ ex, $20$ links & PASS ($0$ warnings/overfulls, $4/4$ assets verified) \\
+Offline deterministic unit test suite (\texttt{make test}) & Chapters 0--8, audits, links, \texttt{.pdf} assets & $27/27$ tests & PASS ($+4$ new tests for Ch.\ 0 \& Ex.\ 8.6) \\
+Executable zero-dependency Python examples & \texttt{src/examples/*.py} & $4/4$ scripts & PASS (exact rational \& float checksums) \\
+Honest readiness: Lab Onboarding Monograph & GitHub PDFs + code + audits & $9.2/10$ & READY TODAY \\
+Honest readiness: arXiv / Stanford Digital Repository (\texttt{SDR}) & Tutorial / lecture-notes preprint & $7.8/10 \to 8.8/10$ & NEAR-READY (pending license, unification, or Part-I scope) \\
+Honest readiness: Full Textbook / ICML 2027 Paper & Full book vs.\ conference paper & $5.5/10$ book / $0.5/10$ ICML & Wrong genre for ICML ($0\%$ award); $\sim 45$--$50\%$ full book \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Author-led \texttt{PPO} and \texttt{GRPO} chapters remain intentionally un-drafted per \texttt{AGENTS.md} until Brando Miranda supplies handwritten notes and scope.
+  \item No project-wide open reuse license has been selected yet in root \texttt{README.md}; third-party reference PDFs remain strictly outside Git.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Verification harness: \texttt{make check}, \texttt{make check-readers}, \texttt{make check-author-readers}, \nolinkurl{check_notation.py}\ \nolinkurl{--check-math}, \texttt{make examples}, \nolinkurl{build_mega_report.py}, and \texttt{git diff }\nolinkurl{--check}.
+  \item Records: \href{https://github.com/brando90/rl-notes/blob/main/experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/results.md}{\nolinkurl{experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/results.md}} and \href{https://github.com/brando90/rl-notes/blob/main/experiments/05_monograph_hardening_llm_bridge_and_readiness_start_28Dec2026/HONEST_MONOGRAPH_READINESS_ASSESSMENT_12-28-2026.md}{\nolinkurl{HONEST_MONOGRAPH_READINESS_ASSESSMENT_12-28-2026.md}}.
+\end{itemize}
