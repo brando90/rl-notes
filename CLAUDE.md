@@ -19,6 +19,10 @@ before editing. Commit the full, untouched PDF with its prompt, provenance, SHA-
 and transcription in its own numbered experiment. If only a preview is available,
 record the missing PDF and preserve both editions.
 
+For handwritten notes, follow [Handwritten notes](AGENTS.md#handwritten-notes).
+Have a strong model read, transcribe and interpret them. Commit each original
+Notability PDF, plus captured page images, with that transcription.
+
 Use [the notation and teaching rules](AGENTS.md#default-notation) for every explanation. Keep PPO and GRPO author-led. For a reader question, start from the exact line at which the reader got stuck. Give an original example, matching problem and complete solution at the end.
 
 - Read [the current prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md) and [manuscript](paper_latex_and_notes/rl_notes/00_main.tex). Every chapter and every solution file must be included in source order. The semantic exercise and solution keys must match.

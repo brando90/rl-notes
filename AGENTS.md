@@ -36,6 +36,22 @@ The notes give everyone working on Anarres the background for solid ML research.
 
 Brando will lead **PPO and GRPO** through his handwritten notes, questions and prompts. Keep both on the roadmap. Let him choose the scope and sequence. Answer the specific question he brings and wait for his direction before drafting book material, exercises or code for these topics. Work on the other chapters can continue independently.
 
+## Handwritten notes
+
+When Brando sends handwritten reinforcement learning notes, including Notability
+shares, photos and scans, have a strong model read, transcribe and interpret them.
+Use Grok 4.7 or higher at high reasoning effort, or an equally capable agent.
+A lightweight chat assistant may capture the pages and hand them off. It must not
+transcribe or interpret the notes itself. Keep PPO and GRPO author-led.
+
+Commit each Notability note Brando sends as its original PDF, plus page images
+when they were captured. Store the files in the relevant experiment’s `assets/`
+with a same-name Markdown transcription written by that strong model. Link the
+PDF, any page images and the transcription from the request. Follow
+[Notability intake](#notability-intake) and the asset rules in
+[Git and experiments](#git-and-experiments). These notes are Brando’s own work
+and may be committed. Keep third-party PDFs outside Git.
+
 ## Writing and verification
 
 1. Read the relevant chapter and the [public writing prompt](experiments/01_rl_notes_book_start_18Dec2026/expt_v1/cc.md). When discussing a particular line, identify the expression being replaced, state why the replacement holds, and show which factors remain fixed. Keep the direct trajectory proof independent of the recursive proof.
@@ -62,7 +78,8 @@ note date for the source filename. Keep revisions together without overwriting e
 3. **Commit the untouched export.** Put the verified original under
    `assets/YYYY-MM-DD_notability_<topic>.pdf` in that experiment. Record the original
    filename, export date if known, byte count, page count and SHA-256. Pair it with
-   a same-name Markdown transcription by page. Mark uncertainties and keep editorial
+   a same-name Markdown transcription by page, written by the strong model named in
+   [Handwritten notes](#handwritten-notes). Mark uncertainties and keep editorial
    corrections separate. Link both files from the request. Verify the SHA-256 against
    the original before staging and against the Git blob on `origin/main` after pushing.
 4. **Keep both editions.** Follow Brando’s notation, questions and order in the

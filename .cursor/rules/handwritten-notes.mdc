@@ -1,0 +1,14 @@
+---
+description: Require a strong model for handwritten notes and commit original Notability PDFs
+alwaysApply: true
+---
+
+Follow [Handwritten notes](../../AGENTS.md#handwritten-notes). Have Grok 4.7 or
+higher at high reasoning effort, or an equally capable agent, read, transcribe
+and interpret Brando’s handwritten RL notes. A lightweight chat assistant may
+capture pages and hand them off. It must not transcribe or interpret them.
+
+Commit each original Notability PDF, plus captured page images, in the
+experiment’s `assets/` with a same-name transcription by that strong model.
+Link both from the request. Follow [Notability intake](../../AGENTS.md#notability-intake).
+Keep PPO and GRPO author-led.
