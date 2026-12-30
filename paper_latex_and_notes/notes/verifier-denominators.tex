@@ -66,15 +66,17 @@ A deadline can enter the last factor even when the prompt and text stay fixed.
 Python unit tests pass & $(1,1)$ & Include\\
 Python execution exceeds two seconds & $(0,1)$ & Include\\
 Lean proof fails compilation & $(0,1)$ & Include\\
-Lean infrastructure timeout & $(\star,0)$ & Exclude\\
+Lean exceeds 25 seconds or the checker raises an exception & $(\star,0)$ & Exclude\\
 \bottomrule
 \end{tabular}\par\endgroup
 In Mostly Basic Python Problems (MBPP), the
 \href{\mbpp/run_mbpp_prospective_rl.py\#L94-L155}{exception handler}
 assigns zero on an execution timeout. A separate infrastructure error can
-leave the grade absent. In the \href{\lean/run_open_lean_probe.py\#L196-L225}{Lean probe},
-an infrastructure timeout leaves the grade absent. These are rules of the
-two experiments. They say nothing about what caused a particular delay.
+leave the grade absent. In the \href{\lean/run_open_lean_probe.py\#L162-L225}{Lean probe},
+the 25-second deadline covers the entire \texttt{lake env lean} process.
+Both a timeout and a checker exception leave the grade absent. The released
+counts combine these events, so we cannot attribute the 15 missing grades
+to timeouts alone.
 
 \takeaway{\key{Before taking a mean,} decide whether the unit is a task or an
 attempt, and whether the event in the log has a grade. A missing grade
@@ -159,7 +161,7 @@ rates agree in every pool. For example, Qwen2.5-1.5B-Instruct in cohort A
 has $781/1{,}944=40.17\%$ to two decimals, including two timeout zeros.
 One test assertion is visible to the model and graded.
 
-On Lean, Goedel lost nine more grades on the olympiad tasks, giving
+On Lean, Goedel lost nine grades on the olympiad tasks (15 of 1,152 overall), giving
 $122/375=32.53\%$ pooled and $32.37\%$ by task, rounded. Its ProofNet
 tasks have all 384 grades. DeepSeek-Prover-V2-7B has $0/1{,}152$ passes
 with no missing grades. These probes measure starting policies under
@@ -185,7 +187,7 @@ $\theta=1/2$ and compare their derivatives for all interior $\theta$.
 \href{\mbpp/results/probes/probe_qwen25_1p5b_instruct.json}{Qwen} and
 \href{\mbpp/results/probes/probe_smollm2_1p7b_instruct.json}{SmolLM2-1.7B-Instruct} pools,
 \href{\lean/results/open_weight_lean_probe_results.json}{Lean summaries},
-\href{\lean/run_open_lean_probe.py\#L253-L361}{averaging code} and
+\href{\lean/run_open_lean_probe.py\#L227-L361}{averaging code} and
 \href{\ledger/results.md}{the full 12-row audit}.}
 
 \newpage
