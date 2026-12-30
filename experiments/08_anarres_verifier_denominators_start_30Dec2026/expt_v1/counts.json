@@ -1,0 +1,14 @@
+{
+  "Qwen A": {"n_tasks": 243, "n_scored_tasks": 243, "strict_passes": 781, "scored_attempts": 1944, "total_attempts": 1944, "pass_at_1": 0.4017489711934156, "timeouts": 2, "missing": 0},
+  "Qwen B": {"n_tasks": 243, "n_scored_tasks": 243, "strict_passes": 768, "scored_attempts": 1944, "total_attempts": 1944, "pass_at_1": 0.3950617283950617, "timeouts": 3, "missing": 0},
+  "Qwen C": {"n_tasks": 243, "n_scored_tasks": 243, "strict_passes": 837, "scored_attempts": 1944, "total_attempts": 1944, "pass_at_1": 0.4305555555555556, "timeouts": 7, "missing": 0},
+  "Smol A": {"n_tasks": 243, "n_scored_tasks": 243, "strict_passes": 628, "scored_attempts": 1944, "total_attempts": 1944, "pass_at_1": 0.3230452674897119, "timeouts": 6, "missing": 0},
+  "Smol B": {"n_tasks": 243, "n_scored_tasks": 243, "strict_passes": 673, "scored_attempts": 1944, "total_attempts": 1944, "pass_at_1": 0.3461934156378601, "timeouts": 2, "missing": 0},
+  "Smol C": {"n_tasks": 243, "n_scored_tasks": 243, "strict_passes": 764, "scored_attempts": 1944, "total_attempts": 1944, "pass_at_1": 0.39300411522633744, "timeouts": 8, "missing": 0},
+  "Goedel Foundations": {"n_tasks": 48, "n_scored_tasks": 48, "strict_passes": 269, "scored_attempts": 378, "total_attempts": 384, "pass_at_1": 0.7079613095238096, "missing": 6, "pooled": 0.7116402116402116, "ci": [0.592959449404762, 0.8195777529761905], "histogram": [[0, 7, 1], [0, 8, 8], [1, 8, 2], [2, 4, 1], [3, 8, 1], [5, 8, 3], [6, 7, 1], [7, 8, 7], [8, 8, 24]]},
+  "Goedel Olympiad": {"n_tasks": 48, "n_scored_tasks": 48, "strict_passes": 122, "scored_attempts": 375, "total_attempts": 384, "pass_at_1": 0.3236607142857143, "missing": 9, "pooled": 0.3253333333333333, "ci": [0.22432105654761902, 0.4237444196428571], "histogram": [[0, 5, 1], [0, 6, 1], [0, 8, 21], [1, 8, 2], [2, 8, 2], [3, 6, 1], [3, 8, 2], [4, 7, 1], [4, 8, 4], [5, 7, 1], [5, 8, 3], [6, 8, 1], [7, 8, 3], [8, 8, 5]]},
+  "Goedel ProofNet": {"n_tasks": 48, "n_scored_tasks": 48, "strict_passes": 25, "scored_attempts": 384, "total_attempts": 384, "pass_at_1": 0.06510416666666667, "missing": 0, "pooled": 0.06510416666666667, "ci": [0.018229166666666668, 0.125], "histogram": [[0, 8, 42], [2, 8, 2], [3, 8, 1], [5, 8, 1], [6, 8, 1], [7, 8, 1]]},
+  "DeepSeek Foundations": {"n_tasks": 48, "n_scored_tasks": 48, "strict_passes": 0, "scored_attempts": 384, "total_attempts": 384, "pass_at_1": 0.0, "missing": 0, "pooled": 0.0, "ci": [0.0, 0.0], "histogram": [[0, 8, 48]]},
+  "DeepSeek Olympiad": {"n_tasks": 48, "n_scored_tasks": 48, "strict_passes": 0, "scored_attempts": 384, "total_attempts": 384, "pass_at_1": 0.0, "missing": 0, "pooled": 0.0, "ci": [0.0, 0.0], "histogram": [[0, 8, 48]]},
+  "DeepSeek ProofNet": {"n_tasks": 48, "n_scored_tasks": 48, "strict_passes": 0, "scored_attempts": 384, "total_attempts": 384, "pass_at_1": 0.0, "missing": 0, "pooled": 0.0, "ci": [0.0, 0.0], "histogram": [[0, 8, 48]]}
+}

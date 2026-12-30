@@ -4,19 +4,21 @@
 
 Created: 12-30-2026 13:27 CST
 
-Last updated: 12-30-2026 13:29 CST
+Last updated: 12-30-2026 13:32 CST
 
 ## Goal
 Explain how missing verifier scores change a pass rate.
 ## What ran
 Read origin/main at a1741cb, note intake and both graders. No unfinished local changes or recorded outstanding rl-notes compute. Codex owns the completion notice.
 ## Results
-Both manifests and the previous report passed. No new paid calls.
+Both manifests and the previous report passed. Reconciled 12/12 summaries. See results.md for source intervals. No new paid calls.
 ## Stuck / blocked
 Nothing for this supplement. Note 06 still lacks its original PDF.
 ## Next steps
-[p 9/10] Check the released summaries against the protocol and build the worked example.
+[p 9/10] Build the worked example and check the rendered links.
 ## Brando to-do
 None for this work.
 ## Log
 12-30-2026 13:29 CST -- Scope recorded before reconciliation.
+
+12-30-2026 13:32 CST -- Source replay passed. Five exact unit tests passed.
