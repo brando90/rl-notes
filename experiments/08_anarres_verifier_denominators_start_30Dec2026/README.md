@@ -2,6 +2,8 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/experiments/08_anarres_verifier_denominators_start_30Dec2026/README.md)**
 
+**[Read the four-page PDF](../../book/verifier-denominators.pdf)** · [Source](../../paper_latex_and_notes/notes/verifier-denominators.tex) · [Readiness](HONEST_MONOGRAPH_READINESS_12-30-2026.md)
+
 **TLDR** Trace a missing grade from a single response to the pass rate reported for a set of problems.
 
 [Protocol](PROTOCOL.md) · [Analysis scope](PREREG.md) · [Results](results.md) · [Prompt](expt_v1/cc.md) · [Checkpoint](CKPT_verifiers.md)

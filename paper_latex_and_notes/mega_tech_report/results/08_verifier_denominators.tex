@@ -1,0 +1,41 @@
+%% title: Which attempts count in a verifier pass rate?
+%% result-date: 12-30-2026
+%% result-time: 13:30
+%% experiment: experiments/08_anarres_verifier_denominators_start_30Dec2026
+%% headline: On 48 proof tasks the same grades yield 71.16\% by attempt and 70.80\% by task. Twelve published group summaries reconcile.
+
+\subsection*{Averaging changes the question}
+Goedel-Prover-V2-8B produced eight attempts on each of 48 miniF2F foundations
+tasks. Three tasks had fewer than eight scored attempts. They contributed
+$0/7$, $6/7$ and $2/4$. The other 45 had 261 passes among 360 attempts.
+Pooling gives $269/378=71.16\%$ to two decimals. Selecting a task uniformly
+and then one of its scored attempts uniformly gives
+\[
+ \frac{261/8+0/7+6/7+2/4}{48}=\frac{1903}{2688}\simeq70.80\%.
+\]
+With six binary outcomes unresolved, the all-attempt rate can range from
+$269/384$ to $275/384$. The released 95\% task bootstrap interval
+$[59.30\%,81.96\%]$ concerns variation across tasks.
+
+\subsection*{Two grading rules}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+Probe & Groups & Attempts & Treatment of timeouts\\ \midrule
+Python unit tests & 6 & 11,664 & All 28 execution timeouts scored zero.\\
+Lean 4.22 & 6 & 2,304 & The 15 infrastructure failures received no grade.\\
+\bottomrule
+\end{tabularx}
+
+The \href{https://github.com/brando90/rl-notes/blob/main/experiments/08_anarres_verifier_denominators_start_30Dec2026/results.md}{audit}
+uses released Anarres starting-policy records at \texttt{4a29e757}.
+The Python candidate pools expose summaries. The Lean release also supplies
+288 policy-task records across two provers. All 12 group summaries reconcile
+with the available counts. This comparison cannot establish a training effect.
+
+\subsection*{Teaching implication}
+The \href{https://github.com/brando90/rl-notes/blob/main/book/verifier-denominators.pdf}{Chapter 8 companion}
+derives the weighting difference. Exercise D1 shows how replacing missing grades
+with zero can create a mixed group. In Exercise D2 a fixed, action-dependent
+recording rule reverses the derivative of the observed rate relative to true
+success. The second example is a mathematical possibility, with no claim that
+either release exhibits that reversal.

@@ -1,0 +1,23 @@
+%% title: Preserving the source of a handwritten derivation
+%% result-date: 12-29-2026
+%% result-time: 14:17
+%% experiment: experiments/07_handwritten_notes_model_rule_start_29Dec2026
+%% headline: The source policy distinguishes an original Notability export from screenshots and editorial reconstructions.
+
+\subsection*{What counts as an original?}
+A screenshot can show every symbol visible to a reader and still omit the edge
+of a page. A printout can also change the page breaks. Neither establishes that
+all pages of a note have been captured. This distinction matters when a bar,
+index or conditioning event changes the meaning of an equation.
+
+The \href{https://github.com/brando90/rl-notes/blob/main/AGENTS.md\#notability-intake}{intake procedure}
+keeps the untouched all-pages export, its checksum and page count alongside a
+page-by-page transcription. A strong model reads the handwriting and flags
+uncertainties. Editorial corrections stay separate. When the original is
+unavailable, both editions stay unchanged and the request records what is missing.
+
+\subsection*{Scope}
+This is an editorial safeguard. The
+\href{https://github.com/brando90/rl-notes/blob/main/experiments/07_handwritten_notes_model_rule_start_29Dec2026/results.md}{writing record}
+documents the rule and the project files that reference it. No transcription
+accuracy or reader outcome was measured.

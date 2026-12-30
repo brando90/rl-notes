@@ -33,6 +33,10 @@ Each row links the chapter and its complete solutions. The numbers belong to thi
 | [8. Anarres](../../book/anarres.pdf) | Can changing the training tasks change the gradient if the same verifier grades every answer? [Audit](../../experiments/02_anarres_reset_start_20Dec2026/results.md) | 8.6 | [Reset mass and a grading intervention](../rl_notes/solutions/language.tex) |
 | [8. Mixed-group signal](../../book/anarres.pdf) | Can two reset laws share $J_{E,\theta}$ and still induce different centered REINFORCE updates? [All-scale audit](../../experiments/03_anarres_mixed_signal_start_20Dec2026/results.md) | 8.7 | [Same grade, different mixed groups](../rl_notes/solutions/language.tex) |
 
+## Chapter 8 companion · 12-30-2026
+
+[Exercises D1 and D2](../../book/verifier-denominators.pdf#page=3) and [solutions](../../book/verifier-denominators.pdf#page=4) share the keys `unit` and `selection` in the [standalone source](../notes/verifier-denominators.tex). The [Anarres audit](../../experiments/08_anarres_verifier_denominators_start_30Dec2026/results.md) links the exact code and records at revision `4a29e757`. The MBPP execution-timeout branch returns zero despite ambiguous docstring wording. The two-action example is original and makes no empirical claim.
+
 ## Review status
 
 All listed exercises have worked answers. Run `make check` to test the PDF links and the [numerical identities](../../tests/test_math.py), [language-model examples](../../tests/test_language_environment.py) and [mixed-signal example](../../tests/test_mixed_signal.py). The [source review](errata.md) separates teaching clarifications from version-specific findings. The open work on [source editions](../source-editions/README.md) concerns exact files and reuse permissions. The chapter map tracks selected topics, with no claim of full coverage of either reference.

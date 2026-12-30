@@ -1,0 +1,30 @@
+%% title: Why a fixed start still leaves a state average
+%% result-date: 12-29-2026
+%% result-time: 14:10
+%% experiment: experiments/06_author_note_start_29Dec2026
+%% headline: One delayed payment depends on two choices. The exact visit sum and trajectory derivative agree at six parameter pairs.
+
+\subsection*{Which state remains random?}
+Conditioning on $S_0=s$ fixes the first state. The first action still determines
+whether the solver state $x$ will be reached. Let the policy select a useful
+lemma with probability $\theta$, and then solve the problem with probability
+$\theta$ given that it reaches $x$. With discount $\gamma$, the joint
+trajectory law $P_{E,\theta}(\tau)$ gives
+\[
+ J_{E,\theta}=\gamma\theta^2,\qquad
+ \frac{dJ_{E,\theta}}{d\theta}
+ =\underbrace{\gamma\theta}_{\text{change the lemma choice}}
+  +\underbrace{\gamma\theta}_{\text{change the solver choice}}.
+\]
+The discounted visit masses are $1$ and $\gamma\theta$. Dividing by
+$Z_{E,\theta}=1+\gamma\theta$ gives a distribution but changes the scale.
+At $\theta=1/2$ and $\gamma=1$, the local start term is $1/2$, the normalized
+average is $2/3$ and the derivative is $1$.
+
+\subsection*{Evidence and scope}
+The \href{https://github.com/brando90/rl-notes/blob/main/experiments/06_author_note_start_29Dec2026/expt_v1/check_sampling.py}{exact check}
+agrees for all six pairs in $\{1/4,1/2,3/4\}\times\{1/2,1\}$.
+This is an editorial illustration of Exercise 7.1. The
+\href{https://github.com/brando90/rl-notes/blob/main/experiments/06_author_note_start_29Dec2026/results.md}{intake record}
+distinguishes the transcribed screenshots from the pending original export.
+Neither edition incorporates that note.

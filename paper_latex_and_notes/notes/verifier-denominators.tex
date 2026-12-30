@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,fancyhdr,tikz}
+\usepackage[paperwidth=7.65in,paperheight=10.15in,margin=.8in,top=.92in,
+  bottom=.9in,headheight=16pt,headsep=.22in,footskip=.48in]{geometry}
+\definecolor{ink}{HTML}{132C43}
+\definecolor{pine}{HTML}{006A65}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{ochre}{HTML}{944410}
+\usepackage[colorlinks,linkcolor=pine,urlcolor=pine,
+ pdftitle={Which attempts count? Anarres verifier denominators}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{pine}\bfseries REINFORCEMENT LEARNING NOTES}
+\fancyhead[R]{\small\sffamily Chapter 8 companion}
+\fancyfoot[L]{\small\sffamily\color{pine}Anarres\quad / \quad Verifiable rewards}
+\fancyfoot[R]{\small\sffamily\thepage\quad / \quad 4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{{\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\lead}[1]{\par\medskip{\sffamily\bfseries\large\color{pine}#1\par}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{pine}#1}}
+\newcommand{\takeaway}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}%
+  \colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\exercise}[3]{\lead{\hypertarget{ex:#1}{#2}\hfill
+    \hyperlink{sol:#1}{\small Solution $\rightarrow$}}\textit{#3}\par}
+\newcommand{\answer}[2]{\lead{\hypertarget{sol:#1}{#2}\hfill
+    \hyperlink{ex:#1}{\small $\leftarrow$ Exercise}}}
+\newcommand{\src}{https://github.com/brando90/anarres/blob/4a29e75791f1f9539154442bc9fde1aaebed72c2/experiments}
+\newcommand{\mbpp}{\src/surrogate-models/prospective-pi0-surrogate-validation-v1}
+\newcommand{\lean}{\src/cyber/formal-verification/open-weight-lean-support-probe-v1}
+\newcommand{\ledger}{https://github.com/brando90/rl-notes/blob/main/experiments/08_anarres_verifier_denominators_start_30Dec2026}
+\newcommand{\prob}{\Pr_{E,\theta}}
+\begin{document}
+\color{ink}
+\topic{Why isn't the pass rate 269 out of 378?}
+\textbf{It is, if you pick a scored attempt uniformly.} Pick a problem uniformly
+and then one of its scored attempts uniformly, and the answer changes. On the same Lean 4.22 proof attempts,
+the two choices give \textbf{71.16\%} and \textbf{70.80\%}. You can recover both
+from four lines of arithmetic. Neither tells you what the checker would have
+returned on the six attempts that lost their grades.
+
+\lead{Where can a grade disappear?}
+Start with the joint trajectory law $P_{E,\theta}(\tau)$. Let environment $E$
+draw a task $z$ at reset. Its state $s_z$ includes the problem and grading
+material. The model sees the prompt $o_z$. Its action $A_0$ is one complete
+response, drawn under policy $\pi_\theta$ with parameters $\theta$.
+
+For this one-step experiment, let terminal state $S_1=(\perp,M)$ record
+whether a grade arrived. Set $M=1$ for a binary reward $R_1$ and $M=0$
+for a missing grade, written $R_1=\star$. The star is a log entry with no
+numerical value. The discrete path mass is
+\[
+ p_{E,\theta}(\tau)=
+ \underbrace{p_E(0,s_z)}_{\text{draw the task}}\,
+ \underbrace{\pi_\theta(a\mid o_z)}_{\text{write the response}}\,
+ \underbrace{p_E(r,(\perp,m)\mid a,s_z)}_{\text{check it and record a status}} .
+\]
+The initial zero is a boundary reward. Here $r$ and $m$ denote the realized reward entry and recording flag. The episode stops after the check.
+A deadline can enter the last factor even when the prompt and text stay fixed.
+
+\lead{Read the branch that actually runs}
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.51\linewidth}p{.17\linewidth}p{.235\linewidth}@{}}
+\toprule
+\key{Event in the starting-policy probe} & \key{$(R_1,M)$} & \key{Denominator}\\
+\midrule
+Python unit tests pass & $(1,1)$ & Include\\
+Python execution exceeds two seconds & $(0,1)$ & Include\\
+Lean proof fails compilation & $(0,1)$ & Include\\
+Lean infrastructure timeout & $(\star,0)$ & Exclude\\
+\bottomrule
+\end{tabular}\par\endgroup
+In Mostly Basic Python Problems (MBPP), the
+\href{\mbpp/run_mbpp_prospective_rl.py\#L94-L155}{exception handler}
+assigns zero on an execution timeout. A separate infrastructure error can
+leave the grade absent. In the \href{\lean/run_open_lean_probe.py\#L196-L225}{Lean probe},
+an infrastructure timeout leaves the grade absent. These are rules of the
+two experiments. They say nothing about what caused a particular delay.
+
+\takeaway{\key{Before taking a mean,} decide whether the unit is a task or an
+attempt, and whether the event in the log has a grade. A missing grade
+cannot enter an ordinary sum until you specify a rule for handling it.}
+
+\newpage
+\topic{Recover both numbers by hand}
+Goedel-Prover-V2-8B produced eight responses on each of 48 miniF2F
+foundations tasks. Here are the \href{\lean/results/open_weight_lean_probe_task_records.json}{released task counts}
+compressed into one complete block and three incomplete rows.
+
+\begin{center}
+\begin{tikzpicture}[x=.44cm,y=.54cm,font=\small\sffamily]
+\node[anchor=west] at (0,3.15) {\key{Task}};
+\node[anchor=west] at (6,3.15) {\key{Recorded outcomes}};
+\node[anchor=east] at (24,3.15) {\key{Passes / scored}};
+\foreach \row/\num/\den/\id in {2/0/7/A,1/6/7/B,0/2/4/C}{
+  \node[anchor=west] at (0,\row) {\id};
+  \foreach \i in {1,...,8}{
+    \ifnum\i>\den
+      \draw[ochre,dashed] (5.5+\i*1.23,\row) circle (4.3pt);
+    \else
+      \ifnum\i>\num
+        \draw[ink] (5.5+\i*1.23,\row) circle (4.3pt);
+      \else
+        \fill[pine] (5.5+\i*1.23,\row) circle (4.3pt);
+      \fi
+    \fi}
+  \node[anchor=east] at (24,\row) {\num\ / \den};}
+\node[anchor=west] at (0,-1.1) {Other 45 tasks};
+\node[anchor=west] at (6,-1.1) {Eight grades each};
+\node[anchor=east] at (24,-1.1) {261 / 360};
+\end{tikzpicture}\\
+{\small Solid circles pass, open circles fail and dashed circles lack grades.\\
+A, B and C are local labels. Circles are grouped by outcome.}
+\end{center}
+
+\lead{Choose a scored attempt first}
+Let $k_i$ be the passes among $n_i$ scored attempts on task $i$. Pooling
+gives each recorded grade weight $1/378$. Task C gets $4/378$ of the mass.
+\[
+ \widehat p_{\rm pool}=\frac{\sum_i k_i}{\sum_i n_i}
+ =\frac{261+0+6+2}{360+7+7+4}=\frac{269}{378}\simeq71.16\%.
+\]
+
+\lead{Choose a task first}
+Let $I=\{i:n_i>0\}$ and $N=|I|$. Each represented task gets weight $1/N$,
+so C now gets $1/48$. The 45 complete tasks contribute $261/8$ to the
+\emph{sum} of task rates because all their denominators are eight.
+\[
+ \widehat p_{\rm task}=\frac1N\sum_{i\in I}\frac{k_i}{n_i}
+ =\frac{261/8+0/7+6/7+2/4}{48}=\frac{1903}{2688}\simeq70.80\%.
+\]
+This is the probe's \texttt{pass\_at\_1}. Pooling instead assigns task $i$
+weight $n_i/\sum_j n_j$. Equal counts guarantee agreement.
+
+\takeaway{\key{A third question.} How many of all $384$ would pass if each
+missing outcome could be resolved to a binary grade without changing the
+others? Between $269$ and $275$. Both extremes are possible from these counts.
+The resulting $[70.05\%,71.61\%]$ describes missing grades on fixed attempts.
+The source's $[59.30\%,81.96\%]$ is a 95\% task bootstrap interval for the
+task mean, from 2,000 resamples. It addresses a different uncertainty.}
+
+\newpage
+\topic{When does the weighting matter?}
+For $i\in I$ write $q_i=k_i/n_i$ and $\bar n=N^{-1}\sum_{i\in I}n_i$.
+Take empirical expectations uniformly over these $N>0$ tasks. Multiplying
+each task's rate by its count recovers its passes, $n_i q_i=k_i$. Thus
+\[
+ \widehat p_{\rm pool}-\widehat p_{\rm task}
+ =\frac{\mathbb E_I[n_i q_i]-\mathbb E_I[n_i]\,\mathbb E_I[q_i]}{\bar n}
+ =\boxed{\frac{\operatorname{Cov}_I(n_i,q_i)}{\bar n}} .
+\]
+The equality uses population covariance on this finite list, with divisor
+$N$. The pooled rate is higher when tasks with more grades tend to have
+higher pass rates. With no scored tasks, both rates are undefined.
+
+\lead{Check the other starting policies}
+The six MBPP candidate pools each have $243\times8=1{,}944$ grades.
+All 28 execution timeouts among 11,664 attempts count as zeros. The two
+rates agree in every pool. For example, Qwen2.5-1.5B-Instruct in cohort A
+has $781/1{,}944=40.17\%$ to two decimals, including two timeout zeros.
+One test assertion is visible to the model and graded.
+
+On Lean, Goedel lost nine more grades on the olympiad tasks, giving
+$122/375=32.53\%$ pooled and $32.37\%$ by task, rounded. Its ProofNet
+tasks have all 384 grades. DeepSeek-Prover-V2-7B has $0/1{,}152$ passes
+with no missing grades. These probes measure starting policies under
+specific checkers. They cannot establish which training procedure improves
+a model.
+
+\exercise{unit}{D1 \quad What happens to a mixed group?}{Core. Recover both means and bound a missing outcome.}
+Two tasks have three attempts each. The records are $(1,\star,\star)$
+and $(1,0,0)$. Compute both observed rates and the sharp bounds on the
+full rate. How many tasks contain both a recorded success and a recorded
+failure? What changes if you replace every star with zero?
+
+\exercise{selection}{D2 \quad Can a better score hide a worse policy?}{Challenge. Differentiate a conditional probability.}
+In a separate teaching model, fix one task. Choose action $x$ with probability
+$\theta\in(0,1)$ and $y$ otherwise. The true binary success $Y$ has probability
+$1/4$ under $x$ and $1/2$ under $y$. Record every success and every $y$
+failure. Given an $x$ failure, record it with probability $1/9$. Compare
+$J_{E,\theta}=\prob(Y=1)$ with $C_{E,\theta}=\prob(Y=1\mid M=1)$ at
+$\theta=1/2$ and compare their derivatives for all interior $\theta$.
+
+\medskip
+{\small\key{Sources as of 12-30-2026}\quad Anarres \texttt{4a29e757}.
+\href{\mbpp/results/probes/probe_qwen25_1p5b_instruct.json}{Qwen} and
+\href{\mbpp/results/probes/probe_smollm2_1p7b_instruct.json}{SmolLM2-1.7B-Instruct} pools,
+\href{\lean/results/open_weight_lean_probe_results.json}{Lean summaries},
+\href{\lean/run_open_lean_probe.py\#L253-L361}{averaging code} and
+\href{\ledger/results.md}{the full 12-row audit}.}
+
+\newpage
+\topic{Solutions to both exercises}
+\answer{unit}{D1 \quad Track the unit}
+Among tasks the two success fractions are $1/1$ and $1/3$. Give them
+equal weight to get $(1+1/3)/2=2/3$. Among attempts there are two passes
+in four scored slots, giving $2/4=1/2$. The first task gets half the
+task weight and only a quarter of the pooled weight.
+
+If $h$ of the missing attempts pass, the full rate is $(2+h)/6$.
+All of $h=0,1,2$ are possible. The sharp endpoints are therefore
+$1/3$ and $2/3$. With grades in all six slots, both means coincide.
+
+Only the second task has both kinds of recorded grade. Filling with zeros
+makes the first task mixed too, and moves both means to $1/3$.
+\textbf{Zero filling can create a mixed group.} An update that centers
+rewards within each task could then see variation where the recorded data
+contained none.
+
+\answer{selection}{D2 \quad Differentiate the denominator too}
+The environment holds the success and recording probabilities fixed.
+Conditional on $x$, the chance of a recorded failure is
+$(3/4)(1/9)=1/12$. The chance of any grade is $1/4+1/12=1/3$.
+Conditional on $y$, a grade always arrives. Averaging over actions gives
+\begin{align*}
+ J_{E,\theta}&=\theta/4+(1-\theta)/2=(2-\theta)/4,\\
+ D_{E,\theta}&:=\prob(M=1)=\theta/3+(1-\theta)=1-2\theta/3.
+\end{align*}
+All successes are recorded, so $\prob(Y=1,M=1)=J_{E,\theta}$.
+Consequently $C_{E,\theta}=J_{E,\theta}/D_{E,\theta}$. At $\theta=1/2$
+these probabilities are $J_{E,\theta}=3/8$, $D_{E,\theta}=2/3$ and
+$C_{E,\theta}=9/16$.
+
+The true derivative is $-1/4$. The quotient rule gives
+\[
+ \frac{dC_{E,\theta}}{d\theta}
+ =\frac{-D_{E,\theta}/4+(2/3)J_{E,\theta}}{D_{E,\theta}^2}
+ =\boxed{\frac{1}{12D_{E,\theta}^2}>0}.
+\]
+The denominator falls fast enough to reverse the sign. This example
+stipulates how failures disappear. Released counts alone cannot identify
+the missing outcomes or establish a reversal in Anarres.
+
+\takeaway{\key{What to log.} Keep the task identifier, response count,
+grader status and recorded reward. Report the rates by task and by
+attempt, plus the number of tasks with no grade. Without those counts a
+reader cannot tell whether the weighting changed.}
+\end{document}

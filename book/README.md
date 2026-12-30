@@ -21,6 +21,12 @@ Brando Miranda · Reinforcement Learning · Reading edition 03
 | [7. What exactly is being unrolled?](../paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf) | 7.1–7.2 | 21–24 |
 | [8. Where is the LLM environment?](../paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 8.1–8.7 | 25–34 |
 
+## After Exercise 8.7
+
+[Which attempts count?](verifier-denominators.pdf) · 4 pages · 2 exercises · [Solutions](verifier-denominators.pdf#page=4) · [Audit](../experiments/08_anarres_verifier_denominators_start_30Dec2026/results.md)
+
+Follow a verifier timeout from the response to the reported pass rate. This companion has its own page numbers and leaves both editions intact.
+
 ## Two places to start
 
 - **Unrolling.** [Step 4.5](../paper_latex_and_notes/notes/unrolling.md) shows the substitution on the first page of Chapter 7. [The numbered photos](../experiments/01_rl_notes_book_start_18Dec2026/expt_v1/prompts/02_unrolling.md) show where the question arose.

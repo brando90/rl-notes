@@ -4,7 +4,7 @@
 
 **Status:** RUNNING (started 12-30-2026 13:27 CST)
 
-**Last updated:** 12-30-2026 13:32 CST
+**Last updated:** 12-30-2026 13:36 CST
 
 As of 12-30-2026, **269/378 = 71.16%** weights each scored proof equally. The same Goedel foundations records yield **70.80%** when each of 48 tasks gets equal weight. Three tasks lost six grades. The published numbers answer different questions.
 
@@ -13,6 +13,8 @@ As of 12-30-2026, **269/378 = 71.16%** weights each scored proof equally. The sa
 | Source inspection | DONE |
 | Summary reconciliation | DONE · 6/6 Python pools and 6/6 Lean groups |
 | Companion and verification | IN PROGRESS |
+
+[Four-page companion](../../book/verifier-denominators.pdf) · [Readiness](HONEST_MONOGRAPH_READINESS_12-30-2026.md) · [Technical report](../../paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf#page=13)
 
 ## Released starting policies
 
@@ -42,4 +44,4 @@ Each row assigns eight attempts per task. “Zero” counts Python execution tim
 
 [Original request](expt_v1/prompts/00_wave3.md) · [Runnable prompt](expt_v1/cc.md) · [Analysis scope](PREREG.md) · [Protocol](PROTOCOL.md) · [Source replay](expt_v1/verify_numbers.py) · [Counts](expt_v1/counts.json)
 
-**TLDR-end:** [rl-notes: Wave 3] All 12 summaries reconcile. PDF verification pending.
+**TLDR-end:** [rl-notes: Wave 3] All 12 summaries reconcile. Four-page companion built. Independent review pending.
