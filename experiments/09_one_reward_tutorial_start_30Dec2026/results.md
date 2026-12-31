@@ -2,9 +2,20 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/experiments/09_one_reward_tutorial_start_30Dec2026/results.md)**
 
-**TLDR** As of 12-30-2026 both slopes are 1 at the chosen point. Only the full success probability gives the first decision any credit. The [tutorial](../../book/one-reward.pdf) connects all 51 questions to their worked answers.
+**Status** Published for guided use · 12-30-2026
+
+**Last updated** 12-30-2026 21:49 CST
+
+As of 12-30-2026, when both decisions succeed with probability ½ conditional on reaching them and no early failures are logged, both slopes equal 1 along the tied policy. Changing selection alone gives slopes ½ and 0. The [tutorial](../../book/one-reward.pdf) connects all 51 questions to their worked answers.
 
 [Request](expt_v1/prompts/00_wave4.md) · [Reproduction prompt](expt_v1/cc.md) · [Protocol](PROTOCOL.md)
+
+| Phase | Status | Evidence |
+| --- | --- | --- |
+| Plan | DONE | Frozen before the exact checks |
+| Arithmetic | DONE | 27/27 cases, including both recording extremes |
+| Publication | DONE | 64/64 source pages preserved, 51/51 round trips |
+| Light QA | DONE | One completed review, five minor fixes |
 
 ## Exact comparison
 
@@ -32,6 +43,14 @@ The 10, 38 and 2 existing exercise pairs plus T1 give 51 pairs. The [assembler](
 
 The staged files passed `make check-readers check-author-readers check-tutorial test`, `python3 -m pytest -q` (37/37 tests), `GITHUB_ACTIONS=true make check`, `make examples`, both number verifiers and `git diff --check`. A fresh build ran in a separate copy so the original releases stayed byte-identical to eb5d108. The final LaTeX logs had no overfull boxes or unresolved references. The technical report has nine records in 14 pages. The public tutorial credits Brando Miranda. This is a named publication with no anonymous submission package.
 
-Local CPU only, Python 3.11.6, pypdf 6.4.1 and TeX Live 2024. No sampling or cluster work. New paid API spend was $0.00. One opposite-family review is pending.
+Local CPU only, Python 3.11.6, pypdf 6.4.1 and TeX Live 2024. No sampling or cluster work. New paid API spend was $0.00.
 
 The first clean build passed its checks but a separate `make check-tutorial` afterward caught stale hashes. The source editions acquire new hashes during typesetting. The full check now publishes the combined reader after those editions and rechecks all three manifests. The [independent rendering check](expt_v1/compare_pages.py) passed with tutorial builds using pypdf 5.9.0, 6.4.1 and 7.4.2. Stanford Claude exhausted its five-hour allowance before returning a verdict.
+
+## Light QA and fixes
+
+The authorized fallback, Grok 4.7 High in read-only mode, reviewed [ccb2bcd](https://github.com/brando90/rl-notes/commit/ccb2bcd2dd998f0f6fbc7bcf7bf9a833f55fad0b) after the incomplete Stanford Claude attempt. **PASS · 1 model, 1 stage** completed, with zero critical, zero major and five minor findings.
+
+The revision names the point where the slopes agree, distinguishes the first check from part (c), asks readers to compare passes per start with passes per recorded grade, aligns the Part I labels and verifies the committed tutorial before local rebuilds. The stale-source control stopped before compilation. Corrected files were checked deterministically. The [preregistration](PREREG.md) remains unchanged.
+
+**TLDR-end:** [rl-notes: Wave 4] The one-file tutorial preserves all answers. Equal slopes can conceal different credit. Learning outcomes remain unmeasured.

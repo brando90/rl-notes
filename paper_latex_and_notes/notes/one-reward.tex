@@ -177,9 +177,10 @@ change the fraction of logged attempts that pass?}
 \setcounter{page}{68}
 \flagline{WORKED SOLUTION\quad / \quad T1\hfill \go{ex:credit}{$\leftarrow$ Exercise}}
 \tuttitle{Change one decision at a time}
-\textbf{Yes.} At $c=0$ the log includes only attempts that reach the solver.
-Changing how often it is reached changes the size of the log.
-The success fraction in that population stays at $u$.
+\textbf{The slopes can agree while the decisions get different credit.}
+For the first check, a better selector alone cannot change the recorded
+pass rate when $c=0$.
+It sends more attempts to the solver, whose success probability stays at $u$.
 
 \partline{(a)\quad Sum the paths}{}
 The two missing masses are $(1-p)c$ and $p(1-u)$.
@@ -222,7 +223,7 @@ Varying selection alone exposes the difference.}
 
 \partline{(d)\quad Count attempts before filtering}{}
 Log starts, solver visits, recorded grades by stage and passes.
-Here every pass is recorded, so passes per start estimate $J$.
-Passes per recorded grade estimate $C$.
+Compare passes per start with passes per recorded grade.
+Here every pass is recorded, so the two ratios estimate $J$ and $C$, respectively.
 Missing grades in the \go{grades}{released counts} have unknown outcomes.
 \end{document}

@@ -63,8 +63,9 @@ check-mega-report:
 	$(MEGA_CHECK)
 
 check:
+	$(MAKE) check-tutorial
 ifeq ($(GITHUB_ACTIONS),true)
-	$(MAKE) check-readers check-author-readers check-mega-report check-tutorial
+	$(MAKE) check-readers check-author-readers check-mega-report
 endif
 	$(MAKE) book check-author check-mega-report check-companion test
 	# Build the combined reader after both editions have their new PDF hashes.
