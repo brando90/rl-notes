@@ -18,3 +18,5 @@ Verify existing readers and implement the frozen plan.
 None for this build.
 ## Log
 12-30-2026 21:26 CST — Inspected the previous verdict. Defined the plan before new checks.
+
+12-30-2026 21:28 CST — Plan 43a7a85 on main. Original manifests and 33/33 tests passed. Exact check 27/27. Next build the reading path.
