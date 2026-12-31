@@ -24,3 +24,5 @@ None for this build.
 12-30-2026 21:34 CST — Arithmetic at 628ca53. Tutorial assembled. Verified all 203 internal links, 21 bookmarks and three negative controls. Report built with 9 records. Next run full checks and one read-only Stanford Claude review.
 
 12-30-2026 21:36 CST — Clean staged build and examples passed. Tests 37/37. Stanford Claude enterprise subscription authenticated, configured Opus 5.5 at xhigh for one read-only Light QA pass. No research model calls or live cluster jobs.
+
+12-30-2026 21:43 CST — Stanford Claude Opus 5.5 reached its five-hour limit before a verdict on fc744eb. No completed review. Use the requested Grok 4.7 High fallback once. A post-build check exposed stale hashes after regenerating the source editions. Rebuild the tutorial last. Confirmed with pypdf 5.9.0, 6.4.1 and 7.4.2.

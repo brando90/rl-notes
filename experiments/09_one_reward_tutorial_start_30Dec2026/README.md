@@ -13,3 +13,5 @@
 From the repository root, run `make check-readers check-author-readers check-tutorial` to check the committed files and exact arithmetic. Use `make tutorial` to typeset the [four new pages](../../paper_latex_and_notes/notes/one-reward.tex) and [assemble](../../paper_latex_and_notes/support/tutorial.py) them with the three published PDFs. The assembler preserves the editions and places the solutions last. Run `make check` for the full build, including the tests for broken links.
 
 The fixed page ranges in the assembler match this edition. After repagination update the ranges, the guide and its targets together. The [manifest](../../book/one-reward.json) binds the tutorial to the PDFs, shared preamble, editorial pages and assembly code.
+
+To repeat the independent rendering comparison, install PyMuPDF (verified with 1.27.1) and run `python3 experiments/09_one_reward_tutorial_start_30Dec2026/expt_v1/compare_pages.py`. It compares each inherited page with its source at 110 dots per inch, including link positions and destinations. This additional check is optional for a normal build.

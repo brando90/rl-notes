@@ -160,7 +160,6 @@ def check_routes(pdf, links, at):
         require(clean(cue) in clean(pdf.pages[number - 1].extract_text()), f"Missing {cue}")
 
 
-
 def check_exercises(links):
     require((48, "route:sol:credit", 68) in links and (68, "route:ex:credit", 48) in links,
             "Broken T1 round trip")
@@ -189,7 +188,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--publish", action="store_true")
-    mode.add_argument("--built", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     sources = {tag: PdfReader(path) for tag, path in SOURCES.items()}
@@ -206,9 +204,8 @@ def main():
     path = BUILD / "combined.pdf"
     assemble(sources, path)
     check_links(PdfReader(path), sources)
-    if args.publish:
-        copyfile(path, OUTPUT)
-        MANIFEST.write_text(json.dumps(fingerprint(), indent=2) + "\n")
+    copyfile(path, OUTPUT)
+    MANIFEST.write_text(json.dumps(fingerprint(), indent=2) + "\n")
 
 
 if __name__ == "__main__":

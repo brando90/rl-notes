@@ -67,11 +67,10 @@ ifeq ($(GITHUB_ACTIONS),true)
 	$(MAKE) check-readers check-author-readers check-mega-report check-tutorial
 endif
 	$(MAKE) book check-author check-mega-report check-companion test
-	$(MAKE) compile-tutorial
-	$(TUTORIAL) --built
-	$(PYTHON) $(CREDIT)
+	# Build the combined reader after both editions have their new PDF hashes.
+	$(MAKE) tutorial
 	$(PYTHON) $(PAPER)/support/check_book.py
-	$(MAKE) check-readers
+	$(MAKE) check-readers check-author-readers check-tutorial
 
 examples:
 	$(PYTHON) src/examples/evaluation.py
