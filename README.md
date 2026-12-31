@@ -10,6 +10,8 @@ Brando Miranda · Reading edition 03 · December 2026 · 46 pages · 8 chapters 
 
 **[Why isn’t the pass rate 269 out of 378?](book/verifier-denominators.pdf)** In this four-page Chapter 8 companion, trace six missing Lean grades and work two problems about denominators. [All 12 source comparisons](experiments/08_anarres_verifier_denominators_start_30Dec2026/results.md)
 
+[One reward, two decisions](experiments/09_one_reward_tutorial_start_30Dec2026/README.md) tests whether a reader can follow the same proof from the first action to the reported pass rate in one offline volume.
+
 ## Author’s edition · Chapter 0
 
 **[Notation · 14-page PDF with ten worked exercises](book/rl-notes-author-edition.pdf)** · [Handwritten pages and transcriptions](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Source map](experiments/04_handwritten_author_textbook_start_21Dec2026/source_map.md)
