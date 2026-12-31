@@ -1,0 +1,228 @@
+% Editorial pages for the unified tutorial. The assembler resolves route: links.
+\documentclass[11pt,oneside,openany]{book}
+\input{../rl_notes/preamble}
+\hypersetup{pdftitle={One reward, two decisions | Reinforcement learning}}
+\newcommand{\go}[2]{\href{route:#1}{\textsf{\textbf{#2}}}}
+\newcommand{\tuttitle}[1]{{\sffamily\bfseries\huge #1\par}\smallskip}
+\newcommand{\partline}[2]{\par\medskip
+  {\sffamily\large\bfseries\color{pine}#1\hfill #2\par}}
+\newcommand{\flagline}[1]{{\color{ochre}\sffamily\bfseries\small #1\par}}
+\newcommand{\prob}{\Pr_{E,\theta}}
+\fancyhead[L]{\small\sffamily\color{pine}\bfseries ONE REWARD, TWO DECISIONS}
+\fancyhead[R]{\small\sffamily Reinforcement learning\quad / \quad Part I}
+\fancyfoot[C]{}
+\fancyfoot[L]{\small\go{map}{Reading guide}}
+\fancyfoot[R]{\small\sffamily Tutorial\quad / \quad \thepage}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+{\color{pine}\sffamily\bfseries REINFORCEMENT LEARNING\hfill TUTORIAL\quad / \quad PART I\par}
+{\color{pine}\rule{\linewidth}{1pt}\par}
+\vspace{22pt}
+{\sffamily\fontsize{34}{38}\selectfont\bfseries One reward,\\two decisions\par}
+\medskip
+{\sffamily\large Brando Miranda\par}
+\vspace{18pt}
+{\Large A proof checker pays once.\\Why does the policy gradient have two terms?\par}
+\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\sffamily\small,
+  choice/.style={fill=mist,text=ink,inner sep=6pt,rounded corners=3pt},
+  edge/.style={->,pine,line width=.9pt}]
+\node[choice] (a) at (0,0) {Choose a lemma};
+\node[choice] (b) at (5,0) {Apply it};
+\node[choice,fill=pine,text=white] (c) at (10,0) {Pass\enspace \textbf{1}};
+\node[text=ochre] (d) at (0,-1.65) {Stop\enspace \textbf{0}};
+\node[text=ochre] (e) at (5,-1.65) {Fail\enspace \textbf{0}};
+\draw[edge] (a) -- node[above]{useful} node[below]{$p$} (b);
+\draw[edge] (b) -- node[above]{correct} node[below]{$u$} (c);
+\draw[edge,ochre] (a) -- node[right]{$1-p$} (d);
+\draw[edge,ochre] (b) -- node[right]{$1-u$} (e);
+\end{tikzpicture}
+\end{center}
+\flagline{ABSTRACT}
+In a two-step model, a proof passes with probability $pu$.
+The policy selects a useful lemma with probability $p$ and then applies it correctly with conditional probability $u$.
+When both probabilities are positive, improving either decision raises the chance of the same reward.
+We derive both contributions by differentiating whole paths and,
+independently, by expanding the derivative of a state value.
+We then follow a language model from a token choice to a recorded grade.
+
+A checker log can hide the first decision.
+In a worked example, two success rates have the same slope when the policy
+changes both decisions together, yet only one rate responds to better selection
+alone.
+To test a reported slope, vary each decision separately.
+The released proof counts illustrate a change of averaging rule and leave the
+cause of missing grades unresolved.
+
+\vfill
+{\color{pine}\rule{\linewidth}{.6pt}\par}
+{\sffamily\small As of 12-30-2026\hfill \go{map}{Follow the argument $\longrightarrow$}\par}
+
+\clearpage
+\tuttitle{Follow one payment}
+Start with the joint law $P_{E,\theta}(\tau)$ of a path $\tau$ in environment
+$E$ under a policy with parameters $\theta$.
+At each step the policy chooses $A_t$ in state $S_t$.
+The environment then supplies the pair $(R_{t+1},S_{t+1})$.
+Keep asking \emph{which decision could have changed this payment?}
+
+\partline{1\quad Locate the reward}{\go{notation}{3--10}}
+\go{notation}{Chapter 0} starts with the author's notation.
+Try \go{indices}{Exercise 0.7} before reading on.
+With a fixed start, pair each reward $R_j$ with the action $A_{j-1}$ that preceded it.
+
+\partline{2\quad Turn one path into an average}{\go{preface}{11--22}}
+After the reading edition's cover and preface, use
+\go{laws}{Chapter 1} for the joint outcome and \go{values}{Chapter 2} for the
+value of a decision.
+\go{planning}{Chapter 3} averages over possible transitions.
+\go{learning}{Chapter~4} asks what one observed transition can tell you.
+
+\partline{3\quad Derive the two contributions}{\go{paths}{23--34}}
+\go{paths}{Chapter 5} differentiates the probability of each path.
+\go{critics}{Chapter 6} asks what changes with approximate values.
+Then start afresh at \go{recurrence}{Chapter 7, step 4.5}.
+Replace just the derivative at the successor state.
+In \go{payment}{Exercise 7.1}, identify which term disappears if the first
+action gets credit only for its immediate reward.
+For unit discount and the fixed task on the cover, the expected return
+$J_{E,\theta}=pu$ has gradient
+\[
+ \nabla_\theta J_{E,\theta}
+ =\underbrace{u\,\nabla_\theta p}_{\text{change selection}}+
+  \underbrace{p\,\nabla_\theta u}_{\text{change application}} .
+\]
+In the path proof both choices occur on the successful path.
+In the recursive proof the factor $p$ is the chance of reaching the solver.
+
+\partline{4\quad Check what the log counts}{\go{language}{35--48}}
+\go{language}{Chapter 8} turns the two decisions into writing
+\texttt{exact} and choosing an identifier.
+The stop token has probability one after that identifier.
+Read the \go{grades}{checker example}, try \go{selection}{D2} and finish
+with \go{ex:credit}{T1}.
+Which decision can disappear from the recorded rate?
+
+\partline{References and worked solutions}{\go{references}{49--68}}
+\go{references}{References}\quad
+\go{author-answers}{Chapter 0}\quad
+\go{answers}{Chapters 1--8}\quad
+\go{grade-answers}{D1--D2}\quad
+\go{sol:credit}{T1}
+
+\vfill
+\idea{Scope of Part I}{This tutorial assumes basic probability and calculus.
+It covers finite examples, two policy gradient proofs and verifier logs.
+Planning, learning and critics are introductions.
+Chapter 8 remains a working draft.
+Use the PDF page counter for the ranges above.
+Printed page numbers and the original contents belong to each source edition.}
+
+\clearpage
+\setcounter{page}{48}
+\flagline{SYNTHESIS\quad / \quad EXERCISE T1\hfill \go{sol:credit}{Solution $\rightarrow$}}
+\tuttitle{Can the right slope hide the wrong credit?}
+\textit{Separate the decisions in \go{payment}{Exercise 7.1} before applying
+the conditioning in \go{selection}{D2}.}
+
+Under $P_{E,\theta}(\tau)$, start at a fixed proof state $s_0$ and
+set the discount to one.
+Let $\theta=(p,u)$ with $0<p,u<1$.
+The first action selects a useful lemma with probability $p$.
+Otherwise the episode ends with a zero reward.
+Selection earns zero immediately and leads to $s_1$, where the policy applies
+the lemma correctly with probability $u$.
+Only a correct application earns one.
+Either application ends the episode.
+
+\partline{A log with an extra column}{}
+Let $Y$ be the true return and $M$ indicate whether the log records a grade.
+Environment $E$ records every attempt that reaches $s_1$.
+It records an early failure with fixed probability $c\in[0,1]$.
+Include $M$ in the terminal state.
+Here $Y$ exists even when the log shows a blank, the $\star$ of the checker example.
+
+\begin{center}\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
+\toprule
+Path & $Y$ & $M$ & Log entry & Path mass $p_{E,\theta}(\tau)$\\\midrule
+Early stop & 0 & 0 & blank & $(1-p)(1-c)$\\
+Early stop & 0 & 1 & 0 & \rule{19mm}{.35pt}\\
+Incorrect application & 0 & 1 & 0 & \rule{19mm}{.35pt}\\
+Correct application & 1 & 1 & 1 & $pu$\\\bottomrule
+\end{tabular*}
+\end{center}
+\partline{Make a prediction before differentiating}{}
+\begin{enumerate}[itemsep=6pt]
+\item Fill the blanks in the mass column.
+Compute the true pass rate $J_{E,\theta}=\prob(Y=1)$, the recording
+probability $D_{E,\theta}=\prob(M=1)$ and the recorded pass rate
+$C_{E,\theta}=\prob(Y=1\mid M=1)$.
+\item Hold $c$ fixed.
+Find both partial derivatives of $J_{E,\theta}$ and $C_{E,\theta}$.
+What changes if every early failure is recorded?
+What if none is recorded?
+\item Now tie $p=u=t$.
+At $t=1/2$ compare the rates and slopes for $c=0$, $1/2$ and $1$.
+Can the slopes agree even when the two decisions receive different credit?
+\item Which counts would you log to detect the discrepancy?
+\end{enumerate}
+\vfill
+\idea{First check}{If the log starts at the solver, can a better selector
+change the fraction of logged attempts that pass?}
+
+\clearpage
+\setcounter{page}{68}
+\flagline{WORKED SOLUTION\quad / \quad T1\hfill \go{ex:credit}{$\leftarrow$ Exercise}}
+\tuttitle{Change one decision at a time}
+\textbf{Yes.} At $c=0$ the log includes only attempts that reach the solver.
+Changing how often it is reached changes the size of the log.
+The success fraction in that population stays at $u$.
+
+\partline{(a)\quad Sum the paths}{}
+The two missing masses are $(1-p)c$ and $p(1-u)$.
+Together the four rows sum to one.
+Write $J,D,C$ for $J_{E,\theta},D_{E,\theta},C_{E,\theta}$.
+Only the last row pays, and it is always recorded.
+Add the last three rows for $D$ and condition on $M=1$ for $C$.
+\[
+ J=pu,\qquad D=c(1-p)+p>0,\qquad C=\frac{pu}{D}.
+\]
+\partline{(b)\quad Keep the denominator in the derivative}{}
+Holding $E$ fixed keeps $c$ fixed.
+The recording probability still changes with selection,
+since $\partial_p D=1-c$ and $\partial_u D=0$.
+The quotient rule gives
+\[
+ \partial_p C=\frac{uD-pu(1-c)}{D^2}=\frac{cu}{D^2},
+ \qquad \partial_u C=\frac{p}{D}.
+\]
+Compare this with $(\partial_p J,\partial_u J)=(u,p)$.
+Recording everything gives $D=1$ and identical gradients.
+With $c=0$, $D=p$ cancels selection and the recorded gradient is $(0,1)$.
+
+\partline{(c)\quad Tie the parameters last}{}
+Along $p=u=t$, the chain rule adds the two columns of partial derivatives.
+At $t=1/2$, the true rate is $1/4$ and its slope is $1/2+1/2=1$.
+% Provenance: experiments/09_one_reward_tutorial_start_30Dec2026/results.md
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$c$ & $D$ & $C$ & $\partial_p C$ & $\partial_u C$ & $dC/dt$\\\midrule
+$0$ & $1/2$ & $1/2$ & $0$ & $1$ & $1$\\
+$1/2$ & $3/4$ & $1/3$ & $4/9$ & $2/3$ & $10/9$\\
+$1$ & $1$ & $1/4$ & $1/2$ & $1/2$ & $1$\\\bottomrule
+\end{tabular*}
+\end{center}
+\idea{At $c=0$}{The tied slopes agree at this point because
+$\boxed{1/2+1/2=0+1}$.
+Varying selection alone exposes the difference.}
+
+\partline{(d)\quad Count attempts before filtering}{}
+Log starts, solver visits, recorded grades by stage and passes.
+Here every pass is recorded, so passes per start estimate $J$.
+Passes per recorded grade estimate $C$.
+Missing grades in the \go{grades}{released counts} have unknown outcomes.
+\end{document}

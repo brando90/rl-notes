@@ -2,7 +2,7 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/experiments/09_one_reward_tutorial_start_30Dec2026/results.md)**
 
-**TLDR** As of 12-30-2026 both slopes are 1 at the chosen point. Only the full success probability gives the first decision any credit. Assembly and link checks are pending.
+**TLDR** As of 12-30-2026 both slopes are 1 at the chosen point. Only the full success probability gives the first decision any credit. The [tutorial](../../book/one-reward.pdf) connects all 51 questions to their worked answers.
 
 [Request](expt_v1/prompts/00_wave4.md) · [Reproduction prompt](expt_v1/cc.md) · [Protocol](PROTOCOL.md)
 
@@ -19,3 +19,17 @@ Let the policy probabilities of selection and successful application be $p$ and 
 | 1 | 1/4 | 1/2 | 1/2 | 1 |
 
 The first row shows why checking one derivative can miss a mistake in credit assignment. Compare the two partials separately. The example specifies how grades disappear. The Anarres records do not establish this mechanism.
+
+## The offline tutorial
+
+[One reward, two decisions](../../book/one-reward.pdf) has 68 pages. The [guide](../../book/one-reward.pdf#page=2) uses the PDF page counter. Chapter 0 begins on page 3. The reading edition begins on page 11. The checker example starts on page 45. [Exercise T1](../../book/one-reward.pdf#page=48) precedes the references. The solutions run from page 50 to the [answer to T1](../../book/one-reward.pdf#page=68).
+
+The 10, 38 and 2 existing exercise pairs plus T1 give 51 pairs. The [assembler](../../paper_latex_and_notes/support/tutorial.py) prefixes internal destinations by source so that two different exercises with the same original anchor remain distinct. All 102 exercise links, 203 total internal links and 21 bookmarks resolve. The 31 external link annotations were preserved. Online source availability was outside this test. All 64 inherited pages rendered identically to the sources at 110 dots per inch in PyMuPDF. Three deliberate faults were rejected, including a return link aimed at an existing exercise in the wrong edition.
+
+[Readiness assessment](HONEST_MONOGRAPH_READINESS_12-30-2026.md) · [Technical report, record 09](../../paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf#page=14) · [Source](../../paper_latex_and_notes/mega_tech_report/results/09_one_reward.tex)
+
+## Verification as of 12-30-2026
+
+The staged files passed `make check-readers check-author-readers check-tutorial test`, `python3 -m pytest -q` (37/37 tests), `GITHUB_ACTIONS=true make check`, `make examples`, both number verifiers and `git diff --check`. A fresh build ran in a separate copy so the original releases stayed byte-identical to eb5d108. The final LaTeX logs had no overfull boxes or unresolved references. The technical report has nine records in 14 pages. The public tutorial credits Brando Miranda. This is a named publication with no anonymous submission package.
+
+Local CPU only, Python 3.11.6, pypdf 6.4.1 and TeX Live 2024. No sampling or cluster work. New paid API spend was $0.00. One opposite-family review is pending.

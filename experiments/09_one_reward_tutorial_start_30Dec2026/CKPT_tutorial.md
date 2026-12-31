@@ -20,3 +20,7 @@ None for this build.
 12-30-2026 21:26 CST — Inspected the previous verdict. Defined the plan before new checks.
 
 12-30-2026 21:28 CST — Plan 43a7a85 on main. Original manifests and 33/33 tests passed. Exact check 27/27. Next build the reading path.
+
+12-30-2026 21:34 CST — Arithmetic at 628ca53. Tutorial assembled. Verified all 203 internal links, 21 bookmarks and three negative controls. Report built with 9 records. Next run full checks and one read-only Stanford Claude review.
+
+12-30-2026 21:36 CST — Clean staged build and examples passed. Tests 37/37. Stanford Claude enterprise subscription authenticated, configured Opus 5.5 at xhigh for one read-only Light QA pass. No research model calls or live cluster jobs.

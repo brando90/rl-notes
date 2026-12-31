@@ -10,7 +10,20 @@ READERS := $(PYTHON) $(PAPER)/support/readers.py
 COMPANION := $(PYTHON) $(PAPER)/support/check_companion.py
 VERIFY := experiments/08_anarres_verifier_denominators_start_30Dec2026/expt_v1/verify_numbers.py
 .PHONY: companion compile-companion check-companion
+TUTORIAL := $(PYTHON) $(PAPER)/support/tutorial.py
+CREDIT := experiments/09_one_reward_tutorial_start_30Dec2026/expt_v1/verify_numbers.py
+.PHONY: compile-tutorial tutorial check-tutorial
 all: book
+
+compile-tutorial:
+	$(LATEXMK) -cd -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../../build/tutorial $(PAPER)/notes/one-reward.tex
+
+tutorial: compile-tutorial
+	$(TUTORIAL) --publish
+
+check-tutorial:
+	$(TUTORIAL) --check
+	$(PYTHON) $(CREDIT)
 
 compile-companion:
 	$(LATEXMK) -cd -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../../build/companion $(PAPER)/notes/verifier-denominators.tex
@@ -51,9 +64,12 @@ check-mega-report:
 
 check:
 ifeq ($(GITHUB_ACTIONS),true)
-	$(MAKE) check-readers check-author-readers check-mega-report
+	$(MAKE) check-readers check-author-readers check-mega-report check-tutorial
 endif
 	$(MAKE) book check-author check-mega-report check-companion test
+	$(MAKE) compile-tutorial
+	$(TUTORIAL) --built
+	$(PYTHON) $(CREDIT)
 	$(PYTHON) $(PAPER)/support/check_book.py
 	$(MAKE) check-readers
 

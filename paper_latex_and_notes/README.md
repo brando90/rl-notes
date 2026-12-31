@@ -2,6 +2,8 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/paper_latex_and_notes/README.md)**
 
+**[Part I tutorial](../book/one-reward.pdf)** · [Editorial pages and Exercise T1](notes/one-reward.tex) · [PDF assembly and link checks](support/tutorial.py) · [Rebuild instructions](../experiments/09_one_reward_tutorial_start_30Dec2026/README.md)
+
 **[Author’s edition · Chapter 0](author_edition/00_main.pdf)** · [Editable source](author_edition/00_main.tex) · [Answers](author_edition/solutions/00-notation.tex) · [Writing record](../experiments/04_handwritten_author_textbook_start_21Dec2026/README.md). Run `make check-author` for this edition.
 
 **[Read the manuscript](rl_notes/00_main.pdf)** · [Individual chapter PDFs](../book/README.md) · [Solutions](rl_notes/solutions/solutions.pdf)

@@ -2,6 +2,10 @@
 
 **[Doc link](https://github.com/brando90/rl-notes/blob/main/book/README.md)**
 
+**[One reward, two decisions · Part I tutorial · 68 pages](one-reward.pdf)**
+
+Open the [reading guide](one-reward.pdf#page=2) for a single route through Chapter 0, Chapters 1–8 and the verifier companion. Try [T1](one-reward.pdf#page=48) before checking the [last page](one-reward.pdf#page=68). The 51 solutions begin on PDF page 50. This volume keeps each source's printed numbering. The table below refers to the separate 46-page reading edition.
+
 **[Author’s edition · Chapter 0 · Notation](rl-notes-author-edition.pdf)** · 14 pages · 10 worked exercises · [Handwritten sources and prompt](../experiments/04_handwritten_author_textbook_start_21Dec2026/README.md)
 
 **[Full book · 46 pages](rl-notes.pdf)** · **[All 38 worked solutions](../paper_latex_and_notes/rl_notes/solutions/solutions.pdf)** · **[Anarres · 6 pages](anarres.pdf)**

@@ -37,6 +37,10 @@ Each row links the chapter and its complete solutions. The numbers belong to thi
 
 [Exercises D1 and D2](../../book/verifier-denominators.pdf#page=3) and [solutions](../../book/verifier-denominators.pdf#page=4) share the keys `unit` and `selection` in the [standalone source](../notes/verifier-denominators.tex). The [Anarres audit](../../experiments/08_anarres_verifier_denominators_start_30Dec2026/results.md) links the exact code and records at revision `4a29e757`. The MBPP execution-timeout branch returns zero despite ambiguous docstring wording. The two-action example is original and makes no empirical claim.
 
+## Part I tutorial · 12-30-2026
+
+[Exercise T1](../../book/one-reward.pdf#page=48) and its [solution](../../book/one-reward.pdf#page=68) share the key `credit` in the [editorial pages](../notes/one-reward.tex). They combine the selection and application decisions of Exercise 7.1 with D2's conditioning on a recorded grade. The early failure rule is constructed for T1. The [exact check](../../experiments/09_one_reward_tutorial_start_30Dec2026/expt_v1/verify_numbers.py) compares the two partial derivatives independently. No new handwritten material is attributed to the author.
+
 ## Review status
 
 All listed exercises have worked answers. Run `make check` to test the PDF links and the [numerical identities](../../tests/test_math.py), [language-model examples](../../tests/test_language_environment.py) and [mixed-signal example](../../tests/test_mixed_signal.py). The [source review](errata.md) separates teaching clarifications from version-specific findings. The open work on [source editions](../source-editions/README.md) concerns exact files and reuse permissions. The chapter map tracks selected topics, with no claim of full coverage of either reference.
