@@ -1,0 +1,36 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[letterpaper,margin=1in]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\begin{document}
+{\small ONE REWARD, TWO DECISIONS \hfill TRANSFER EXERCISE T2}
+
+{\LARGE\bfseries A new recording rule}
+
+Under the joint trajectory law $P_{E,\theta}(\tau)$, each episode starts
+at the same proof state $s_0$. The policy is parameterized by
+$\theta=(p,u)$, with $0<p,u<1$. The first action selects a useful lemma
+with probability $p$. Either way, the first reward $R_1$ is zero.
+If selection fails, the episode ends. If selection succeeds, the next state
+is $s_1$, where the second action applies the lemma correctly with probability
+$u$. The episode then ends. The second reward $R_2$ is one for a
+correct application and zero otherwise. The discount is one.
+
+Let $Y$ be the total reward and let $M=1$ mean the log has a grade
+for the episode. The environment $E$ records every early failure and every
+successful application. For a failed application, it flips a fair coin
+to decide whether to record the grade.
+
+\bigskip
+\textbf{1.} Derive the probability $\Pr_{E,\theta}(M=1)$ as a function
+of $p$ and $u$. Show your reasoning.
+
+\vspace{1.1in}
+\textbf{2.} If $p$ increases while $u$ and the recording rule stay fixed,
+what happens to the recorded pass rate $\Pr_{E,\theta}(Y=1\mid M=1)$?
+Justify the direction of change.
+
+\end{document}

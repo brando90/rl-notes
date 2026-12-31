@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+{\small ONE REWARD, TWO DECISIONS \hfill REVIEWER COPY T2}
+
+{\LARGE\bfseries A new recording rule}
+
+\textbf{1. The mass in the log.}
+Under $P_{E,\theta}(\tau)$, the first action $A_0$ at $s_0$ determines
+whether the episode stops with $R_1=0$ or reaches $s_1$. At $s_1$ the
+second action $A_1$ determines $R_2$, and $E$ determines $M$ as part of the
+terminal state. Write $D=\Pr_{E,\theta}(M=1)$,
+$J=\Pr_{E,\theta}(Y=1)$ and
+$C=\Pr_{E,\theta}(Y=1\mid M=1)$.
+The recorded path masses are $1-p$ for an early stop,
+$p(1-u)/2$ for a failed application and $pu$ for a pass. Thus
+\[
+ D=(1-p)+\tfrac12 p(1-u)+pu=1-\tfrac12 p(1-u).
+\]
+The missing mass is $p(1-u)/2$. Every pass is recorded, so the joint
+pass-and-record mass is $pu$. Hence $J=pu$ and $C=pu/D$.
+
+\textbf{2. What changes when selection improves.}
+Hold $u$ and $E$ fixed. The denominator's derivative is
+$\partial_p D=-(1-u)/2$. The quotient rule gives
+\[
+ \partial_p C=\frac{uD+pu(1-u)/2}{D^2}
+             =\frac{u}{D^2}>0,
+ \qquad \partial_p J=u.
+\]
+More starts reach the solver, increasing the pass mass. Fewer grades per
+start are recorded because some solver failures are omitted. Both changes
+increase the pass fraction in the log. At $p=1/2$ and $u=1/4$, the log
+contains $13/16$ of starts. The pass rates are $1/8$ per start and $2/13$
+per recorded grade. The selection partials are $1/4$ and $64/169$,
+respectively.
+
+\medskip
+\textbf{Score the two parts separately.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Award part 1 for the correct denominator with a valid derivation,
+either by summing the recorded paths or by subtracting the omitted mass.
+\item Award part 2 for a strict increase justified for fixed $u$ and fixed
+$E$. Accept the derivative, an algebraic comparison, or an explanation
+that the pass mass rises while the recording probability falls.
+A claim about the number of passes alone is insufficient.
+\end{itemize}
+A reader passes only when both parts are correct in the first unaided
+response under the protocol. Keep this page with the reviewer materials.
+
+\end{document}
