@@ -75,6 +75,8 @@ Rank reflects teaching value for this tutorial. The links identify the experimen
 
 **#1 blocker experiment for the next wave** · Can new readers apply the argument to a different recording rule? The proposed test requires at least 4/5 first-time readers to derive the new denominator and justify the effect of selection without hints. No reader study has run.
 
+The [recording-rule transfer experiment](experiments/10_recording_rule_transfer_start_31Dec2026/PROTOCOL.md) tests whether readers can apply the tutorial’s denominator and credit-assignment reasoning to a different verifier log, a skill they need to interpret Anarres results.
+
 ## Work on the book
 
 - [Author-led edition from Brando's handwriting](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Current writing prompt](experiments/04_handwritten_author_textbook_start_21Dec2026/expt_v3/cc.md) · [Full note](experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation.pdf)
