@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Two policy decisions, two pass rates}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\pr}{\Pr_{E,\theta}}
+\newcommand{\E}{\mathbb E_{E,\theta}}
+
+\begin{document}
+{\large\textsc{Reinforcement Learning Notes}}\hfill As of 01-01-2027
+
+{\LARGE\bfseries Two policy decisions, two pass rates}
+
+\textbf{Can selection improve while the observed pass rate decreases?}
+Yes. Selecting a useful lemma more often can coincide with a large enough
+drop in the chance of applying it correctly. Under this recording rule,
+that makes both pass rates fall. If they move in opposite directions
+while selection improves, passes per start fall and passes per recorded
+grade rise.
+
+\section*{Start from the trajectory law}
+
+Under $P_{E,\theta}(\tau)$, the start law is a point mass at $s_0$ and the
+policy is $\theta=(p,u)$. In $s_0$, the policy picks a useful lemma with
+probability $p$. The environment returns $R_1=0$ and sends the episode to
+$s_1$ if selection succeeds or to a terminal state otherwise. In $s_1$,
+the policy applies the lemma correctly with probability $u$. A correct
+application earns $R_2=1$, a failed one earns $R_2=0$, and both terminate.
+The terminal state includes $M$, with $M=1$ for a recorded grade.
+Environment $E$ records early failures and passes with certainty and
+records failed applications with fixed probability $q\in[0,1]$.
+The probability of omitting a failed application is $\ell=1-q$.
+
+The mass $p_{E,\theta}(\tau)$ multiplies the chosen-action probabilities
+$\pi_\theta(a_t\mid s_t)$ by the environment factors
+$p_E(r_{t+1},s_{t+1}\mid a_t,s_t)$ over the live steps. With unit discount,
+$Y=\sum_{t=0}^{T-1}R_{t+1}$ is the pass indicator for trajectory length
+$T$. Summing over the six terminal paths gives the joint law of $Y$ and $M$.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Terminal outcome & $Y$ & $M$ & Mass \\
+\midrule
+Early failure & 0 & 1 & $1-p$ \\
+Early failure & 0 & 0 & $0$ \\
+Failed application & 0 & 1 & $p(1-u)q$ \\
+Failed application & 0 & 0 & $p(1-u)\ell$ \\
+Pass & 1 & 1 & $pu$ \\
+Pass & 1 & 0 & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $J=\pr(Y=1)=\E[Y]=pu$ for passes per start. The denominator
+for passes per recorded grade is $D=\pr(M=1)=1-\ell p(1-u)$.
+Every pass is recorded, so when $D>0$,
+\[
+C=\pr(Y=1\mid M=1)=\frac{J}{D},
+\qquad D=1-\ell p+\ell J.
+\]
+The same $J$ supplies the numerator for both rates. The second
+denominator decreases when the mass of omitted failures increases.
+
+\newpage
+\section*{Two finite policy settings}
+
+For policies $(p_0,u_0)$ and $(p_1,u_1)$, write $J_i,D_i,C_i$ for the
+corresponding quantities and $\Delta J=J_1-J_0$, $\Delta p=p_1-p_0$.
+Fix $E$ and suppose $D_0,D_1>0$. Cross-multiply and substitute
+$D_i=1-\ell p_i+\ell J_i$. The $\ell J_0J_1$ terms cancel.
+\begin{align*}
+D_0D_1(C_1-C_0)
+ &= J_1D_0-J_0D_1\\
+ &= (1-\ell p_0)\Delta J+\ell J_0\Delta p.
+\end{align*}
+For arbitrary finite changes the rates move strictly oppositely exactly
+when $\Delta J$ times the last line is negative.
+
+Suppose selection improves, so $p_1>p_0$. The second term is
+nonnegative and $1-\ell p_0>0$. Consequently an increase in $J$
+implies an increase in $C$. To see when the reverse signs occur, solve the
+two sign conditions for the same unknown, the final conditional
+application success $u_1$.
+\[
+\begin{aligned}
+C_1>C_0 &\iff u_1>L,
+&\qquad L &= \frac{p_0u_0}{p_1}\frac{1-\ell p_1}{1-\ell p_0},\\
+J_1<J_0 &\iff u_1<H,
+& H &= \frac{p_0u_0}{p_1}.
+\end{aligned}
+\]
+Because $L\le H$, the strict reversal region is $\boxed{L<u_1<H}$.
+If $u_1<L$, both rates fall. At either threshold the corresponding
+rate ties. The interval has positive width when $\ell>0$ and $p_0u_0>0$.
+If selection falls, swap the two endpoints. If $p$ stays fixed,
+the cross-multiplied difference has the sign of $\Delta J$ or is zero.
+
+\section*{A rational example}
+
+Take $q=1/2$, $(p_0,u_0)=(1/2,1/2)$ and $p_1=3/4$. Then
+$L=5/18$ and $H=1/3$. The choice $u_1=3/10$ lies between the
+thresholds. The choice $u_1=1/4$ lies below both.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Selection $p$ & Application $u$ & Per start $J$ & Record mass $D$ & Per grade $C$ \\
+\midrule
+$1/2$ & $1/2$ & $1/4$ & $7/8$ & $2/7$ \\
+$3/4$ & $3/10$ & $9/40$ & $59/80$ & $18/59$ \\
+$3/4$ & $1/4$ & $3/16$ & $23/32$ & $6/23$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Practice.} \hypertarget{practice}{} Use the first two rows to
+compare proportional changes in the record mass and the pass mass. Which
+shrinks more, and how does this explain the rise in the recorded pass rate? See the \hyperlink{solution}{worked solution on page 4}.
+
+\newpage
+\section*{A differentiable policy path}
+
+For a differentiable path $(p(t),u(t))$, primes denote derivatives with
+respect to $t$. At a point with $D>0$, differentiate the numerator and
+denominator with $\ell$ fixed, then apply the quotient rule.
+\begin{align*}
+J' &= up'+pu', & D' &= -\ell p'+\ell J',\\
+D^2 C' &= DJ'-JD'=(1-\ell p) J'+\ell Jp'
+          =up'+p(1-\ell p)u'.
+\end{align*}
+The strict opposite-sign region, including either direction of selection
+change, is
+\[
+J'\big[(1-\ell p)J'+\ell Jp'\big]<0.
+\]
+For $p'>0$ at an interior point $0<p<1$, solve the two sign inequalities
+for $u'$. The reversal requires
+\[
+-\frac{up'}{p(1-\ell p)} < u' < -\frac{up'}p .
+\]
+The left endpoint gives $C'=0$ and the right endpoint gives $J'=0$.
+Below the left endpoint both slopes are negative. If selection is locally
+fixed, the $p'$ term in the sign condition vanishes and strict reversal
+is impossible. At a boundary, use the product inequality with derivatives
+along feasible paths and $D>0$. The divided inequalities require positive
+denominators.
+
+\subsection*{Follow the examples between their endpoints}
+
+Let $p$ itself parameterize the path over $[1/2,3/4]$. If
+$u(p)=3/(10p)-1/10$, then $J(p)=3/10-p/10$. This joins the first and
+second rows. The two slopes have opposite signs throughout because
+$dJ/dp=-1/10$ and $D^2\,dC/dp=1/20$.
+For the first and third rows, use $u(p)=3/(8p)-1/4$. Then
+$dJ/dp=-1/4$ and $D^2\,dC/dp=-1/16$. Both rates fall throughout
+this path. Either construction keeps the failed-application recording
+probability fixed at $1/2$.
+
+\subsection*{Hold conditional application success fixed}
+
+Setting $u'=0$ gives the selection partials $\partial J/\partial p=u$
+and $\partial C/\partial p=u/D^2$ wherever $D>0$. Likewise, for a
+finite shift in $p$ at common $u$,
+\[
+C_1-C_0=\frac{u(p_1-p_0)}{D_0D_1}.
+\]
+If $u>0$ the signs agree, and if $u=0$ the rates are both zero wherever
+defined. For $u=1$ every episode has a grade and $J=C=p$. For $q=1$
+all grades are retained and $J=C$ for any policy.
+
+\newpage
+\section*{Where the recorded rate is undefined}
+
+The only way to have $D=0$ is $q=0$, $p=1$, $u=0$. All episodes then
+fail at application and every grade is omitted. The pass rate per start
+is zero and the recorded rate is undefined. When $p=0$, the second
+state is never reached. The policy can still specify $u$ there, and the
+two rates at that policy are zero. When $p=1$ and $D>0$, the recorded
+rate is $u/[q+(1-q)u]$.
+
+At $q=0$, there is no continuous extension of $C$ to the missing-grade
+corner. Take $p=1-h$ and $u=kh/p$ with fixed $k\ge0$ and sufficiently
+small $h>0$. Then $J=kh$, $D=(1+k)h$ and $C=k/(1+k)$ as $h$ shrinks
+to zero. Along $p=1,u=h$ we instead get $C=1$.
+
+\section*{Worked solution}
+\hypertarget{solution}{}
+
+Let $B=1-D$ be the probability of an omitted failure. From the first
+to the second row $B$ rises from $1/8$ to $21/80$, so $D$ changes by a
+factor of
+\[
+\frac{D_1}{D_0}=\frac{59/80}{7/8}=\frac{59}{70}.
+\]
+The pass mass changes by a factor of $J_1/J_0=(9/40)/(1/4)=9/10=63/70$.
+The denominator shrinks more in proportional terms than the numerator.
+Their ratio therefore grows by a factor of $63/59$.
+
+\hyperlink{practice}{Return to the practice question.}
+
+\section*{Reading an experiment log}
+
+A verifier comparison with these assumptions can report passes per start
+and passes per recorded grade alongside the share of started episodes with
+a grade. Divide the logged pass count by the number of starts when every
+pass is retained. A fall in coverage can make the recorded rate rise as passes
+per start fall. A log that also drops passes or early failures, or changes
+its recording rule between policies, needs its own trajectory law.
+This example uses exact synthetic probabilities. It contains no sampled
+verifier or reader outcomes.
+
+\end{document}
