@@ -77,6 +77,8 @@ Rank reflects teaching value for this tutorial. The links identify the experimen
 
 The [recording-rule transfer experiment](experiments/10_recording_rule_transfer_start_31Dec2026/PROTOCOL.md) tests whether readers can apply the tutorial’s denominator and credit-assignment reasoning to a different verifier log, a skill they need to interpret Anarres results.
 
+The [joint policy-change experiment](experiments/11_joint_policy_recording_start_01Jan2027/PROTOCOL.md) uses exact synthetic trajectories to show Anarres researchers when passes per start and passes per recorded grade can move in opposite directions as two policy decisions change.
+
 ## Work on the book
 
 - [Author-led edition from Brando's handwriting](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Current writing prompt](experiments/04_handwritten_author_textbook_start_21Dec2026/expt_v3/cc.md) · [Full note](experiments/04_handwritten_author_textbook_start_21Dec2026/assets/2026-12-21_notability_rl_notation.pdf)
