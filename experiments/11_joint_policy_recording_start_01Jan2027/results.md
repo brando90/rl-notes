@@ -90,7 +90,11 @@ cmp "$wave6_out/worked-note.pdf" "$wave6_dir/worked-note.pdf"
 
 ## Remaining gate
 
-The coordinator's independent review is pending. The separate transfer
+Four independent Codex reviews of `352044d` on 01-01-2027 identified a
+missing [experiment guide](README.md). Adding it fixed the publication
+check without changing the mathematics or the PDF.
+
+The separate transfer
 walkthrough remains unmeasured. Its existing editorial criterion is at least
 four of five eligible first-time readers deriving the denominator and
 justifying the selection-only effect without hints. Its eligibility and
