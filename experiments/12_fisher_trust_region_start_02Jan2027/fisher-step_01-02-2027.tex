@@ -1,0 +1,438 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,bending}
+\usepackage[left=.87in,right=.87in,top=.90in,bottom=.86in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{172E41}
+\definecolor{pine}{HTML}{006A60}
+\definecolor{mist}{HTML}{E9F5F1}
+\definecolor{ochre}{HTML}{994605}
+\usepackage[colorlinks,linkcolor=pine,urlcolor=pine,bookmarksopen=true,
+  pdftitle={Why the inverse Fisher? A local step and an exact return},
+  pdfauthor={RL Notes | Miscellaneous Reps}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{pine}RL NOTES\enspace / \enspace MISCELLANEOUS REPS}
+\fancyhead[R]{\small\sffamily\color{ink}Experiment 12\enspace / \enspace 01-02-2027}
+\fancyfoot[L]{\small\sffamily\color{pine}Chapter 6 companion \enspace / \enspace Policy changes}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage\enspace / \enspace 7}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom\linespread{1.065}\selectfont
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\head}[2]{\pdfbookmark[1]{#1}{#2}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{pine}#1\par}\nopagebreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt}{#1}}\endgroup\par}
+\newcommand{\rep}[4]{\par\smallskip\hypertarget{ex:#1}{}{\bfseries\sffamily\color{ochre}#2\quad #3}\hfill\hyperlink{sol:#1}{\small\sffamily Solution $\rightarrow$}\par #4\par}
+\newcommand{\ans}[3]{\par\smallskip\hypertarget{sol:#1}{}{\large\bfseries\sffamily\color{pine}#2\quad #3}\hfill\hyperlink{ex:#1}{\small\sffamily $\leftarrow$ Question}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\old}{E,\theta}
+\newcommand{\newp}{E,\theta'}
+\newcommand{\Gp}{\bar A_{\theta'}}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\Del}{\Delta}
+\newcommand{\m}{\mu_{\old}}
+\newcommand{\et}{\eta_{\old}}
+\newcommand{\etn}{\eta_{\newp}}
+\newcommand{\vold}{V_{\old}}
+\newcommand{\Aold}{A_{\old}}
+\begin{document}
+\color{ink}
+\head{Why the inverse Fisher?}{start}
+\textbf{Measure a step by what it changes in the policy.} At a fixed state, a one-unit
+parameter move might barely change the action probabilities or nearly swap the
+preferred action. We want the largest predicted return gain for a small budget of
+change in those probabilities.
+
+\sub{From the trajectory to the step}
+Fix an environment $E$ and a start law $\rho$. In the joint law $P_{E,\theta}$, the mass
+of a discrete $n$-step prefix $\tau_{0:n}$ ending in $S_n$ is
+\[
+ p_{\old}(\tau_{0:n})=\rho(s_0)\prod_{t=0}^{n-1}
+ \pi_\theta(a_t\mid s_t)\,p_E(r_{t+1},s_{t+1}\mid a_t,s_t).
+\]
+Assume finite states, actions and reward alphabet, a stationary Markov policy
+with positive, three-times continuously differentiable probabilities on fixed
+allowed actions, and a continuing process with $0\le\gamma<1$. Neither $E$ nor
+$\rho$ changes with $\theta$. Use natural logs.
+
+\begin{tabular}{@{}p{.31\linewidth}p{.645\linewidth}@{}}
+\toprule
+\textsf{Hamid p.\ 24 and this note} & \textsf{Meaning in the book's notation}\\\midrule
+$V(\theta)=J_{E,\theta}$ & Start return $\E_{\old}[\sum_{t\ge0}\gamma^t R_{t+1}]$.
+$\vold(s)$ starts at $s$.\\[3pt]
+$\theta'=\theta+\Delta$, $g=\nabla_\theta J_{E,\theta}$ & Candidate, step and gradient. All are columns in $\mathbb R^d$.\\[3pt]
+$p^\pi(s)=\et(s)$ & Discounted visits $\sum_{t\ge0}\gamma^t\Pr_{\old}(S_t=s)$, including time zero.\\[3pt]
+$Z=\sum_s\et(s)$, $\m=\et/Z$ & Mass $Z=1/(1-\gamma)$ and probability law of a discounted visit.\\[3pt]
+$u(s,a)=\nabla_\theta\log\pi_\theta(a\mid s)$ & Score vector. $F=\E_{s\sim\m,\,a\sim\pi_\theta(\cdot\mid s)}[uu\tpose]$ is the $d\times d$ policy Fisher matrix.\\
+\bottomrule
+\end{tabular}
+
+\callout{\textbf{Answer.} For a small average Kullback--Leibler (KL) divergence
+budget $\delta>0$, $F$ positive definite and $g\ne0$, the local model gives
+\[
+ \underset{\Delta:\,\Delta\tpose F\Delta/2\le\delta}{\arg\max}\ g\tpose\Delta
+ \quad\Longrightarrow\quad
+ \boxed{\Delta_*=\sqrt{\frac{2\delta}{g\tpose F^{-1}g}}\ F^{-1}g.}
+\]
+$F^{-1}g$ sets the direction. The square root sets its length. Only the local
+model is solved exactly. Page 5 tests the actual change in return.}
+
+\sub{What does a balanced learning rate mean?}
+In an orthonormal eigenbasis of $F$, a displacement $h$ along a unit eigenvector
+of eigenvalue $\lambda_i$ costs $\lambda_i h^2/2$. Spending the entire budget there
+allows $|h|=\sqrt{2\delta/\lambda_i}$. When all directions compete, the optimal
+component is proportional to $g_i/\lambda_i$. For $F=\operatorname{diag}(1,100)$,
+equal gradients give a $100{:}1$ step ratio. The single-axis radii have ratio
+$10{:}1$. Correlations can rotate these axes away from individual parameters.
+\par{\small\textbf{Check your intuition.} An insensitive direction with zero gradient
+still gets zero weight. A large Fisher eigenvalue measures policy sensitivity.
+The gradient tells us whether changing that direction helps the task locally.\par}
+
+\newpage
+\head{Which approximations are justified?}{taylor}
+\sub{Dropping a constant is exact. Dropping curvature costs accuracy.}
+At a fixed old $\theta$, Taylor's theorem along $t\mapsto J_{E,\theta+t\Delta}$ gives
+\[
+ J_{E,\theta+\Delta}
+ =J_{E,\theta}+g\tpose\Delta+
+ \tfrac12\Delta\tpose\nabla^2 J_{E,\theta+\xi\Delta}\Delta,\qquad 0<\xi<1.
+\]
+The first term does not vary with $\theta'$. Removing it preserves the maximizers
+on the same feasible set. The remainder does vary. For $g\ne0$, maximizing
+the linear term over all of $\mathbb R^d$ is unbounded. Read the first pair of
+maximizations on page 24 as a proposal for a \emph{constrained local} step.
+
+If the Hessian has operator norm at most $L$ along the segment, the error in
+the predicted gain is at most $L\|\Delta\|_2^2/2$. A gain above that bound
+implies an actual increase. In a ball of radius $r$, the linear model's winner
+is within $Lr^2$ in value of the ball's true optimum, by applying the error
+bound to each point. A Fisher ellipsoid gives $r=\sqrt{2\delta/\lambda_{\min}}$
+when its smallest eigenvalue is positive. A tiny eigenvalue weakens this control. Replacing a Euclidean constraint by a policy constraint changes the feasible set. It is a modeling choice.
+
+\sub{Why does KL start at second order?}
+Fix $s$. Write $p_a=\pi_\theta(a\mid s)$, $q_a=\pi_{\theta+\Delta}(a\mid s)$ and
+$b_a=q_a-p_a$. Then $\sum_a b_a=0$ and $b_a=p_a u(s,a)\tpose\Delta+O(\|\Delta\|^2)$.
+Expanding $\log(1+b_a/p_a)$ at zero gives
+\begin{align*}
+ \KL(q\|p)&=\sum_a(p_a+b_a)\log(1+b_a/p_a)
+    =\sum_a\left(b_a+\frac{b_a^2}{2p_a}\right)+O(\|\Delta\|^3),\\
+ \KL(p\|q)&=-\sum_a p_a\log(1+b_a/p_a)
+    =\sum_a\left(-b_a+\frac{b_a^2}{2p_a}\right)+O(\|\Delta\|^3).
+\end{align*}
+Both constants vanish because $\log 1=0$. Both linear terms vanish by
+normalization. The quadratic term measures the squared change of each action
+probability relative to its old mass. Substitute for $b_a$ and average over
+the \emph{frozen old} state law to obtain
+\[
+ \boxed{\E_{s\sim\m}\KL(\pi_{\theta'}(\cdot\mid s)\|\pi_\theta(\cdot\mid s))
+ =\tfrac12\Delta\tpose F\Delta+O(\|\Delta\|^3).}
+\]
+Equivalently, twice differentiating $\sum_a p_a=1$ gives
+$\sum_a p_a(\nabla^2_\theta\log p_a+u(s,a)u(s,a)\tpose)=0$.
+This explains the negative expected log-likelihood Hessian formula for $F$.
+The 66-page handout uses the boxed KL direction. Chapter 6 uses old-to-new KL.
+They have the same local Hessian and can differ at a finite step. With an
+outer-product Fisher, writing $\Delta\tpose F\Delta\le\epsilon$ means
+$\epsilon=2\delta$. Dropping the half without rescaling changes the budget.
+
+\callout{\textbf{Three different objects.} $\Delta$ is a vector. $F$ is a matrix.
+$\Delta\tpose F\Delta$ is a scalar. KL takes two probability laws, so it applies to
+the policies induced by the two parameters. Likewise $\Delta\tpose g=g\tpose\Delta$
+contracts two columns into one predicted change in return.}
+
+\newpage
+\head{Solving for the direction and scale}{optimum}
+\sub{A multiplier fixes the scale}
+For $F\succ0$ and $g\ne0$, an interior point can still move slightly along $g$.
+At the optimum the constraint binds. Introduce a multiplier $\lambda>0$ and set
+\begin{align*}
+ \mathcal L(\Delta,\lambda)&=g\tpose\Delta-\lambda(\Delta\tpose F\Delta/2-\delta),\\
+ \nabla_\Delta\mathcal L&=g-\lambda F\Delta=0
+           &&\text{since $F=F\tpose$,}\\
+ \Delta&=\lambda^{-1}F^{-1}g
+           &&\text{by solving the linear system,}\\
+ 2\delta&=\lambda^{-2}g\tpose F^{-1}g
+           &&\text{by the active constraint.}
+\end{align*}
+Thus $\alpha=1/\lambda=\sqrt{2\delta/(g\tpose F^{-1}g)}$ in the update
+$\theta\leftarrow\theta+\alpha F^{-1}g$. Global optimality for this model follows
+from Cauchy--Schwarz applied to $(F^{-1/2}g)\tpose(F^{1/2}\Delta)$. The step
+attains the upper bound $\sqrt{2\delta\,g\tpose F^{-1}g}$.
+
+\textbf{Why call it a gradient?} The metric pairs two directions by
+$\langle v,w\rangle_F=v\tpose Fw$. The unique $v$ satisfying
+$\langle v,w\rangle_F=g\tpose w$ for every $w$ solves $Fv=g$.
+This is the natural gradient. Solve this system directly when possible.
+
+\sub{Euclidean bounds, penalties and failed inverses}
+A Euclidean ball $\|\Delta\|_2\le r$ gives $rg/\|g\|_2$. A quadratic penalty
+$g\tpose\Delta-\beta\Delta\tpose F\Delta/2$ with $\beta>0$ gives $F^{-1}g/\beta$.
+It reproduces the constrained optimum only with the matching multiplier.
+Using $I$ instead of $F$ penalizes parameter displacement. Penalizing
+$\|\theta'\|^2$ instead centers the penalty at zero.
+
+If $g=0$, every feasible step ties and zero is a safe choice. If $F$ is singular,
+$v\tpose Fv=\E[(u\tpose v)^2]$ can vanish for $v\ne0$. When $g\ne0$ lies in the
+range of $F$, substitute the Moore--Penrose inverse $F^+$ for $F^{-1}$ on that
+range. This gives the least Euclidean norm solution. Any null vector can
+be added in the model. If $g$ has a null-space component, the model is
+unbounded along it. With exact matching visits the score expression on
+page 4 rules this out. Sampling or a different state law can break the match.
+Damping $F+\kappa I$, $\kappa>0$, limits these steps and changes the metric.
+
+\callout{\textbf{A direction with no first-order effect can still matter.}
+For $\pi_\theta(1)=1/2+\theta^2$ near $\theta=0$, the score and $F$ there
+are zero. Yet any sufficiently small nonzero step changes the probability.
+The first KL cost is of order $\Delta^4$. Inspect the proposed policy
+before accepting a large step in a poorly measured direction.}
+
+\rep{units}{R1}{Core \enspace / \enspace Change the units}{
+Use $F=\operatorname{diag}(1,100)$, $g=(1,1)\tpose$ and $\delta=0.005$.
+Find the step, then redo it in coordinates $\theta=B\phi$ with
+$B=\operatorname{diag}(1,0.1)$. Compare the mapped Euclidean directions.}
+\rep{null}{R2}{Core \enspace / \enspace Spot the redundancy}{
+A Bernoulli policy uses the logit $\theta_1+\theta_2=0$. Find $F$ and solve
+$Fv=g$ for $g=(1,1)\tpose$. What breaks if the measured $g$ equals $(1,0)\tpose$?}
+
+\newpage
+\head{What actually changes the return?}{identity}
+\sub{Keep the new visits and the old advantage}
+Let $Q_{\old}(s,a)$ be the expected return after choosing $a$ in $s$ and then
+using the old policy. Write $\Aold=Q_{\old}-\vold$ for the old advantage
+and $\Gp(s)=\sum_a\pi_{\theta'}(a\mid s)\Aold(s,a)$ for its mean under the
+candidate policy, with $E,\theta$ fixed. The old policy's own mean is zero.
+
+Roll out the candidate from the same $\rho$. Given $(S_t,A_t)=(s,a)$, the
+environment still draws $(R_{t+1},S_{t+1})$ from the same kernel, so
+\[
+ \E_{\newp}\!\left[R_{t+1}+\gamma\vold(S_{t+1})-\vold(S_t)
+ \mid S_t=s,A_t=a\right]=\Aold(s,a).
+\]
+Multiply by $\gamma^t$ and sum. Adjacent copies of the old value cancel, giving
+\begin{align*}
+ \E_{\newp}\sum_{t=0}^{n-1}\gamma^t\Aold(S_t,A_t)
+ &=\E_{\newp}\sum_{t=0}^{n-1}\gamma^t R_{t+1}
+   -J_{E,\theta}+\gamma^n\E_{\newp}\vold(S_n).
+\end{align*}
+The start term uses the common $\rho$. The tail vanishes since
+$|\vold|\le\max |R_{t+1}|/(1-\gamma)$. Absolute convergence permits regrouping
+by state, after averaging each action using the candidate. In particular,
+\[
+ \sum_{t\ge0}\gamma^t\E_{\newp}\Aold(S_t,A_t)
+ =\sum_s\underbrace{\left(\sum_{t\ge0}\gamma^t\Pr_{\newp}(S_t=s)\right)}_{\etn(s)}
+   \underbrace{\left(\sum_a\pi_{\theta'}(a\mid s)\Aold(s,a)\right)}_{\Gp(s)}.
+\]
+This gives the performance-difference identity
+\[
+ \boxed{J_{E,\theta'}-J_{E,\theta}
+  =\sum_s\etn(s)\Gp(s)
+  =\frac{1}{1-\gamma}\E_{s\sim\mu_{\newp}}\Gp(s).}
+\]
+The extra factor belongs only with normalized visits for this return. If
+the objective itself is $(1-\gamma)J$, it cancels. With stopping and only live
+states counted, use the actual mass $Z_{E,\theta'}$ instead. Likewise, using
+$\eta$ instead of $\mu$ in the KL sum multiplies both $F$ and its matching
+budget by the old mass $Z$.
+
+\sub{Why freezing visits gets the first derivative right}
+Replace $\etn$ by $\et$ to obtain the surrogate \emph{gain}
+$L_\theta(\theta')=\sum_s\et(s)\Gp(s)$. The exact correction is
+\[
+ (J_{E,\theta'}-J_{E,\theta})-L_\theta(\theta')
+ =\sum_s[\etn(s)-\et(s)]\,\Gp(s).
+\]
+At $\theta'=\theta$ both factors vanish. Both are smooth locally. For example,
+visits as a row vector equal $\rho\tpose(I-\gamma K_{E,\theta'})^{-1}$, with
+$K$ the policy-averaged transition matrix and $\rho$ a column. Thus the
+correction is $O(\|\Delta\|^2)$. Differentiating the surrogate gives
+\[
+ g=\sum_s\et(s)\sum_a\pi_\theta(a\mid s)\,u(s,a)\Aold(s,a).
+\]
+Consequently $v\tpose Fv=0$ forces $v\tpose g=0$ under the same sampling law.
+If $\Gp(s)\ge0$ at every state with positive new visits, return cannot fall.
+A positive average under \emph{old} visits alone gives no such conclusion.
+
+\newpage
+\head{A step that passes KL and loses return}{example}
+One logit controls both decisions. At $x$ we want to enter $y$ for a payment.
+At $y$ the very same action is expensive. Raising its probability also
+increases time spent in $y$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,pine,
+   state/.style={circle,draw,fill=mist,minimum size=10mm,font=\large},
+   lab/.style={font=\small,text=ink,align=center}]
+\node[state] (x) at (0,0) {$x$};
+\node[state] (y) at (6,0) {$y$};
+\draw[->] (-2.2,0) -- node[lab,above]{start} (x);
+\draw[->] (x) -- node[lab,above]{$a=1,\ r=1$} (y);
+\draw[->] (x) edge[loop below,looseness=5] node[lab,below]{$a=0,\ r=0$} (x);
+\draw[->] (y) edge[loop below,looseness=5] node[lab,below]{$a=0,\ r=0$} (y);
+\draw[->] (y) edge[loop right,looseness=5] node[lab,right]{$a=1$\\$r=-3/2$} (y);
+\end{tikzpicture}
+\end{center}
+Take $\gamma=1/2$ and $p=\pi_\theta(1\mid s)=\sigma(\theta)=1/(1+e^{-\theta})$
+in both states. Let $q$ denote the candidate probability. Solving the two
+Bellman equations gives the old values and the start return
+\begin{align*}
+ \vold(y)&=-3p/2+\vold(y)/2=-3p,\\
+ J(p)=\vold(x)&=p(1+\vold(y)/2)+(1-p)\vold(x)/2
+               =\frac{2p-3p^2}{1+p}.
+\end{align*}
+At $p=1/4$, $J=1/4$ and $dJ/dp=1/5$. Since $dp/d\theta=p(1-p)$
+and $u(s,a)=a-p$, we have $g=3/80$, $F=3/16$ and $F^{-1}g=1/5$.
+Choose $\delta=3(\log 3)^2/32$. Page 3 then gives $\Delta_*=\log 3$.
+Starting at $\theta=-\log 3$, this reaches $q=1/2$.
+
+\callout{\textbf{Two failures to separate.} The full step predicts
+$g\Delta_*\simeq+0.0412$, yet the actual change is $1/6-1/4=-1/12$.
+Its exact old-to-new KL exceeds budget. Even at \emph{half} the logit step,
+the exact KL is inside budget and the old-visit surrogate improves,
+but the true return still falls.}
+\begin{center}
+\begin{tikzpicture}[x=40cm,y=17cm,font=\footnotesize\sffamily]
+\draw[ink!45,->] (.238,0)--(.521,0) node[right,text=ink]{$q$};
+\draw[ink!45,->] (.25,-.097)--(.25,.063) node[above left,text=ink]{Gain};
+\draw[ink!18] (.25,.05)--(.5,.05) (.25,-.05)--(.5,-.05);
+\foreach \v in {-0.05,0,0.05} \node[left] at (.25,\v) {$\v$};
+\draw[ochre,thick,dashed] (.25,0)--(.5,.05) node[above left]{Old visits};
+\draw[pine,very thick,domain=.25:.5,samples=80] plot (\x,{(2*\x-3*\x*\x)/(1+\x)-.25});
+\draw[ink!50,dotted] (.3660254,.023205)--(.3660254,-.00833);
+\fill[ochre] (.3660254,.023205) circle (1.6pt);
+\fill[pine] (.3660254,-.00833) circle (1.6pt) node[below=6pt]{Half step};
+\fill[pine] (.5,-.083333) circle (1.6pt) node[below left=1pt]{Actual gain};
+\foreach \x/\lbl in {.25/4,.333333/3,.5/2} {
+  \draw[ink!40] (\x,-.0025)--(\x,.0025);
+  \node[below] at (\x,-.0025) {$1/\lbl$};
+}
+\end{tikzpicture}
+\end{center}
+
+\rep{visits}{R3}{Core \enspace / \enspace Check both visit conventions}{
+For $p=1/4$ and $q=1/2$, compute the four old advantages, the new-policy
+mean in each state and the two sets of discounted visits. Recover the
+return difference using $\eta$ and $\mu$. What does freezing visits predict?}
+
+\rep{finite}{R4}{Challenge \enspace / \enspace Test the half step}{
+Calculate both KL directions for the full step. Halve the logit step,
+check the exact old-to-new KL and determine the signs of the surrogate
+and true gains. How small would a positive logit step need to be for a
+strict improvement from this particular starting point?}
+
+{\small\textbf{Reading trail.} \href{https://github.com/Jubayer-Ibn-Hamid/jubayer-ibn-hamid.github.io/blob/99f0a2050dad7658118bd27314572768415ac6d9/data/RL_Notes__final_.pdf\#page=24}{Hamid, \emph{Deep Reinforcement Learning}, 66-page edition, p.\ 24}
+$\cdot$ \href{https://papers.nips.cc/paper_files/paper/2001/hash/4b86abe48d358ecf194c56c69108433e-Abstract.html}{Kakade, \emph{A Natural Policy Gradient}}
+$\cdot$ \href{https://proceedings.mlr.press/v37/schulman15.pdf}{Schulman et al., \emph{Trust Region Policy Optimization}, Sections 2--5}.
+The example and exercises here are independent constructions.\par}
+
+\newpage
+\head{Solutions to All Exercises}{solutions}
+\ans{units}{R1}{Change the units}
+Here $F^{-1}g=(1,0.01)\tpose$, $g\tpose F^{-1}g=1.01$ and
+$\alpha=\sqrt{0.01/1.01}=1/\sqrt{101}$. The step is
+$\Delta_*=(1,0.01)\tpose/\sqrt{101}$. Indeed
+$\Delta_*\tpose F\Delta_*/2=1.01/(2\cdot101)=0.005$.
+
+Since $\Delta_\theta=B\Delta_\phi$, the chain rule gives
+$g_\phi=B\tpose g=(1,0.1)\tpose$. The score transforms the same way, so
+$F_\phi=B\tpose FB=I$. The step in $\phi$ is $(1,0.1)\tpose/\sqrt{101}$,
+which maps back to exactly $\Delta_*$. In contrast the Euclidean directions
+in the original units are $g=(1,1)\tpose$ and $Bg_\phi=(1,0.01)\tpose$.
+These are not parallel. The natural direction is invariant under an
+invertible change of units. A nonlinear coordinate map matches the tangent
+step to first order and can bend a finite update.
+
+\ans{null}{R2}{Spot the redundancy}
+Let $e=(1,1)\tpose$. The score is $(a-1/2)e$, so $F=ee\tpose/4$.
+Solving $Fv=e$ requires $v_1+v_2=4$. Thus
+$v=(2,2)\tpose+t(1,-1)\tpose$ for any real $t$, and $t=0$ minimizes the norm.
+The policy only sees the sum. For $g=(1,0)\tpose$, $\Delta=t(1,-1)\tpose$
+has zero cost and predicted gain $t$. Letting $t$ grow proves unboundedness.
+This measured gradient cannot be the exact return gradient of this policy.
+
+\sub{How does this connect to total variation?}
+At one state, total variation is $\mathrm{TV}(q,p)=\tfrac12\sum_a|q_a-p_a|$.
+Cauchy--Schwarz with weights $p_a$ yields
+\[
+ \mathrm{TV}(q,p)\le\tfrac12\sqrt{\sum_a (q_a-p_a)^2/p_a}.
+\]
+The sum under the root is locally the state Fisher quadratic from page 2.
+This connects local policy sensitivity to changes in probabilities. A
+rarely visited state can still have a large change under a small average KL.
+
+\textbf{What does a trust region buy?} Let $b=\max_s\mathrm{TV}(\pi_{\theta'},\pi_\theta)$
+at fixed states and $M=\max_{s,a}|\Aold(s,a)|$. Subtracting the zero old mean
+gives $\|\Gp\|_\infty\le 2Mb$. Each transition row changes in $\ell_1$ by
+at most $2b$ because the environment mixes the action probabilities. Subtract
+the two visit equations $\eta=\rho\tpose+\gamma\eta K$. The triangle inequality
+and non-expansion of row $\ell_1$ norm under a stochastic matrix give
+\begin{align*}
+ \etn-\et&=\gamma(\etn-\et)K_{E,\theta'}+\gamma\et(K_{E,\theta'}-K_{E,\theta}),\\
+ \|\etn-\et\|_1 &\le\gamma\|\etn-\et\|_1+2\gamma b Z .
+\end{align*}
+Now use the correction on page 4 to get
+\[
+ (1-\gamma)\|\etn-\et\|_1\le 2\gamma b Z,\qquad
+ |J_{E,\theta'}-J_{E,\theta}-L_\theta(\theta')|
+ \le\frac{4\gamma M b^2}{(1-\gamma)^2}.
+\]
+A surrogate gain larger than this bound suffices. This argument uses the
+\emph{worst} state. Practical Trust Region Policy Optimization (TRPO) uses
+an average KL and a line search, so that test alone cannot certify improvement.
+
+\newpage
+\head{Solutions for a finite step}{tests}
+\ans{visits}{R3}{Check both visit conventions}
+At $p=1/4$, the old values are $(1/4,-3/4)$. Subtract the current old
+value from each reward plus half the next state's old value. For instance
+$\Aold(x,1)=1-3/8-1/4=3/8$. The resulting table is
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+State & $\Aold(s,0)$ & $\Aold(s,1)$ & Old mean & $\Gp(s)$ & $\et(s)$ & $\etn(s)$\\
+\midrule
+$x$ & $-1/8$ & $3/8$ & 0 & $1/8$ & $8/5$ & $4/3$\\
+$y$ & $3/8$ & $-9/8$ & 0 & $-3/8$ & $2/5$ & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To remain in $x$ at time $t$ requires $t$ consecutive zeros. Thus
+$\et(x)=\sum_{t\ge0}[(1-p)/2]^t=2/(1+p)$ and $\et(y)=2-\et(x)$.
+Replace $p$ by $q$ for the candidate. Each visit column sums to $Z=2$. The candidate's normalized visits are $(2/3,1/3)$.
+\begin{align*}
+ \text{New visits:}\quad &(4/3)(1/8)+(2/3)(-3/8)=-1/12,\\
+ \text{Normalized:}\quad &2[(2/3)(1/8)+(1/3)(-3/8)]=-1/12,\\
+ \text{Old visits:}\quad &(8/5)(1/8)+(2/5)(-3/8)=+1/20.
+\end{align*}
+The old visits underweight the time the new policy spends paying a penalty.
+
+\ans{finite}{R4}{Test the half step}
+Use $D(p\|q)=p\log(p/q)+(1-p)\log[(1-p)/(1-q)]$ for Bernoulli laws.
+At $p=1/4$, $q=1/2$, both directions exceed $\delta\simeq0.11315$.
+\[
+ D(p\|q)=\tfrac34\log 3-\log 2\simeq0.13081,\qquad
+ D(q\|p)=\tfrac12\log(4/3)\simeq0.14384.
+\]
+The half step gives $q_h=\sigma(-\log(3)/2)=1/(1+\sqrt3)$ and
+$D(p\|q_h)=\log((3+\sqrt3)/4)-(\log3)/8\simeq0.031<\delta$.
+For general $q$ the candidate means in the table become $(q-1/4)(1/2,-3/2)$.
+Using old visits, then factoring the exact return difference, gives
+\[
+ L_\theta(\theta')=(q-1/4)/5,\qquad
+ J(q)-J(1/4)=-\frac{(4q-1)(3q-1)}{4(1+q)} .
+\]
+Since $q_h>1/3$, the surrogate is positive and the actual gain is negative.
+Strict improvement requires $1/4<q<1/3$, or $0<\Delta<\log(3/2)$.
+At either endpoint the gain is zero.
+
+\callout{\small\textbf{The language-model connection.}
+\href{https://arxiv.org/pdf/1707.06347}{Proximal Policy Optimization (PPO), \S\S3--4}, uses a clipped new/old
+likelihood ratio in a surrogate or uses a KL penalty in another variant.
+\href{https://arxiv.org/pdf/2402.03300}{DeepSeekMath's Group Relative Policy Optimization (GRPO), \S4}, uses group-relative
+advantages, a clipped surrogate and a separate reference-policy KL term.
+The reference and the behavior policy can differ. Neither clipping nor a parameter
+norm enforces an exact policy KL budget. Changing the distribution of prompts changes which prefixes contribute to $F$. Check held-out returns by task. Geometry alone says nothing about benchmark gains.}
+\end{document}

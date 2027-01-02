@@ -25,6 +25,12 @@ Brando Miranda · Reinforcement Learning · Reading edition 03
 | [7. What exactly is being unrolled?](../paper_latex_and_notes/rl_notes/chapters/07-recurrence.pdf) | 7.1–7.2 | 21–24 |
 | [8. Where is the LLM environment?](../paper_latex_and_notes/rl_notes/chapters/08-language.pdf) | 8.1–8.7 | 25–34 |
 
+## After Exercise 6.2
+
+[Why the inverse Fisher?](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf) · 7 pages · [R1–R2](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=3) · [R3–R4](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=5) · [Solutions](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=6)
+
+Try a two-state policy change that passes its exact divergence check and still lowers return. This standalone note leaves the chapter numbering unchanged.
+
 ## After Exercise 8.7
 
 [Which attempts count?](verifier-denominators.pdf) · 4 pages · 2 exercises · [Solutions](verifier-denominators.pdf#page=4) · [Audit](../experiments/08_anarres_verifier_denominators_start_30Dec2026/results.md)

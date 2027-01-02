@@ -1,0 +1,23 @@
+{
+  "intake_date_pacific": "2027-01-02",
+  "capture_date": null,
+  "source_kind": "One user-supplied camera photograph, not a Notability export",
+  "annotation_author": "Brando Miranda",
+  "source_name": "IMG_0051.jpeg",
+  "bytes": 681752,
+  "width": 1152,
+  "height": 1536,
+  "sha256": "90c110a30c532fe95868c8296b3fcef37e2aa071b0c4b609fd73bfabe16b64f7",
+  "source_page": {
+    "author": "Jubayer Ibn Hamid",
+    "title": "Deep Reinforcement Learning",
+    "edition": "66 pages",
+    "printed_page": 24,
+    "snapshot": "99f0a2050dad7658118bd27314572768415ac6d9",
+    "match": "Layout and formulas through section 2.9 agree. The later 72-page edition places this material on pages 25 and 26."
+  },
+  "restricted_record": "12_fisher_trust_region_start_02Jan2027-private.zip",
+  "publication": "Original image, exact prompt and full handwriting transcription held privately. No redistribution grant located for the underlying printed page. The public reading notes paraphrase questions and separate editorial inferences.",
+  "public_reading": "assets/2027-01-02_hamid_p24_fisher.md",
+  "experiment_base": "6c1837e284c56c535820f1c3d566900aaab19082"
+}

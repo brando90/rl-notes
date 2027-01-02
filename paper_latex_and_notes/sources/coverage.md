@@ -41,6 +41,10 @@ Each row links the chapter and its complete solutions. The numbers belong to thi
 
 [Exercise T1](../../book/one-reward.pdf#page=48) and its [solution](../../book/one-reward.pdf#page=68) share the key `credit` in the [editorial pages](../notes/one-reward.tex). They combine the selection and application decisions of Exercise 7.1 with D2's conditioning on a recorded grade. The early failure rule is constructed for T1. The [exact check](../../experiments/09_one_reward_tutorial_start_30Dec2026/expt_v1/verify_numbers.py) compares the two partial derivatives independently. No new handwritten material is attributed to the author.
 
+## Chapter 6 companion · 01-02-2027
+
+[Why the inverse Fisher?](../../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf) follows [the page 24 questions](../../experiments/12_fisher_trust_region_start_02Jan2027/assets/2027-01-02_hamid_p24_fisher.md) in Hamid’s 66-page edition. R1 and R2 test units and null directions. R3 and R4 examine new visits and a finite step. The [solutions](../../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=6) and [numerical checks](../../experiments/12_fisher_trust_region_start_02Jan2027/expt_v1/verify.py) use an original two-state example.
+
 ## Review status
 
 All listed exercises have worked answers. Run `make check` to test the PDF links and the [numerical identities](../../tests/test_math.py), [language-model examples](../../tests/test_language_environment.py) and [mixed-signal example](../../tests/test_mixed_signal.py). The [source review](errata.md) separates teaching clarifications from version-specific findings. The open work on [source editions](../source-editions/README.md) concerns exact files and reuse permissions. The chapter map tracks selected topics, with no claim of full coverage of either reference.

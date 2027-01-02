@@ -12,6 +12,8 @@ Brando Miranda · Part I tutorial · 12-30-2026 · 68 pages · Chapters 0–8 ·
 
 **[Start with the reading guide](book/one-reward.pdf#page=2)** and follow the same proof from the first action to the reported pass rate in one offline volume. In [Exercise T1](book/one-reward.pdf#page=48), the log omits every early failure ($c=0$). When both decision probabilities equal $t=1/2$ and change together, the two pass rates have the same slope. [The solution](book/one-reward.pdf#page=68) shows why improving selection alone changes just one rate.
 
+**[Why the inverse Fisher?](experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf)** Work through a natural policy gradient step and a two-state case where the return falls even inside the trust region. [Four exercises, solutions and checks](experiments/12_fisher_trust_region_start_02Jan2027/README.md)
+
 ## Author’s edition · Chapter 0
 
 **[Notation · 14-page PDF with ten worked exercises](book/rl-notes-author-edition.pdf)** · [Handwritten pages and transcriptions](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Source map](experiments/04_handwritten_author_textbook_start_21Dec2026/source_map.md)
