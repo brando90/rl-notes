@@ -2,7 +2,7 @@
   "schema_version": 2,
   "experiment": 6,
   "started": "2026-12-29",
-  "as_of": "2026-12-29",
+  "as_of": "2027-01-02",
   "author": "Brando Miranda",
   "source_title": "Note Dec 28, 2026",
   "note_date": "2026-12-28",
@@ -122,6 +122,24 @@
       "height_pixels": 1072,
       "size_bytes": 26286,
       "sha256": "2c6185a9fd93bdccfd3f34e6741d0518e8eaff25f9fa4db19804e46785530c51"
+    }
+  ],
+  "revisions": [
+    {
+      "reported": "2027-01-02",
+      "request": "expt_v3/prompts/00_revision_request.md",
+      "comparison": "expt_v3/diff.md",
+      "raw_pdf_status": "pending",
+      "transcription_status": "pending",
+      "input": "Same private share as source_link. Only the top preview was accessible. Additional comments reported by author.",
+      "preview_only": {
+        "width_pixels": 864,
+        "height_pixels": 1118,
+        "size_bytes": 121726,
+        "sha256": "c90c4dd2ddd0cf5a78116421db3ea0add6d53587e8b9a04861a0147d3bc80e0a"
+      },
+      "recalled_question": "REINFORCE and GRPO advantages, similarities, differences and motivation",
+      "editorial_answer": "../13_grpo_reinforce_start_02Jan2027/advantage_01-02-2027.pdf"
     }
   ]
 }

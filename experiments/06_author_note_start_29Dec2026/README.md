@@ -22,3 +22,9 @@ The [editorial check](results.md#one-reward-two-decisions) uses a problem alread
 | [Reading edition 03](../../book/rl-notes.pdf) | Eight chapters with broader explanations, exercises and solutions | [LaTeX](../../paper_latex_and_notes/rl_notes/00_main.tex) · `make book` |
 
 This experiment started on 12-29-2026. It remains in the [active index](../README.md) until the original [source intake](../../AGENTS.md#notability-intake) and review are complete. The capture request asks for transcription only, so both editions stay unchanged.
+
+## Revision reported 01-02-2027
+
+[New request](expt_v3/prompts/00_revision_request.md) · [Comparison by page](expt_v3/diff.md) · [Answer to the recalled question](../13_grpo_reinforce_start_02Jan2027/advantage_01-02-2027.pdf)
+
+The original export remains pending. The prior screenshot transcript describes the December captures.

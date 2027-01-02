@@ -40,3 +40,7 @@ in force for any later edition work.
 4. **Check the copies.** Open both PDFs from the [reading index](../../book/README.md)
    and compare them with their manuscript copies. Follow the [build workflow](../../CLAUDE.md#project-workflow).
    Record the evidence and any blocked steps in [results](results.md).
+
+## Revision check · 01-02-2027
+
+Use the [revision prompt](expt_v3/cc.md) to compare every accessible portion against the earlier captures and keep a [page map](expt_v3/diff.md). Keep the recalled comparison distinct from transcribed handwriting.

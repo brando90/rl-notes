@@ -1,0 +1,424 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,bending}
+\usepackage[left=.87in,right=.87in,top=.90in,bottom=.86in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{172E41}
+\definecolor{pine}{HTML}{006A60}
+\definecolor{mist}{HTML}{E9F5F1}
+\definecolor{ochre}{HTML}{994605}
+\usepackage[colorlinks,linkcolor=pine,urlcolor=pine,bookmarksopen=true,
+  pdftitle={What does advantage measure? REINFORCE and GRPO},
+  pdfauthor={RL Notes | Miscellaneous Reps}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{pine}RL NOTES\enspace / \enspace MISCELLANEOUS REPS}
+\fancyhead[R]{\small\sffamily\color{ink}Experiment 13\enspace / \enspace 01-02-2027}
+\fancyfoot[L]{\small\sffamily\color{pine}REINFORCE and GRPO \enspace / \enspace Worked note}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage\enspace / \enspace 8}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom\linespread{1.065}\selectfont
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\head}[2]{\pdfbookmark[1]{#1}{#2}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{pine}#1\par}\nopagebreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt}{#1}}\endgroup\par}
+\newcommand{\rep}[4]{\par\smallskip\hypertarget{ex:#1}{}{\bfseries\sffamily\color{ochre}#2\quad #3}\hfill\hyperlink{sol:#1}{\small\sffamily Solution $\rightarrow$}\par #4\par}
+\newcommand{\ans}[3]{\par\smallskip\hypertarget{sol:#1}{}{\large\bfseries\sffamily\color{pine}#2\quad #3}\hfill\hyperlink{ex:#1}{\small\sffamily $\leftarrow$ Question}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\old}{E,\theta}
+\newcommand{\EE}{\E_{\old}}
+\newcommand{\Ex}{\E_{\old,x}}
+\newcommand{\grad}{\nabla_\theta}
+\newcommand{\wt}{\widehat g}
+\newcommand{\bfhead}[1]{{\bfseries\sffamily\color{ink}#1}}
+\begin{document}
+\color{ink}
+\head{What does advantage measure?}{answer}
+\textbf{How much better is this action than letting the policy choose?} In BMG--SB--H
+notation, under the joint trajectory law $P_{E,\theta}(\tau)$, the answer is
+\[
+ A_{E,\theta}(s,a)=Q_{E,\theta}(s,a)-V_{E,\theta}(s).
+\]
+Both terms use the same environment $E$ and continuation policy $\pi_\theta$.
+The first fixes the action to $a$. The second averages that choice over the policy.
+Here $A_t$ denotes a random action. The function $A_{E,\theta}$ denotes advantage.
+
+\callout{\textbf{REINFORCE} can weight a sampled log-policy gradient by the return alone.
+Subtracting a state baseline can reduce noise without changing its expectation.
+\textbf{Outcome-supervised GRPO} compares answers to the same prompt, typically
+centering and scaling their rewards. This gives a comparison without fitting
+a value network. A standardized group score can favor a different action from
+the one with higher expected reward.}
+
+\sub{Start with the law that defines the usual return}
+Use a finite discrete Markov model with bounded horizon $T$ (possibly random),
+bounded rewards and time included in the state. Hold the start law $\rho_E$,
+outcome kernel and stopping rule fixed. The policy is differentiable and
+positive on a fixed set of admissible actions. The path mass is
+\[
+ p_{E,\theta}(\tau)=\rho_E(s_0)\prod_{t=0}^{T-1}
+ \pi_\theta(a_t\mid s_t)\,p_E(r_{t+1},s_{t+1}\mid a_t,s_t).
+\]
+For a live decision and $0<\gamma\le1$, put $G_t=\sum_{k=t}^{T-1}\gamma^{k-t}R_{k+1}$.
+The realized reward can differ from its mean $R_E(s,a)$. With $\EE$ under this law,
+\[
+ \begin{aligned}
+ Q_{E,\theta}(s,a)&=\EE[G_t\mid S_t=s,A_t=a],\\
+ V_{E,\theta}(s)&=\EE[G_t\mid S_t=s]
+ =\sum_a\pi_\theta(a\mid s)Q_{E,\theta}(s,a).
+ \end{aligned}
+\]
+These are Sutton and Barto's $q_\pi,v_\pi$ for $\pi=\pi_\theta$. Subtracting the
+second line from the first shows what a single rollout estimates.
+\[
+ \EE[G_t-V_{E,\theta}(S_t)\mid S_t=s,A_t=a]=A_{E,\theta}(s,a).
+\]
+Averaging again over actions gives zero. A single residual can have either sign
+even when the expected advantage is positive.
+
+\bfhead{A quick check.} If an action pays 0 or 8 equally often and the policy
+value is 3, its advantage is $4-3=1$. One rollout on that action gives either
+$-3$ or $+5$ after subtracting the value. Their average is indeed 1.
+
+\vfill
+{\small\color{pine}Brando recalled the GRPO question in his message of 01-02-2027. This
+worked answer is editorial. The additional handwriting in the December 28 note
+has yet to be verified.}
+\newpage
+\head{Why can we subtract a baseline?}{baseline}
+Take $J_{E,\theta}=\EE[G_0]$ and write $g_t=\grad\log\pi_\theta(A_t\mid S_t)$
+using natural logs. Differentiate the path mass on page 1. Only policy factors
+vary, so $\grad p_{E,\theta}(\tau)=p_{E,\theta}(\tau)\sum_{t<T}g_t$ on supported paths,
+with scores evaluated on that path. Thus
+\[
+ \grad J_{E,\theta}
+ =\EE\!\left[G_0\sum_{t<T}g_t\right]
+ =\EE\!\left[\sum_{t<T}\gamma^t G_t\,g_t\right].
+\]
+\bfhead{Where did the earlier rewards go?} Let $H_t$ be the history through
+$S_t$, before $A_t$. At a live history ending in $s$,
+\[
+ \EE[g_t\mid H_t]=\sum_a \pi_\theta(a\mid s)\grad\log\pi_\theta(a\mid s)
+ =\grad\sum_a\pi_\theta(a\mid s)=0.
+\]
+The first $t$ rewards are known given $H_t$. Multiplying their discounted sum
+by this zero removes their expected contribution. What remains of $G_0$ is
+$\gamma^tG_t$. A fixed start still leaves the later states random.
+
+\sub{Two different reasons to subtract}
+\textbf{Interpretation.} $V_{E,\theta}(s)$ sets the policy's usual return to zero.
+A reward of 7 can be good on a prompt where the policy averages 3 and poor
+on one where it averages 9.
+
+\textbf{Estimation.} Replace $G_t$ by $G_t-B_t$. For conditional preservation at
+this decision the exact test is $\EE[B_tg_t\mid H_t]=0$. A function of $H_t$
+passes. So does a random baseline conditionally independent of $A_t$ given
+$H_t$. Even an inaccurate state value can pass. A predictor fit on the same
+sample may leak the action. Detaching it prevents extra derivatives in a
+surrogate loss but cannot remove this statistical dependence.
+
+Since $g_t$ is known given $(S_t,A_t)$, page 1 also gives the exact equality
+\[
+ \EE[(G_t-V_{E,\theta}(S_t))g_t\mid S_t,A_t]
+ = A_{E,\theta}(S_t,A_t)g_t.
+\]
+This explains why the same gradient can be written with an advantage
+even when the implementation uses only sampled returns.
+
+\callout{For one decision at a fixed state, minimizing the trace of the
+conditional covariance of $(G_t-b)g_t$ gives, for a positive denominator,
+\[
+ b^*(s)=\frac{\EE[G_t\|g_t\|^2\mid S_t=s]}
+                  {\EE[\|g_t\|^2\mid S_t=s]}.
+\]
+The value baseline need not be optimal. Across a trajectory, cross-time
+covariances matter too. \hyperlink{ex:var}{Try~G1.}}
+\vfill
+{\small A parameter-dependent baseline is allowed in the score estimator. Hold its
+realized value fixed when differentiating the score surrogate.}
+\newpage
+\head{Who is in the comparison group?}{group}
+Treat a complete response $O$ as one action given prompt $X=x$. Use a single
+terminal reward $Y$ and $\gamma=1$. Let $\Pi_\theta(o\mid x)$ be the product of
+token probabilities through stopping. Write $Z=\grad\log\Pi_\theta(O\mid x)$,
+the \emph{sum} of token scores. Write $\Ex$ for expectation under $E,\theta$ given
+$x$, including any grading randomness. Then
+\[
+ m_{E,\theta}(x)=\Ex[Y],\qquad
+ d_{E,\theta}(x)=\grad m_{E,\theta}(x)=\Ex[YZ],\qquad \Ex[Z]=0.
+\]
+Here $m_{E,\theta}(x)$ is the prompt value. A token's state includes its prefix,
+so a prompt average need not equal its state value.
+
+\sub{One prompt, independent answers}
+Sample $n\ge2$ independent, identically distributed response--reward pairs
+conditional on $x$ from the current policy and fixed grader. Keep all groups.
+For weights $W_i$ define the sampled update $\wt(W)=n^{-1}\sum_i W_i Z_i$.
+Write $\bar Y=n^{-1}\sum_iY_i$ and $\bar Y_{-i}=(n-1)^{-1}\sum_{j\ne i}Y_j$.
+
+\begingroup\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\bfhead{Rule}&\bfhead{Weight $W_i$}&\bfhead{Mean update given $x$}\\ \midrule
+Raw REINFORCE & $Y_i$ & $d_{E,\theta}(x)$\\
+Value baseline & $Y_i-m_{E,\theta}(x)$ & $d_{E,\theta}(x)$\\
+Leave one out (RLOO) & $L_i=Y_i-\bar Y_{-i}$ & $d_{E,\theta}(x)$\\
+Center all answers & $C_i=Y_i-\bar Y$ & $\frac{n-1}{n}d_{E,\theta}(x)$\\
+Standardize & $D_i=C_i/s_Y$ (ties on p.~4) & Depends on the joint law\\
+\bottomrule
+\end{tabular*}\endgroup
+
+\sub{Where the factor comes from}
+Peers are independent of $Z_i$ given $x$, so $\Ex[\bar Y_{-i}Z_i]=m_{E,\theta}(x)\Ex[Z_i]=0$.
+But $\bar Y$ includes $Y_i$. Substitution gives a \emph{samplewise} equality
+\[
+ C_i=Y_i-\frac{Y_i+(n-1)\bar Y_{-i}}n=\frac{n-1}n L_i.
+\]
+Thus $\Ex[L_i\mid O_i=o]=Q_{E,\theta}(x,o)-m_{E,\theta}(x)$ and $C_i$ estimates a
+scaled advantage. The $L_i$ share data, so they need not be independent.
+
+\callout{Chapter 8 uses centering alone. At $n=2$ its two gradients $1/4$ and
+$9/100$ become $1/8$ and $9/200$. Multiplying by $n/(n-1)$ recovers RLOO
+before any division by a random scale.}
+
+\bfhead{What is gained?} Several responses let us estimate the prompt baseline
+without a separate critic. They cost additional samples. Subtracting the peer
+mean removes a common reward offset but introduces sampling noise. Neither
+centering nor standardizing guarantees lower variance for every problem.
+\newpage
+\head{How standardization can reverse the sign}{reversal}
+Use the population convention within a sampled group,
+$s_Y^2=n^{-1}\sum_i(Y_i-\bar Y)^2$. Set $D_i=C_i/s_Y$ for $s_Y>0$ and $D_i=0$
+when all rewards tie. For two unequal rewards,
+\[
+ s_Y=|Y_1-Y_2|/2,\qquad
+ \wt(D)=\tfrac12\operatorname{sign}(Y_1-Y_2)(Z_1-Z_2).
+\]
+The magnitude of the reward gap has disappeared. Both the mean and the SD
+use the response being scored. Even correcting the mean leaves the score
+dependent on its random divisor. This is why a single
+universal correction for the mean need not exist.
+
+\sub{A decision between a sure reward and a gamble}
+Choose the gamble with probability $p=\sigma(\theta)=1/(1+e^{-\theta})$.
+The sure action pays 1. The gamble pays 0 with probability $3/4$ and 8 with
+probability $1/4$. The expected reward is $(1-p)+2p=1+p$.
+At $p=1/2$ its logit derivative is $p(1-p)=1/4$.
+The score of the gamble is $1-p$ and that of the sure action is $-p$.
+
+\begingroup\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\bfhead{Pair, either order} & \bfhead{Probability} & $\wt(C)$ & $\wt(L)$ & $\wt(D)$\\
+\midrule
+Same action & $1/2$ & $0$ & $0$ & $0$\\
+Gamble pays 0, sure pays 1 & $3/8$ & $-1/4$ & $-1/2$ & $-1/2$\\
+Gamble pays 8, sure pays 1 & $1/8$ & $7/4$ & $7/2$ & $1/2$\\
+\midrule
+\bfhead{Expected update} & & $1/8$ & $1/4$ & $-1/8$\\
+\bottomrule
+\end{tabular*}\endgroup
+
+In a same-action pair the scores coincide, even if two gambles paid different
+amounts. Their centered weights sum to zero. In a mixed pair the score gap
+is one. The gamble wins less often than it loses, so the standardized update
+decreases its probability in expectation to first order despite its higher mean payoff.
+
+\sub{Why use this scale at all?}
+For a prompt-specific transformation $Y_i'=aY_i+c$, $a>0$, both $C_i$ and
+$L_i$ scale by $a$ and cancel $c$. Exact standardization cancels both, so a
+prompt measured in large units need not dominate. This also changes the
+relative weight of prompts. Raw rewards keep a sampled shift term
+$c\,n^{-1}\sum_i Z_i$ with mean zero.
+
+\callout{Adding $\delta>0$ gives $C_i/(s_Y+\delta)$ and handles ties, but scaling
+replaces $\delta$ by $\delta/a$. For $n=1$ leave-one-out and sample SD are
+undefined. A centered singleton carries zero contrast.}
+\newpage
+\head{Which gradient does the code compute?}{surrogate}
+\textbf{The sampled update on page 3 isolates the reward weight.}
+A training objective can also change the sampling law, token reduction and
+penalty. To read the outcome version of Group Relative Policy Optimization (GRPO) in DeepSeekMath, freeze a group drawn
+from $\pi_{\rm old}$, its rewards and its derived weights $W_i$. Let $s_{it}$ be
+the prompt and prefix before token $a_{it}$ of response $i$, of length $\ell_i$.
+Define the old-policy ratio and clipped reward term, $0<\epsilon<1$, by
+\[
+ r_{it}=\frac{\pi_\theta(a_{it}\mid s_{it})}{\pi_{\rm old}(a_{it}\mid s_{it})},
+ \qquad f(r,w)=\min\{rw,\operatorname{clip}(r,1-\epsilon,1+\epsilon)w\}.
+\]
+For $w>0$ the reward term flattens above $1+\epsilon$. For $w<0$ it flattens
+below $1-\epsilon$. This PPO device limits the incentive on one side of each
+sample. It gives no hard bound on policy KL.
+
+\sub{Keep the reference policy separate}
+Write $u_{it}=\pi_{\rm ref}(a_{it}\mid s_{it})/\pi_\theta(a_{it}\mid s_{it})$ and
+$k(u)=u-\log u-1$. A sampled objective to maximize is
+\[
+ \widehat{\mathcal L}(\theta)
+ =\frac1n\sum_{i=1}^n\frac1{\ell_i}\sum_{t=1}^{\ell_i}
+ \left[f(r_{it},W_i)-\beta k(u_{it})\right],\qquad \beta\ge0.
+\]
+Use positive probabilities on common support. At a fixed prefix, averaging
+$k$ under the \emph{current} action law gives $\KL(\pi_\theta\Vert\pi_{\rm ref})$,
+since the mean of $u$ is one. Old samples can give a different mean.
+Differentiating a fixed draw can also miss the derivative of its sampling law.
+The old policy supplied the data. The reference sets the penalty.
+
+\sub{Recover the score, then check the denominator}
+At $\theta=\theta_{\rm old}$ the ratio is one and $\grad r_{it}=g_{it}$, the token
+score. With $\beta=0$, the derivative above is $n^{-1}\sum_i W_i Z_i/\ell_i$.
+Dropping the inner length divisor recovers page 3. Away from the old policy,
+a single token ratio only changes the conditional action law in an unclipped
+expectation. It cannot by itself reweight earlier prefixes or the other answers.
+
+\callout{\textbf{Implementation check.} TRL v0.16.1 pools the masked token terms and
+divides by the total mask count in that loss call. When reward scaling is on,
+it uses sample SD (divisor $n-1$) plus $10^{-4}$ outside the root. Turning it
+off leaves centering. Page 4 specifies its own convention.}
+
+\bfhead{What the objective means.} With data fixed, $\grad\widehat{\mathcal L}$
+is an exact derivative of that sampled surrogate. Its average over old-policy
+groups need not equal $\grad J_{E,\theta}$. Even at the old policy, where
+clipping is inactive, the counterexample on page 4 applies to one-token
+responses with population SD and no penalty. If all rewards tie, the reward
+gradient vanishes but a reference penalty may still contribute.
+\newpage
+\head{Four short repetitions}{reps}
+Use the on-policy assumptions on pages 1--3 unless a question fixes a
+surrogate. Each solution links back to its question.
+
+\rep{var}{G1}{Does the value baseline always reduce variance?}{
+Derive $b^*(s)$ on page 2. Take one decision with $A_0\in\{0,1\}$,
+$p=\Pr_{E,\theta}(A_0=1)=\sigma(\theta)=0.9$ and $Y=A_0$. Compute the
+variance of $(Y-b)(A_0-p)$ for $b=0$, $V_{E,\theta}$ and $b^*$.}
+
+\rep{pair}{G2}{Which agreement is accidental?}{
+Set $p=1/4$, $Y=A_0$, $n=2$. Enumerate all pairs. Find the expected raw,
+centered, leave-one-out and population-standardized updates. Repeat after
+doubling rewards. What changes if only mixed pairs are retained?}
+
+\rep{units}{G3}{Does a normalization repair the bias?}{
+In the gamble on page 4, replace 8 by $h>1$. Find the threshold where the
+reward gradient changes sign. Derive the sample-SD version at $h=8$
+with no additive constant, using zero at ties. Check a mixed binary pair
+with rewards 0 and 1 after adding $10^{-4}$ to sample SD.}
+
+\rep{tokens}{G4}{What does a token average change?}{
+An old fair coin chooses the first token, whose logit scores are $+1/2$ and
+$-1/2$. A pair contains one of each with detached weights $+1,-1$. The second
+response has one extra forced token. At the old policy with $\beta=0$,
+compare the sequence, per-response and pooled-token gradients. For a fixed
+prefix, derive the difference between differentiating a sampled KL penalty
+and differentiating its current-policy expectation.}
+
+\sub{Primary sources and conventions}
+{\small
+\href{https://link.springer.com/article/10.1007/BF00992696}{Williams (1992), REINFORCE}
+and \href{https://www.jmlr.org/papers/v5/greensmith04a.html}{Greensmith, Bartlett and Baxter (2004)}
+motivate the score estimator and baseline question. The variance calculation here is local to one decision.
+
+\href{https://arxiv.org/pdf/2402.14740\#page=6}{Ahmadian et al.\ (2024), \S2.3} use
+leave-one-out. \href{https://arxiv.org/pdf/1707.06347}{Schulman et al.\ (2017), \S3}
+give PPO clipping. \href{https://arxiv.org/pdf/2402.03300\#page=13}{Shao et al.\ (2024),
+DeepSeekMath, \S4.1} give GRPO, including separate outcome and process variants.
+We examine outcome supervision only.
+
+\href{https://github.com/huggingface/trl/blob/2bc182c4fb8180a3cb815c61ca6c528a86559d14/trl/trainer/grpo_trainer.py\#L824-L832}{TRL v0.16.1 weights},
+\href{https://github.com/huggingface/trl/blob/2bc182c4fb8180a3cb815c61ca6c528a86559d14/trl/trainer/grpo_trainer.py\#L916-L932}{loss reduction}
+and \href{https://docs.pytorch.org/docs/stable/generated/torch.std.html}{PyTorch standard deviation}
+pin down the implementation choices. The paper's group SD notation alone
+does not specify the divisor or handling of ties.}
+\newpage
+\head{Solutions to All Exercises}{solutions}
+\ans{var}{G1}{Choose the baseline for the score}
+At a fixed state, the mean of $(G_t-b)g_t$ does not depend on the scalar
+$b$. The trace of its covariance is its expected squared norm minus the
+squared norm of its mean. Only the first term changes. Its derivative in $b$ is
+\[
+ 2\,\EE[(b-G_t)\|g_t\|^2\mid S_t=s].
+\]
+Equating this to zero gives page 2's ratio. The second derivative is twice the
+denominator, hence positive unless the score vanishes almost surely. In the
+latter case every baseline gives a zero update at this state.
+
+In the coin example the score follows by differentiating the two log masses.
+The update is $(1-b)(1-p)$ with probability $p$ and $bp$ otherwise. Its
+mean is $p(1-p)$, and its variance is $p(1-p)$ times the squared gap between
+those values.
+\[
+ p(1-p)(1-p-b)^2.
+\]
+At $p=.9$ this gives $.0009$ for $b=0$, $.0576$ for $b=V_{E,\theta}=.9$ and
+zero for $b^*=1-p=.1$. With the optimum, both outcomes give $.09$.
+The rare failure has the larger score magnitude, so it gets more weight in
+the baseline calculation.
+
+\ans{pair}{G2}{Enumerate before averaging}
+The success and failure scores are $3/4$ and $-1/4$. Each mixed order has
+probability $3/16$. For the two mixed orders the rewards move with the scores,
+so swapping order leaves all four estimators unchanged.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pair & Probability & $\wt(Y)$ & $\wt(C)$ & $\wt(L)$ & $\wt(D)$\\ \midrule
+$00$ & $9/16$ & 0 & 0 & 0 & 0\\
+$01$ or $10$ & $6/16$ & $3/8$ & $1/4$ & $1/2$ & $1/2$\\
+$11$ & $1/16$ & $3/4$ & 0 & 0 & 0\\ \midrule
+Mean & & $3/16$ & $3/32$ & $3/16$ & $3/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact gradient is $p(1-p)=3/16$. Doubling rewards doubles that gradient
+and the first three means. Standardization still gives $3/16$. Its original
+agreement was a consequence of unit gaps and pairs.
+Conditioning on mixed groups alone returns the middle row, so even RLOO
+now averages $1/2$ on the original reward scale. The retained groups no
+longer have the independent sampling law used in the proof.
+\newpage
+\head{Solutions continued}{solutions2}
+\ans{units}{G3}{A change in units cannot recover the payoff gap}
+The mean is $1+p(h/4-1)$. Its derivative is $p(1-p)(h/4-1)$.
+At $h=4$ it vanishes, below 4 it is negative, above 4 positive. For all
+$h>1$ at $p=1/2$, a mixed pair with a winning gamble has probability $1/8$
+and a losing one has probability $3/8$. Population standardization gives
+$(1/8-3/8)/2=-1/8$ throughout.
+
+For two answers, changing the SD divisor from 2 to 1 multiplies SD by
+$\sqrt2$. At $h=8$ the expected standardized update is now $-1/(8\sqrt2)$.
+On a mixed binary pair the centered rewards are $\pm1/2$ and the score
+gap is one. With the additive constant the sample-standardized update is
+\[
+ \frac{1}{4(1/\sqrt2+10^{-4})}.
+\]
+If the gap doubles, the numerator and the SD double, but the constant stays
+fixed. A tied group gives zero for both conventions used here.
+
+\ans{tokens}{G4}{Sum, then divide by the intended count}
+The forced token has probability one and score zero. The weighted score
+sums for the two responses are both $1/2$. Thus the three reductions give
+\[
+ \underbrace{\frac{1/2+1/2}{2}}_{\text{sequence}}=\frac12,\qquad
+ \underbrace{\frac{1/2+(1/2)/2}{2}}_{\text{per response}}=\frac38,\qquad
+ \underbrace{\frac{1/2+1/2}{3}}_{\text{pooled tokens}}=\frac13.
+\]
+At a fixed prefix let $p_a=\pi_\theta(a\mid s)$, $q_a=\pi_{\rm ref}(a\mid s)$,
+$g_a=\grad\log p_a$. For a fixed action the derivative of $k(q_a/p_a)$ is
+$(1-q_a/p_a)g_a$. Hence under actions drawn at the evaluation policy,
+\[
+ \sum_a p_a\grad k(q_a/p_a)=-\sum_a q_a g_a,\qquad
+ \grad\KL(p\Vert q)=\sum_a p_a\log(p_a/q_a)g_a.
+\]
+The second formula differentiates the probabilities of drawing the actions as
+well. For Bernoulli logit probabilities $p=.7,q=.2$, the first gives $.5$ and
+the second $.21\log(28/3)\approx .469$. Equality of expected penalty values
+does not imply equality of these gradients.
+
+\callout{\textbf{Before comparing training runs,} record group size, tie frequency,
+retained groups, denominator, response lengths and the policy that drew
+the data. Then compare both the sampled update and mean reward.}
+\end{document}

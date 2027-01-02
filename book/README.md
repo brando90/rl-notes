@@ -29,6 +29,8 @@ Brando Miranda · Reinforcement Learning · Reading edition 03
 
 [Why the inverse Fisher?](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf) · 7 pages · [R1–R2](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=3) · [R3–R4](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=5) · [Solutions](../experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf#page=6)
 
+[What does advantage measure?](../experiments/13_grpo_reinforce_start_02Jan2027/advantage_01-02-2027.pdf) · 8 pages · [G1–G4](../experiments/13_grpo_reinforce_start_02Jan2027/advantage_01-02-2027.pdf#page=6) · [Solutions](../experiments/13_grpo_reinforce_start_02Jan2027/advantage_01-02-2027.pdf#page=7)
+
 Try a two-state policy change that passes its exact divergence check and still lowers return. This standalone note leaves the chapter numbering unchanged.
 
 ## After Exercise 8.7

@@ -99,3 +99,7 @@ An isolated build with `make check examples check-author-readers` passed 28 test
 and the examples. The author’s edition had 14 pages, 10 solutions and 20
 exercise links. The reading edition had 46 pages, 38 solutions and 76 exercise
 links. These checks cover the current books only.
+
+## Revision check · 01-02-2027
+
+The [page comparison](expt_v3/diff.md) verifies the visible overlap only. The later pages, new comments and all-pages PDF remain pending. The [separate answer](../13_grpo_reinforce_start_02Jan2027/README.md) addresses Brando’s message. The prior sources, transcript and both textbook editions are unchanged.

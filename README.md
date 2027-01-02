@@ -14,6 +14,8 @@ Brando Miranda · Part I tutorial · 12-30-2026 · 68 pages · Chapters 0–8 ·
 
 **[Why the inverse Fisher?](experiments/12_fisher_trust_region_start_02Jan2027/fisher-step_01-02-2027.pdf)** Work through a natural policy gradient step and a two-state case where the return falls even inside the trust region. [Four exercises, solutions and checks](experiments/12_fisher_trust_region_start_02Jan2027/README.md)
 
+**[What does advantage measure?](experiments/13_grpo_reinforce_start_02Jan2027/advantage_01-02-2027.pdf)** Compare REINFORCE with group-relative rewards and see when standardization reverses the expected update. [Four exercises and checks](experiments/13_grpo_reinforce_start_02Jan2027/README.md)
+
 ## Author’s edition · Chapter 0
 
 **[Notation · 14-page PDF with ten worked exercises](book/rl-notes-author-edition.pdf)** · [Handwritten pages and transcriptions](experiments/04_handwritten_author_textbook_start_21Dec2026/README.md) · [Source map](experiments/04_handwritten_author_textbook_start_21Dec2026/source_map.md)

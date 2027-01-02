@@ -1,0 +1,5 @@
+# Compare the revision of the December 28 note
+
+Read the [request](prompts/00_revision_request.md), [project intake rules](../../../AGENTS.md#notability-intake) and [manifest](../source_manifest.json). Compare every accessible page with the [old transcript](../assets/2026-12-28_notability_reinforce.md) and [captures](../assets/README.md). Follow the [revision map](diff.md) and distinguish direct readings, recalled questions and editorial answers.
+
+If the intact all-pages file is available, inspect ownership and every page, record original filename, export date if known, byte and page counts and SHA-256. Preserve every earlier file. Use a dated revision suffix on the new PDF and same-name Markdown, transcribe uncertainties by page, and link both from the request. Verify the hash before staging and on origin/main. Otherwise keep the original pending. Keep both editions intact during intake. See the [companion prompt](../../13_grpo_reinforce_start_02Jan2027/expt_v1/cc.md) for the separately answerable question.
